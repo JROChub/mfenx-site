@@ -1171,7 +1171,7 @@ function rebuild() {
   $("cancel-run").disabled = false;
   setOutcome(
     "running",
-    "Rebuilding a distinct identity.",
+    "Recomputing core commitments.",
     "This construction does not authorize the changed object as the original.",
   );
   state.timer = setTimeout(() => {
@@ -1193,7 +1193,7 @@ function rebuild() {
       stopWork();
       file.bytes = encode(data.graph);
       $("mutation-detail").textContent =
-        "Rebuilt core commitments and branch identifiers. It now has a different internally consistent identity; the original expectation and meaning sidecar remain unchanged.";
+        "Recomputed core commitments and branch identifiers. Changed core content produces a different identity; unchanged core content retains its identity. The original expectation and meaning sidecar remain unchanged.";
       renderInputs();
       preview();
       run();
