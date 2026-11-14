@@ -64,6 +64,9 @@ def run(root, output):
                 expect(page.locator("#outcome-state")).to_have_attribute(
                     "data-state", verdict, timeout=30000
                 )
+                assert page.evaluate(
+                    "document.documentElement.scrollWidth<=innerWidth"
+                ), verdict
 
             def click(id, verdict):
                 page.locator("#" + id).click()
@@ -100,6 +103,7 @@ def run(root, output):
             page.locator(".object-row").last.focus()
             page.keyboard.press("Enter")
             page.locator("#map-view").click()
+            page.set_viewport_size({"width": 320, "height": 1000})
             click("mutate-core", "rejected")
             assert "Expected" in page.locator("#inspector-content").inner_text()
             assert "Observed" in page.locator("#inspector-content").inner_text()
