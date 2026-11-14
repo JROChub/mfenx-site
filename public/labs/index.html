@@ -271,13 +271,14 @@
         </div>
       </form>
       <p>
-        Record the exact text or URL string you supply. This does not fetch the
-        URL, authenticate a publisher, or establish that a claim is true.
+        Record a normalized observation of supplied text or a URL string. This
+        does not fetch the URL, authenticate a publisher, or establish that a
+        claim is true.
       </p>
       <label for="observation-input">Text, URL or identity seed</label
       ><textarea id="observation-input" rows="6" maxlength="131072"></textarea
       ><button id="record-observation" class="primary">Record locally</button>
-      <p id="observation-result" aria-live="polite"></p>
+      <div id="observation-result" aria-live="polite"></div>
     </dialog>
     <dialog id="world-dialog">
       <form method="dialog">

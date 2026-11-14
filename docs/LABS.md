@@ -57,8 +57,8 @@ embed inputs up to 128 KiB each; larger inputs are represented by digest and
 length and require reselection. Package import validates embedded input
 commitments and requires a fresh run. Instrument links include only the selected
 mode; they omit artifact names, claims, digests and contents. No browser storage
-is used to retain artifacts between visits. Supplied URL strings are observed
-as strings and are not fetched.
+is used to retain artifacts between visits. Supplied text and URL strings use the existing observation normalization; the
+normalized value is shown with its digest. URLs are not fetched.
 
 `public/labs/build.mjs` identifies an ordered, length-delimited source closure.
 It excludes its own generated file and identifies the verifier implementation,

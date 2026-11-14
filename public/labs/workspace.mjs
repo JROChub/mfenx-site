@@ -1065,6 +1065,22 @@ async function openFiles(fileList) {
       else if (value?.schema === "power-house/sfcs-fractal/v1-draft")
         state.mode = "sfcs";
     }
+    // Detect the core format even when companion files are selected together.
+    // Ambiguous or additional cores remain required findings in the verifier.
+    const schemas = new Set();
+    for (const f of files) {
+      if (f.bytes.length > LIMITS.json) continue;
+      try {
+        schemas.add(
+          parseInput(new TextDecoder("utf-8", { fatal: true }).decode(f.bytes))
+            ?.schema,
+        );
+      } catch {}
+    }
+    if (schemas.has("power-house/rootprint/v1")) state.mode = "rootprint";
+    else if (schemas.has("power-house/pha/v1")) state.mode = "pha";
+    else if (schemas.has("power-house/sfcs-fractal/v1-draft"))
+      state.mode = "sfcs";
     if (files.some((f) => f.name.toLowerCase().endsWith(".phsp")))
       state.mode = "sparse";
     if (files.some((f) => /\.(phsm|phcp)$/i.test(f.name)))
@@ -1351,7 +1367,9 @@ async function observe() {
       "Observation recorded locally. No truth or publisher check performed.",
     ),
     text("pre", identity),
-    text("p", "Input string digest: " + digest),
+    text("p", "Kind: " + kind),
+    text("p", "Normalized input: " + value),
+    text("p", "Normalized input digest: " + digest),
   );
   log("Created a local input observation; it does not alter artifact results.");
 }

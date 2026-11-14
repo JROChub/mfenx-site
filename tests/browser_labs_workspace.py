@@ -235,6 +235,16 @@ def run(root, output):
                         "replay" in page.locator("#format-help").inner_text().lower()
                         or mode == "sparse"
                     )
+            page.locator("#artifact-input").set_input_files(
+                [
+                    root / "artifacts/rootprint-valid.json",
+                    root / "artifacts/luminous-valid.json",
+                ]
+            )
+            expect(
+                page.locator("#instruments [data-mode=rootprint]")
+            ).to_have_attribute("aria-pressed", "true")
+            click("verify-button", "accepted")
             # Context is explicitly requested and no artifact is included in its URL.
             assert not page.locator("#world-content iframe").count()
             page.locator("#world-open").click()
