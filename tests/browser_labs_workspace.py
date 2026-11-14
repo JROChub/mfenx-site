@@ -104,6 +104,10 @@ def run(root, output):
             page.keyboard.press("Enter")
             page.locator("#map-view").click()
             page.set_viewport_size({"width": 320, "height": 1000})
+            click("rebuild-core", "accepted")
+            expect(page.locator("#mutation-detail")).to_contain_text(
+                "unchanged core content retains its identity"
+            )
             click("mutate-core", "rejected")
             assert "Expected" in page.locator("#inspector-content").inner_text()
             assert "Observed" in page.locator("#inspector-content").inner_text()
