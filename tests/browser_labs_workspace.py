@@ -137,11 +137,14 @@ def run(root, output):
             assert all(x["sha256"].startswith("sha256:") for x in report["inputs"])
             assert len(package["files"]) == 2
             click("clear-workspace", "idle")
+            click("run-example", "accepted")
             page.locator("#artifact-input").set_input_files(output / "report.json")
             done("incomplete")
             expect(page.locator("#outcome-title")).to_contain_text(
                 "does not perform fresh"
             )
+            expect(page.locator(".branch-node")).to_have_count(0)
+            expect(page.locator(".check-row")).to_have_count(0)
             page.locator("#artifact-input").set_input_files(output / "rerun.json")
             done("idle")
             click("verify-button", "accepted")
@@ -187,7 +190,7 @@ def run(root, output):
                 click("verify-button", "rejected")
             # Acquisition checks file size before reading its contents.
             page.evaluate(
-                """() => {const f=new File([new Uint8Array(20*1024*1024+1)],'oversized.json');
+                """() => {const f=new File([new Uint8Array(2*1024*1024+1)],'oversized.json');
               f.arrayBuffer=()=>{window.oversizedRead=true;throw Error('Must not read')};
               const d=new DataTransfer();d.items.add(f);const input=document.querySelector('#artifact-input');
               input.files=d.files;input.dispatchEvent(new Event('change'));}"""

@@ -141,6 +141,7 @@ function invalidate(reason) {
   );
   log(reason);
   resetInspector();
+  renderView();
 }
 function policy() {
   return {
@@ -1014,9 +1015,15 @@ async function openFiles(fileList) {
     state.preview = null;
     state.example = false;
     state.original = null;
+    renderInputs();
+    renderView();
     if (
       selected.length > LIMITS.files ||
-      selected.some((f) => f.size > LIMITS.file) ||
+      selected.some(
+        (f) =>
+          f.size > LIMITS.file ||
+          (!/\.(phsp|phsm|phcp)$/i.test(f.name) && f.size > LIMITS.json),
+      ) ||
       selected.reduce((n, f) => n + f.size, 0) > LIMITS.total
     )
       throw Error(
