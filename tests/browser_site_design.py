@@ -27,7 +27,7 @@ ROUTES = (
     "/terms/", "/privacy/", "/refunds/", "/support/",
     "/gate/account/", "/gate/checkout/", "/gate/license/",
     "/gate/payment/", "/gate/payment/billing/",
-    "/labs/", "/ckodmk/", "/sain/", "/tessaryn/",
+    "/labs/", "/labs/observatory/", "/ckodmk/", "/sain/", "/tessaryn/",
     "/tweek/", "/tweek/verify/", "/tweek/policy/no-ai/", "/tweek/policy/no-genai/",
     "/tweek/policy/search-only/", "/tweek/policy/all-reserved/", "/tweek/policy/allowed/",
     "/campaign.html", "/register.html", "/status.html", "/network/contracts.html", "/slbit.html",
@@ -146,6 +146,8 @@ def published_routes(root: Path) -> set[str]:
 
 def prepare_page(page, route: str) -> None:
     if route == "/labs/":
+        page.wait_for_selector("body[data-workspace-ready='true']",state="attached")
+    elif route == "/labs/observatory/":
         page.wait_for_selector("#boot-screen.hidden", state="attached", timeout=30_000)
         page.wait_for_selector("#boot-screen", state="hidden", timeout=30_000)
     elif route == "/tessaryn/":
@@ -189,10 +191,11 @@ def check_panel(page, selector: str) -> None:
 
 def check_instrument_panel(page, route: str) -> None:
     if route == "/labs/":
-        page.locator("#portal-top-toggle").click()
-        expect(page.locator("#portal-drawer")).to_have_attribute("aria-hidden", "false")
-        check_panel(page, "#portal-drawer")
-        page.locator("#portal-panel-close").click()
+        page.locator("#observation-open").click()
+        expect(page.locator("#observation-dialog")).to_be_visible()
+        check_panel(page, "#observation-dialog")
+        page.keyboard.press("Escape")
+        expect(page.locator("#observation-dialog")).not_to_be_visible()
     elif route == "/tessaryn/":
         page.locator("#verify-button").click()
         expect(page.locator("#verify-title")).to_have_text("LOCAL WORLD ACCEPTED", timeout=30_000)

@@ -49,7 +49,7 @@ def main() -> int:
             home = context.new_page()
             home_requests: list[str] = []
             home.on("request", lambda request: home_requests.append(request.url))
-            assert_no_runtime_errors(home, failures, origin + "/labs/")
+            assert_no_runtime_errors(home, failures, origin + "/labs/observatory/?reference=1")
             try:
                 # finishBoot adds .hidden; its CSS deliberately makes the element
                 # invisible. Require completed startup, then its hidden state,

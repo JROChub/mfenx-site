@@ -1,598 +1,313 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="tdm-reservation" content="1">
-  <meta name="tdm-policy" content="https://mfenx.com/tweek/policy/no-ai/">
-  <meta name="robots" content="noai, noimageai">
-  <base href="/">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f8fa">
-  <meta name="description" content="Local verification instruments, Rootprint lineage, SFCS identity checks and computational evidence.">
-  <meta property="og:title" content="MFENX Research Lab">
-  <meta property="og:description" content="Verify artifacts, inspect Rootprint lineage, run SFCS demos, and watch the live MFENX verification field.">
-  <meta property="og:image" content="https://mfenx.com/assets/proof-lattice.webp">
-  <meta property="og:url" content="https://mfenx.com/labs/">
-  <title>MFENX</title>
-  <link rel="canonical" href="https://mfenx.com/labs/">
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" type="image/svg+xml" href="/assets/powerhouse-logo.svg?v=20260729-transparent">
-  <link rel="icon" type="image/png" sizes="512x512" href="/assets/powerhouse-logo.png?v=20260729-transparent">
-  <link rel="preload" href="/assets/proof-lattice.webp" as="image">
-  <link rel="preload" href="/assets/earth-day.jpg" as="image" crossorigin="anonymous" media="(min-width: 761px)">
-  <link rel="preload" href="/assets/earth-night.jpg" as="image" crossorigin="anonymous" media="(min-width: 761px)">
-  <link rel="preload" href="/assets/earth-day-mobile.jpg" as="image" crossorigin="anonymous" media="(max-width: 760px)">
-  <link rel="preload" href="/assets/earth-night-mobile.jpg" as="image" crossorigin="anonymous" media="(max-width: 760px)">
-  <link rel="stylesheet" href="/labs/interface.css?v=20261114">
-</head>
-<body class="lab-page">
-  <a class="skip-link" href="/labs/#research-workspace">Skip to instruments</a>
-  <div id="boot-screen" class="boot-screen" aria-live="polite">
-    <div class="boot-mark">
-      <img src="/assets/powerhouse-logo.svg?v=20260729-transparent" alt="">
-      <i></i>
-    </div>
-    <strong>POWER HOUSE</strong>
-    <span>Loading verification instruments</span>
-    <div class="boot-track"><b id="boot-progress"></b></div>
-  </div>
-
-  <div id="app">
-    <canvas id="orbital-canvas" tabindex="0" aria-label="Interactive Earth proof field. Drag to rotate, scroll to zoom, or select a city marker."></canvas>
-    <div class="lattice-field" aria-hidden="true"></div>
-    <div class="scan-grid" aria-hidden="true"></div>
-    <div class="edge-vignette" aria-hidden="true"></div>
-    <div class="proof-flash" aria-hidden="true"></div>
-
-    <header class="topbar">
-      <a class="brand" href="/" aria-label="MFENX Power House home">
-        <span>
-          <strong>MFENX</strong>
-          <small>Research lab</small>
-        </span>
-      </a>
-
-      <div class="mission-clock" aria-label="Observatory time">
-        <span class="signal-dot"></span>
-        <span id="mission-state">ORBITAL FIELD</span>
-        <span id="utc-date">JUN 05 2026</span>
-        <strong id="utc-time">00:00:00</strong>
-        <span>UTC</span>
-      </div>
-
-      <nav class="top-actions" aria-label="Project and instrument controls">
-        <a href="/gate/">Gate</a>
-        <a href="/verify/">Receipts</a>
-        <a href="/ckodmk/" title="CKODMK model deployment assurance">
-          <span data-icon="shield-check"></span><b>CKODMK</b>
-        </a>
-        <a href="/lightsout/" title="Lights Out compute">
-          <span data-icon="crosshair"></span><b>LIGHTS OUT</b>
-        </a>
-        <a href="https://docs.rs/power_house" title="Rust API documentation">
-          <span data-icon="book-open"></span><b>API</b>
-        </a>
-        <a href="/slbit.html" title="SLBIT 3.1 Meaning Observatory">
-          <span data-icon="brain-circuit"></span><b>SLBIT</b>
-        </a>
-        <a href="https://github.com/JROChub/power_house" title="Source repository">
-          <span data-icon="code"></span><b>SOURCE</b>
-        </a>
-        <button id="portal-top-toggle" type="button" aria-label="Open instant verifier" aria-expanded="false" aria-controls="portal-drawer" title="Instant verifier">
-          <span data-icon="search"></span><b>Local input</b>
-        </button>
-        <button id="observatory-toggle" type="button" aria-label="Open world observatory" title="World observatory">
-          <span data-icon="globe"></span><b>World clocks</b>
-        </button>
-        <button id="evaluation-toggle" class="evaluation-toggle" type="button" aria-label="Open commercial evaluation" title="Commercial evaluation">
-          <span data-icon="building-2"></span><b>References</b>
-        </button>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f7f8fa" />
+    <meta name="tdm-reservation" content="1" />
+    <meta name="tdm-policy" content="https://mfenx.com/tweek/policy/no-ai/" />
+    <meta name="robots" content="noai, noimageai" />
+    <title>MFENX</title>
+    <meta
+      name="description"
+      content="Inspect computational identity, follow Rootprint lineage, localize verification failures and reproduce scoped results."
+    />
+    <link rel="canonical" href="https://mfenx.com/labs/" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="stylesheet" href="/gate.css?v=20260926-instrument" />
+    <link rel="stylesheet" href="/labs/workspace.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#research-workspace"
+      >Skip to verification workspace</a
+    >
+    <header class="site-header">
+      <a class="wordmark" href="/" aria-label="MFENX home">MFENX</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/gate/">Gate</a><a href="/lightsout/">Lights Out</a
+        ><a href="/labs/" aria-current="page">Technology</a
+        ><a href="/docs/">Developers</a><a href="/company/">Company</a
+        ><a href="/pricing/">Pricing</a
+        ><a class="nav-start" href="/verify/">Verify a receipt</a>
       </nav>
     </header>
-
-    <section id="portal-drawer" class="portal-drawer" aria-label="Instant verifier and Orbital Observatory portal" aria-hidden="true">
-      <div class="portal-drawer-shell">
-        <header class="portal-drawer-head">
-          <div>
-            <span>Local input</span>
-            <h2>Identity and artifact verification</h2>
-            <p>Run published verifier paths, inspect portable artifacts, or create a deterministic RootID observation from your own input. Arbitrary-input fingerprinting records what you supplied; it does not prove that the input is true.</p>
-          </div>
-          <button id="portal-panel-close" type="button" aria-label="Close Orbital Observatory portal">
-            <span data-icon="x"></span>
-          </button>
-        </header>
-
-        <div class="portal-instant-verifier" aria-label="Instant verifier">
-          <label for="portal-input">Create a local RootID observation from text, URL, claim, or identity seed</label>
-          <textarea id="portal-input" rows="4" spellcheck="false" placeholder="Paste input here to produce a deterministic local observation, or load a .pha / Rootprint / SLBIT file below for artifact verification."></textarea>
-          <div class="portal-verifier-actions">
-            <button id="portal-input-verify" class="portal-command primary" type="button">
-              <span data-icon="search"></span>
-              <b>CREATE LOCAL ROOTID</b>
-            </button>
-            <button id="portal-input-clear" class="portal-command" type="button">
-              <span data-icon="rotate-ccw"></span>
-              <b>CLEAR</b>
-            </button>
-          </div>
-        </div>
-
-        <section id="portal-result" class="portal-result" aria-live="polite">
-          <div class="portal-result-head">
-            <span id="portal-result-kind">LOCAL ONLY</span>
-            <b id="portal-result-title">READY FOR LOCAL VERIFICATION</b>
-          </div>
-          <p id="portal-result-detail">The verifier runs in this browser. It creates deterministic RootID and replay fingerprints for text, URLs, claims, and RootID seeds without uploading proof data by default.</p>
-          <dl class="portal-result-grid">
-            <div><dt>ROOTID</dt><dd id="portal-rootid">WAITING</dd></div>
-            <div><dt>REPLAY</dt><dd id="portal-replay">WAITING</dd></div>
-            <div><dt>INPUT</dt><dd id="portal-input-kind">WAITING</dd></div>
-            <div><dt>BYTES</dt><dd id="portal-input-bytes">0</dd></div>
-          </dl>
-          <div class="portal-result-actions">
-            <button id="portal-copy-rootid" class="portal-command" type="button" disabled>
-              <span data-icon="copy"></span>
-              <b>COPY ROOTID</b>
-            </button>
-            <button id="portal-open-certificate" class="portal-command" type="button" disabled>
-              <span data-icon="crosshair"></span>
-              <b>VIEW CERTIFICATE</b>
-            </button>
-          </div>
-        </section>
-
-        <div id="portal-drop-zone" class="portal-drop-zone" role="button" tabindex="0" aria-label="Drop a Power House artifact for local verification">
-          <span>DROP ROOTPRINT / .PHA / SLBIT SIDECAR</span>
-          <b>LOCAL BROWSER VERIFIER</b>
-        </div>
-
-        <div class="portal-demo-grid" aria-label="Preloaded verification demos">
-          <button type="button" data-portal-mode="rootprint">
-            <span data-icon="brain-circuit"></span>
-            <b>VERIFY AI RESPONSE</b>
-            <small>Rootprint + SLBIT meaning sidecar</small>
-          </button>
-          <button type="button" data-portal-mode="sfcs">
-
-            <b>RUN SFCS BRIDGE</b>
-            <small>Public identity bridge + proof-family report</small>
-          </button>
-          <button type="button" data-portal-mode="constant">
-            <span data-icon="database"></span>
-            <b>SEXTILLION CHECK</b>
-            <small>70-round deterministic replay</small>
-          </button>
-          <button type="button" data-portal-mode="committed">
-            <span data-icon="package"></span>
-            <b>COMMITTED WORKLOAD</b>
-            <small>External workload binding</small>
-          </button>
-        </div>
-
-        <div class="portal-feature-grid" aria-label="Orbital Observatory feature paths">
-          <a href="/slbit.html"><span>MEANING OBSERVATORY</span><b>SLBIT SEMANTIC LAYER</b></a>
-          <a href="https://docs.rs/power_house"><span>DEVELOPER HUB</span><b>RUST API / SDK DOCS</b></a>
-          <a
-            href="https://mfenx.com/tessaryn/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <span>NATIVE 4D ORIGIN</span><b>TESSARYN / EXPERIMENTAL</b>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <aside class="proof-rail" aria-label="Proof modes">
-      <div class="rail-heading">
-        <span>VERIFICATION ARRAY</span>
-        <b>06 REPRODUCIBLE PATHS</b>
-      </div>
-
-      <div id="proof-modes" class="proof-modes">
-        <button class="proof-mode active" data-mode="rootprint" type="button" aria-pressed="true">
-          <span class="mode-index">01</span>
-          <span class="mode-copy"><b>ROOTPRINT</b><small>IDENTITY / CORE DAG</small></span>
-          <i></i>
-        </button>
-        <button class="proof-mode" data-mode="sfcs" type="button" aria-pressed="false">
-          <span class="mode-index">02</span>
-          <span class="mode-copy"><b>SFCS PRIVATE</b><small>SOVEREIGN VM RECEIPT</small></span>
-          <i></i>
-        </button>
-        <button class="proof-mode" data-mode="constant" type="button" aria-pressed="false">
-          <span class="mode-index">03</span>
-          <span class="mode-copy"><b>SEXTILLION</b><small>70 ROUNDS</small></span>
-          <i></i>
-        </button>
-        <button class="proof-mode" data-mode="affine" type="button" aria-pressed="false">
-          <span class="mode-index">04</span>
-          <span class="mode-copy"><b>HYPERSCALE</b><small>4,096 ROUNDS</small></span>
-          <i></i>
-        </button>
-        <button class="proof-mode" data-mode="sparse" type="button" aria-pressed="false">
-          <span class="mode-index">05</span>
-          <span class="mode-copy"><b>MEGAROUND</b><small>PHSP / 1,000,000</small></span>
-          <i></i>
-        </button>
-        <button class="proof-mode" data-mode="committed" type="button" aria-pressed="false">
-          <span class="mode-index">06</span>
-          <span class="mode-copy"><b>COMMITTED</b><small>PHSM + PHCP</small></span>
-          <i></i>
-        </button>
-      </div>
-
-      <button id="install-command" class="install-command" type="button" title="Copy install command">
-        <span><small>RUST</small><code>cargo add power_house</code></span>
-        <span data-icon="copy"></span>
-      </button>
-
-      <div class="rail-status" aria-label="Release state">
-        <div><span>RELEASE</span><b>v0.4.1</b></div>
-        <div><span>CORE</span><b>DETERMINISTIC</b></div>
-      </div>
-
-      <details class="lab-references">
-      <summary>Source and evidence</summary>
-      <div class="release-links" aria-label="Power House release instruments"><a href="/docs/admission/"><span>ENTERPRISE ADMISSION</span><b>CPU / CUDA / MODEL PROOFS</b></a>
-        <a href="/docs/admission/measured/"><span>MEASURED RUNTIME</span><b>BOOT REFERENCES / TCB POLICY</b></a>
-        <a href="https://docs.rs/power_house/latest/power_house/memory/" title="Memory Capsule API">
-          <span>MEMORY CAPSULE V1</span>
-          <b>VERIFY / REPLAY / CHALLENGE</b>
-        </a>
-        <a href="/slbit.html" title="Open SLBIT 3.1 Meaning Observatory">
-          <span>SLBIT 3.1</span>
-          <b>MEANING OBSERVATORY</b>
-        </a>
-        <a href="https://github.com/JROChub/power_house/blob/main/docs/sfcs.md" title="Open the SFCS implementation reference">
-          <span>SFCS v0.4.1</span>
-          <b>ORIGIN + SOVEREIGN PRIVATE VM</b>
-        </a>
-      </div>
-      </details>
-    </aside>
-
-    <main id="research-workspace" class="center-stage" tabindex="-1">
-      <div class="stage-label">
-        <span id="stage-city">GREENWICH</span>
-        <strong id="stage-time">00:00:00</strong>
-        <small><span id="stage-date">JUN 05</span> / <span id="stage-zone">EUROPE/LONDON</span></small>
-      </div>
-
-      <div class="target-reticle" aria-hidden="true"><i></i><i></i></div>
-      <div id="globe-tooltip" class="globe-tooltip" role="status"></div>
-      <div id="orbital-label-layer" class="orbital-label-layer" aria-hidden="true"></div>
-
-      <section class="proof-monument" aria-label="Selected proof scale">
-        <h1>Research Lab</h1>
-        <details class="mode-specification">
-        <summary>Selected proof specification</summary>
-        <span id="orbit-kicker">DETERMINISTIC IDENTITY GRAPH</span>
-        <div class="monument-title">
-          <span>Power House</span>
-          <b id="monument-index">01</b>
-        </div>
-        <div class="domain-equation">
-          <small id="domain-caption">PUBLIC STRUCTURE</small>
-          <strong id="domain-label">DAG<sup>4</sup></strong>
-        </div>
-        <p id="orbit-description">Replay portable computational identity lineage while optional external attachments remain outside core validity.</p>
-        <div class="mode-metrics">
-          <div><span>PUBLIC SCALE</span><b id="domain-detail">4 VERIFIED BRANCHES</b></div>
-          <div><span>VERIFIER PATH</span><b id="verifier-path">CORE-ONLY DAG REPLAY</b></div>
-          <div><span>EXTERNAL PROOFS</span><b id="allocation-value">STRICTLY OPTIONAL</b></div>
-        </div>
-        </details>
-        <div class="hero-actions" aria-label="Primary proof commands">
-          <button id="hero-run-button" class="hero-run-button" type="button">
-            <span data-icon="play"></span>
-            <span><small>SELECTED VERIFIER</small><b id="hero-run-label">VERIFY GRAPH</b></span>
-          </button>
-          <button id="hero-portal-button" class="hero-portal-button" type="button">
-            <span data-icon="search"></span>
-            <span><small>Your input</small><b>Open local verifier</b></span>
-          </button>
-        </div>
-        <dl class="hero-trust-meter" aria-label="Verification trust boundary">
-          <div><dt>EXECUTION</dt><dd id="hero-local-state">BROWSER LOCAL</dd></div>
-          <div><dt>UPLOAD</dt><dd id="hero-upload-state">NONE</dd></div>
-          <div><dt>MEANING</dt><dd id="hero-meaning-state">SLBIT / NON-CORE</dd></div>
-        </dl>
-      </section>
-
-      <div class="proof-event" aria-live="polite">
-        <span id="event-phase">FIELD ARMED</span>
-        <b id="event-value">PRESS RUN</b>
-      </div>
-
-    </main>
-
-    <div class="sfcs-orbit-dock" aria-label="SFCS verification pop-out">
-      <button id="sfcs-orbit-toggle" class="sfcs-orbit-toggle" type="button" aria-expanded="false" aria-controls="sfcs-orbit-panel" title="Open SFCS Sovereign VM receipt instrument">
-        <b>SFCS</b>
-        <small>Identity bridge</small>
-      </button>
-
-      <div id="sfcs-orbit-panel" class="sfcs-orbit-panel">
-        <section class="zk-cockpit" aria-label="SFCS Sovereign private VM">
-          <div class="zk-cockpit-head">
-            <div>
-              <span>SFCS / DETERMINISTIC IDENTITY BRIDGE</span>
-              <b>BROWSER REPLAY / NATIVE RECEIPT SEPARATE</b>
-            </div>
-            <button id="sfcs-orbit-close" type="button" aria-label="Close SFCS Sovereign VM receipt instrument" title="Close SFCS instrument">
-              <span data-icon="x"></span>
-            </button>
-          </div>
-          <div class="zk-proof-grid" aria-label="SFCS verification stages">
-            <div id="sfcs-lane-bitwise" class="sfcs-proof-lane" data-state="idle">
-              <span>GRAPH</span>
-              <b>PUBLIC NODES</b>
-              <em id="sfcs-lane-bitwise-status">STANDBY</em>
-              <i aria-hidden="true"></i>
-            </div>
-            <div id="sfcs-lane-compare" class="sfcs-proof-lane" data-state="idle">
-              <span>TRACE</span>
-              <b>LOCAL REPLAY</b>
-              <em id="sfcs-lane-compare-status">STANDBY</em>
-              <i aria-hidden="true"></i>
-            </div>
-            <div id="sfcs-lane-branch" class="sfcs-proof-lane" data-state="idle">
-              <span>IDENTITY</span>
-              <b>.PHA + ROOTPRINT</b>
-              <em id="sfcs-lane-branch-status">STANDBY</em>
-              <i aria-hidden="true"></i>
-            </div>
-            <div id="sfcs-lane-memory" class="sfcs-proof-lane" data-state="idle">
-              <span>REPLAY</span>
-              <b>IDENTITY BINDING</b>
-              <em id="sfcs-lane-memory-status">STANDBY</em>
-              <i aria-hidden="true"></i>
-            </div>
-          </div>
-          <dl>
-            <div><dt>RECEIPT CHECK</dt><dd id="sfcs-range-proof-count">NATIVE REQUIRED</dd></div>
-            <div><dt>BROWSER SCOPE</dt><dd id="sfcs-byte-semantics-count">IDENTITY REPLAY</dd></div>
-            <div><dt>NATIVE CHECK</dt><dd id="sfcs-mutation-count">NOT RUN HERE</dd></div>
-          </dl>
-          <button id="sfcs-orbit-run" class="sfcs-orbit-run" type="button">
-            <span data-icon="play"></span>
-            <b id="sfcs-orbit-run-label">RUN IDENTITY BRIDGE</b>
-          </button>
-          <section id="sfcs-run-console" class="sfcs-run-console" aria-live="polite">
-            <div class="sfcs-run-head">
-              <span id="sfcs-widget-status">READY</span>
-              <b id="sfcs-widget-title">SFCS identity bridge standing by</b>
-            </div>
-            <p id="sfcs-widget-detail">This browser executes the deterministic SFCS graph, trace, synthesis, .pha, and Rootprint bridge. Receipt verification requires the patched RISC Zero 3.1.0 native verifier; earlier receipts require regeneration.</p>
-            <div class="sfcs-widget-progress" aria-hidden="true">
-              <i id="sfcs-widget-progress"></i>
-            </div>
-            <dl class="sfcs-widget-grid">
-              <div><dt>STAGE</dt><dd id="sfcs-widget-stage">WAITING</dd></div>
-              <div><dt>DIGEST</dt><dd id="sfcs-widget-digest">PENDING</dd></div>
-              <div><dt>BRANCH</dt><dd id="sfcs-widget-branch">PENDING</dd></div>
-              <div><dt>REPLAY</dt><dd id="sfcs-widget-replay">PENDING</dd></div>
-            </dl>
-          </section>
-          <a href="https://github.com/JROChub/power_house/blob/main/docs/sfcs_zkvm.md">
-            <span>OPEN VM REFERENCE</span>
-            <span data-icon="chevron-right"></span>
-          </a>
-        </section>
-
-        <p><a href="/docs/admission/#security">Patched verifier and model-proof evidence</a>. Native receipt verification is not performed in this browser.</p>
-        <section class="substrate-readout" aria-label="SFCS truth boundary">
-          <span>SFCS IDENTITY PATH</span>
-          <b>FRACTAL DIGEST -> .PHA CORE -> ROOTPRINT SAFE</b>
-          <dl>
-            <div><dt>DEFAULT</dt><dd>OFF</dd></div>
-            <div><dt>CORE</dt><dd>UNCHANGED</dd></div>
-            <div><dt>FAST PATH</dt><dd>STRUCTURE ONLY</dd></div>
-          </dl>
-        </section>
-      </div>
-    </div>
-
-    <div class="scene-controls" aria-label="Scene controls">
-      <button id="focus-toggle" class="icon-button" type="button" aria-label="Focus selected city" title="Focus selected city">
-        <span data-icon="crosshair"></span>
-      </button>
-      <button id="zoom-in" class="icon-button symbol-button" type="button" aria-label="Zoom in" title="Zoom in">
-        <b>+</b>
-      </button>
-      <button id="zoom-out" class="icon-button symbol-button" type="button" aria-label="Zoom out" title="Zoom out">
-        <b>-</b>
-      </button>
-      <button id="view-reset" class="icon-button" type="button" aria-label="Reset orbital view" title="Reset orbital view">
-        <span data-icon="rotate-ccw"></span>
-      </button>
-      <button id="sound-toggle" class="icon-button" type="button" aria-label="Enable interface sound" title="Toggle interface sound">
-        <span data-icon="volume-x"></span>
-      </button>
-      <button id="motion-toggle" class="icon-button" type="button" aria-label="Pause orbital motion" title="Pause orbital motion">
-        <span data-icon="pause"></span>
-      </button>
-    </div>
-
-    <aside id="observatory-rail" class="instrument-drawer observatory-drawer" aria-label="World observatory">
-      <div class="drawer-heading">
-        <div><span>WORLD OBSERVATORY</span><b id="observatory-mode">LIVE</b></div>
-        <button id="observatory-close" type="button" aria-label="Close world observatory" title="Close">
-          <span data-icon="x"></span>
-        </button>
-      </div>
-
-      <label class="city-search">
-        <span data-icon="search"></span>
-        <input id="city-search" type="search" autocomplete="off" placeholder="Search city or zone" aria-label="Search world clocks">
-      </label>
-
-      <div id="city-list" class="city-list"></div>
-
-      <section class="celestial-readout" aria-label="Selected city celestial data">
-        <div class="celestial-primary">
-          <span id="solar-state">DAYLIGHT</span>
-          <b id="solar-altitude">+00.0°</b>
-          <small>SOLAR ALTITUDE</small>
-        </div>
-        <div id="solar-arc" class="solar-arc" aria-hidden="true">
-          <i></i>
-          <span></span>
-        </div>
-        <dl>
-          <div><dt>SUNRISE</dt><dd id="sunrise-value">--:--</dd></div>
-          <div><dt>SUNSET</dt><dd id="sunset-value">--:--</dd></div>
-          <div><dt>MOON</dt><dd id="moon-phase">--</dd></div>
-          <div><dt>LIGHT</dt><dd id="moon-light">--%</dd></div>
-        </dl>
-        <div class="subsolar-line">
-          <span>SUBSOLAR</span>
-          <b id="solar-position">0.0 N / 0.0 E</b>
-        </div>
-      </section>
-
-      <section class="time-lab" aria-label="Celestial timeline">
-        <div class="time-lab-heading">
-          <span>CELESTIAL TIMELINE</span>
-          <b id="time-offset-label">LIVE</b>
-        </div>
-        <div class="time-controls">
-          <button id="time-back" type="button" aria-label="Move one hour backward" title="Back one hour">
-            <span data-icon="chevron-left"></span>
-          </button>
-          <button id="time-live" type="button" aria-label="Return to live time" title="Return to live">
-            <span data-icon="rotate-ccw"></span><b>LIVE</b>
-          </button>
-          <button id="time-forward" type="button" aria-label="Move one hour forward" title="Forward one hour">
-            <span data-icon="chevron-right"></span>
-          </button>
-        </div>
-        <input id="time-slider" type="range" min="-24" max="24" step="1" value="0" aria-label="Time offset from live, in hours">
-        <div class="time-scale" aria-hidden="true"><span>-24H</span><span>NOW</span><span>+24H</span></div>
-      </section>
-
-    </aside>
-
-    <aside id="evaluation-panel" class="instrument-drawer evaluation-drawer" aria-label="Technical evaluation">
-      <div class="drawer-heading">
-        <div><span>TECHNICAL EVALUATION</span><b>OPEN</b></div>
-        <button id="evaluation-close" type="button" aria-label="Close technical evaluation" title="Close">
-          <span data-icon="x"></span>
-        </button>
-      </div>
-
-      <div class="evaluation-lead">
-        <span>FOR RESEARCH / INFRASTRUCTURE / AUDIT</span>
-        <strong>Reproduce the selected verification path.</strong>
-        <p>Inspect the statement, domain, public artifact and rejection criteria before running an evaluation.</p>
-      </div>
-
-      <dl class="evaluation-spec">
-        <div><dt>SELECTED ARRAY</dt><dd id="dossier-mode">ROOTPRINT</dd></div>
-        <div><dt>DOMAIN</dt><dd id="dossier-domain">4-BRANCH DAG</dd></div>
-        <div><dt>VERIFIER WORK</dt><dd id="dossier-work">CORE-ONLY DAG REPLAY</dd></div>
-        <div><dt>PUBLIC ARTIFACT</dt><dd id="dossier-artifact">ROOTPRINT v1 JSON</dd></div>
-      </dl>
-
-      <a class="evaluation-primary" href="https://github.com/JROChub/power_house/issues/new?template=technical-evaluation.yml">
-        <span>OPEN TECHNICAL EVALUATION</span>
-        <span data-icon="building-2"></span>
-      </a>
-      <div class="evaluation-links">
-        <a href="https://github.com/JROChub/power_house/blob/main/docs/verification_guide.md">REPRODUCE</a>
-        <a href="https://github.com/JROChub/power_house/blob/main/docs/identity.md">IDENTITY API</a>
-        <a href="https://github.com/JROChub/power_house/blob/main/docs/security_model.md">SECURITY MODEL</a>
-        <a href="https://crates.io/crates/power_house/0.4.1">CRATE v0.4.1</a>
-      </div>
-    </aside>
-
-    <section id="luminous-explorer" class="luminous-explorer" aria-label="Human-observable Rootprint">
-      <header class="luminous-heading">
+    <main id="research-workspace" tabindex="-1" class="workspace-page">
+      <section class="workspace-intro">
         <div>
-          <span>Rootprint graph</span>
-          <b>Identity and semantic binding</b>
+          <p class="eyebrow">MFENX LABS <span>VERIFICATION WORKSPACE</span></p>
+          <h1>Inspect identity. Follow the evidence.</h1>
+          <p>
+            Open an artifact, inspect its recorded relationships, and see
+            exactly which checks establish its identity.
+          </p>
         </div>
-        <dl>
-          <div><dt>CORE</dt><dd id="luminous-core-state">AWAITING</dd></div>
-          <div><dt>SIDECAR</dt><dd id="luminous-sidecar-state">AWAITING</dd></div>
-          <div><dt>PACKETS</dt><dd id="luminous-packet-count">0 / 4</dd></div>
-        </dl>
-        <button id="luminous-toggle" class="luminous-toggle" type="button" aria-expanded="false" aria-controls="luminous-workspace" aria-label="Expand proof explorer" title="Expand proof explorer">
-          <span>Inspect</span>
-        </button>
-      </header>
-      <div id="luminous-workspace" class="luminous-workspace">
-        <div class="luminous-map">
-          <div class="luminous-map-label">
-            <span>ROOTPRINT DAG</span>
-            <b id="luminous-binding">REPLAY BINDING PENDING</b>
-          </div>
-          <div id="luminous-graph" class="luminous-graph" aria-label="Selectable semantic proof graph"></div>
+        <div class="intro-note">
+          <span class="local-dot"></span>Local artifact processing<button
+            type="button"
+            id="world-open"
+          >
+            World context ↗
+          </button>
         </div>
-        <article class="luminous-inspector" aria-live="polite">
-          <div class="luminous-inspector-head">
-            <span id="luminous-node-icon" data-icon="camera"></span>
+      </section>
+      <div class="instrument-bar">
+        <nav id="instruments" aria-label="Verification instrument">
+          <button data-mode="rootprint" aria-pressed="true">Rootprint</button
+          ><button data-mode="pha" aria-pressed="false">Artifact</button
+          ><button data-mode="sfcs" aria-pressed="false">SFCS</button
+          ><button data-mode="constant" aria-pressed="false">Sextillion</button
+          ><button data-mode="affine" aria-pressed="false">Hyperscale</button
+          ><button data-mode="sparse" aria-pressed="false">PHSP file</button
+          ><button data-mode="committed" aria-pressed="false">
+            PHSM + PHCP
+          </button>
+        </nav>
+        <a
+          href="https://github.com/JROChub/power_house/blob/main/docs/verification_guide.md"
+          >Protocol reference ↗</a
+        >
+      </div>
+      <section class="input-bar" aria-label="Selected input and checks">
+        <div class="input-actions">
+          <button id="open-artifact" class="primary">Open artifact</button
+          ><input id="artifact-input" type="file" multiple hidden /><button
+            id="run-example"
+          >
+            Run example</button
+          ><button id="observation-open">Create input observation</button
+          ><button id="clear-workspace">Clear</button>
+        </div>
+        <p class="support-line" id="format-help">
+          Rootprint v1 · PHA v1 · Observatory sidecar v1. JSON ≤ 2 MiB; 256
+          branches. Files stay in this browser.
+        </p>
+        <div id="selected-input" class="selected-input">
+          No input loaded. Run the published example or open a local artifact.
+        </div>
+        <div id="sfcs-input-control" hidden>
+          <label for="sfcs-inputs"
+            >Public SFCS input values (integer JSON)</label
+          ><textarea id="sfcs-inputs" rows="2" maxlength="16384">
+{"sensor":13}</textarea
+          >
+        </div>
+        <div class="policy-controls">
+          <label
+            ><input id="require-meaning" type="checkbox" /> Require meaning
+            binding</label
+          ><label
+            ><input id="require-receipt" type="checkbox" /> Require native
+            execution receipt</label
+          ><label class="expectation"
+            >Expected identity
+            <input
+              id="expected-identity"
+              spellcheck="false"
+              placeholder="Optional independently supplied sha256:…" /></label
+          ><button id="verify-button" class="primary">
+            Run selected checks</button
+          ><button id="cancel-run" disabled>Cancel</button>
+        </div>
+      </section>
+      <section class="outcome-bar" aria-live="polite" aria-atomic="true">
+        <div>
+          <span id="outcome-state" class="state" data-state="idle"
+            >Not checked</span
+          >
+          <h2 id="outcome-title">Choose an input to begin.</h2>
+          <p id="outcome-detail">
+            A fingerprint identifies content. It does not establish real-world
+            truth or verify an unrelated execution receipt.
+          </p>
+        </div>
+        <div class="outcome-count">
+          <span id="check-count">0 checks</span
+          ><span id="revision-label">Input 0</span>
+        </div>
+      </section>
+      <div class="workspace-grid">
+        <section class="evidence-surface" aria-labelledby="evidence-heading">
+          <header class="surface-heading">
             <div>
-              <small id="luminous-node-layer">SEMANTIC LAYER</small>
-              <b id="luminous-node-title">VERIFY TO OPEN TRANSCRIPT</b>
+              <span class="eyebrow">EVIDENCE VIEW</span>
+              <h2 id="evidence-heading">Identity map</h2>
             </div>
-            <em id="luminous-packet-digest">PACKET PENDING</em>
+            <div class="view-controls">
+              <label class="search-label"
+                >Find
+                <input
+                  id="find-object"
+                  type="search"
+                  placeholder="Label or identifier" /></label
+              ><button id="map-view" aria-pressed="true">Map</button
+              ><button id="list-view" aria-pressed="false">List</button>
+            </div>
+          </header>
+          <div class="map-meta">
+            <span id="map-summary"
+              >Ancestry appears when a Rootprint is loaded.</span
+            ><span>Lines record parent → child</span>
           </div>
-          <ol id="luminous-rounds" class="luminous-rounds">
-            <li><span>00</span><div><b>OBSERVATORY READY</b><p>Rootprint core verification runs before semantic rendering.</p></div></li>
-          </ol>
-        </article>
+          <div id="identity-map" class="identity-map">
+            <div class="empty-map">
+              <svg viewBox="0 0 440 200" aria-hidden="true">
+                <path d="M80 100 L220 45 L360 100 M80 100 L220 155 L360 100" />
+                <rect x="58" y="78" width="44" height="44" />
+                <rect x="198" y="23" width="44" height="44" />
+                <rect x="198" y="133" width="44" height="44" />
+                <rect x="338" y="78" width="44" height="44" />
+              </svg>
+              <p>A recorded relationship, ready to inspect.</p>
+              <span
+                >Run the four-branch example to follow a fork and merge.</span
+              >
+            </div>
+          </div>
+          <div id="object-list" class="object-list" hidden></div>
+          <div class="view-legend">
+            <span><i class="legend-selection"></i>Selected object</span
+            ><span
+              ><i class="legend-check"></i>Checks are reported separately</span
+            ><span id="graph-count">No branches loaded</span>
+          </div>
+        </section>
+        <aside
+          id="inspector"
+          class="inspector"
+          aria-labelledby="inspector-title"
+        >
+          <div class="inspector-heading">
+            <span class="eyebrow">INSPECTOR</span
+            ><span id="inspector-kind">Input</span>
+          </div>
+          <h2 id="inspector-title">Select an object or check.</h2>
+          <div id="inspector-content">
+            <p>
+              Inspect a branch, artifact commitment, check result, or semantic
+              explanation. Selection does not confer verification status.
+            </p>
+            <dl>
+              <dt>Verifier</dt>
+              <dd>Power House v1 compatible browser checks</dd>
+              <dt>Native execution</dt>
+              <dd>Not performed in this browser</dd>
+            </dl>
+          </div>
+        </aside>
       </div>
-    </section>
-
-    <section class="verification-dock" aria-label="Verification console">
-      <div class="trace-header">
-        <span id="verification-status">ROOTPRINT VERIFIER READY</span>
-        <b id="verification-title">Verify the public provenance graph</b>
-        <p id="verification-detail">The browser recalculates every PHA fingerprint and deterministic branch identifier.</p>
-      </div>
-
-      <div class="trace-runway">
-        <div id="proof-trace" class="proof-trace" aria-hidden="true"></div>
-        <div class="progress-track"><i id="progress-bar"></i></div>
-      </div>
-
-      <div class="verification-actions">
-        <input id="artifact-input" type="file" multiple hidden accept=".pha,.json,.sfcs,.phsp,.phsm,.phcp">
-        <button id="artifact-button" class="artifact-button" type="button" title="Verify local artifact files">
-          <span data-icon="upload"></span><b>LOCAL FILE</b>
-        </button>
-        <a id="download-button" class="download-button" href="/artifacts/rootprint-valid.json" download title="Download selected public artifact">
-          <span data-icon="download"></span><span>Artifact</span>
-        </a>
-        <button id="share-button" class="share-button" type="button" disabled title="Share verification result">
-          <span data-icon="share-2"></span><span>Share</span>
-        </button>
-        <button id="verify-button" class="verify-button" type="button">
-          <span>VERIFY GRAPH</span>
-          <b>ENTER</b>
-        </button>
-      </div>
-
-      <div class="telemetry">
-        <div class="status-seal" id="status-seal">
-          <span>READY</span><b id="seal-value">4</b><small id="seal-unit">BRANCHES</small>
+      <section class="checks-section" aria-labelledby="checks-heading">
+        <header class="surface-heading">
+          <div>
+            <span class="eyebrow">FINDINGS</span>
+            <h2 id="checks-heading">Checks and boundaries</h2>
+          </div>
+          <span id="profile-label">No profile executed</span>
+        </header>
+        <div id="checks-list" class="checks-list">
+          <p class="empty-note">
+            Required and optional checks are recorded individually. An
+            unavailable check never inherits a pass.
+          </p>
         </div>
-        <div><span>ROUND</span><b id="round-value">0 / 4</b></div>
-        <div><span>CLAIM</span><b id="claim-value">WAITING</b></div>
-        <div><span>DIGEST</span><b id="digest-value">PENDING</b></div>
-        <div><span>MODE</span><b id="mode-value">ROOTPRINT</b></div>
-        <div><span>RELEASE</span><b>v0.4.1</b></div>
-      </div>
-    </section>
-
-    <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  </div>
-
-  <noscript>This instrument requires JavaScript for the globe and verifier.</noscript>
-  <script src="/bootstrap.js"></script>
-  <script type="module" src="/app.js?v=20261114-security"></script>
-</body>
+      </section>
+      <section class="exploration-row">
+        <div class="mutation-lab">
+          <span class="eyebrow">CONTROLLED COMPARISON</span>
+          <h2>Change a copy. Inspect the difference.</h2>
+          <p>
+            Keep original commitments to localize an alteration, then rebuild
+            the changed core to observe a different internally consistent
+            identity.
+          </p>
+          <div class="mutation-actions">
+            <button id="mutate-core" disabled>Alter core field</button
+            ><button id="mutate-meaning" disabled>Alter meaning</button
+            ><button id="rebuild-core" disabled>Rebuild changed core</button
+            ><button id="restore-example" disabled>Restore original</button>
+          </div>
+          <p id="mutation-detail" class="support-line">
+            Available for the published Rootprint example. Original fixture
+            bytes remain unchanged.
+          </p>
+        </div>
+        <div class="report-tools">
+          <span class="eyebrow">REPRODUCE</span>
+          <h2>Keep the inputs and the reasoning.</h2>
+          <p>
+            A downloaded report records this run. A rerun package retains small
+            inputs and records the digests of larger files for reselection.
+            Reopening always requires fresh checks.
+          </p>
+          <div>
+            <button id="export-report" disabled>Export report</button
+            ><button id="export-package" disabled>Export rerun package</button
+            ><button id="share-view">Copy instrument link</button>
+          </div>
+          <p class="support-line">
+            Exports are explicit local downloads. Instrument links contain no
+            artifact labels, contents or identifiers.
+          </p>
+        </div>
+      </section>
+      <details class="run-log">
+        <summary>Run history <span id="history-count">0 events</span></summary>
+        <ol id="history-list"></ol>
+      </details>
+      <footer class="workspace-footer">
+        <p id="build-identity">Loading verifier identity…</p>
+        <p>
+          World context and semantic explanations do not control verification
+          results.
+        </p>
+        <a href="/docs/admission/">Model admission and proof boundaries ↗</a
+        ><a href="/slbit.html">Meaning Observatory ↗</a>
+      </footer>
+    </main>
+    <dialog id="observation-dialog">
+      <form method="dialog">
+        <div class="dialog-heading">
+          <h2>Create input observation</h2>
+          <button value="close" aria-label="Close observation">×</button>
+        </div>
+      </form>
+      <p>
+        Record the exact text or URL string you supply. This does not fetch the
+        URL, authenticate a publisher, or establish that a claim is true.
+      </p>
+      <label for="observation-input">Text, URL or identity seed</label
+      ><textarea id="observation-input" rows="6" maxlength="131072"></textarea
+      ><button id="record-observation" class="primary">Record locally</button>
+      <p id="observation-result" aria-live="polite"></p>
+    </dialog>
+    <dialog id="world-dialog">
+      <form method="dialog">
+        <div class="dialog-heading">
+          <h2>World context</h2>
+          <button value="close" aria-label="Close world context">×</button>
+        </div>
+      </form>
+      <p>
+        City clocks and approximate astronomy. City selection does not locate
+        this verification run.
+      </p>
+      <div id="world-content"></div>
+    </dialog>
+    <div
+      id="workspace-message"
+      role="status"
+      class="workspace-message"
+      hidden
+    ></div>
+    <noscript
+      ><p class="empty-note">
+        Local verification requires JavaScript. Download published artifacts and
+        use the protocol-specific native tools from the
+        <a
+          href="https://github.com/JROChub/power_house/blob/main/docs/verification_guide.md"
+          >Power House reference</a
+        >.
+      </p></noscript
+    >
+    <script type="module" src="/labs/workspace.mjs"></script>
+  </body>
 </html>
