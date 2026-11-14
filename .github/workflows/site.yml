@@ -62,7 +62,9 @@ jobs:
           python3 -m unittest -v tests.test_tdm_declarations
 
       - name: Check Power House canonical compatibility
-        run: node --test tests/test_power_house_canonical.mjs
+        run: |
+          python3 scripts/build_labs_verifier.py --check
+          node --test tests/test_power_house_canonical.mjs tests/test_labs_workspace.mjs
 
       - name: Check research deep-link compatibility
         run: node tests/test_gate_legacy_links.mjs
@@ -116,6 +118,9 @@ jobs:
 
       - name: Exercise published-record inspection and stale-response safety
         run: .site-test-venv/bin/python tests/browser_home_evidence.py --root public
+
+      - name: Exercise Labs input freshness, scoped results and reproducible exports
+        run: .site-test-venv/bin/python tests/browser_labs_workspace.py --root public
 
       - name: Exercise research instruments and unavailable service states
         run: .site-test-venv/bin/python tests/browser_research_interfaces.py --root public

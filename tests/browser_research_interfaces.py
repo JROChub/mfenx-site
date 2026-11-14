@@ -52,8 +52,8 @@ def run(root: Path, chromium: str | None, output: Path | None) -> None:
                 page.set_viewport_size({"width": width, "height": 1000})
                 page.on("pageerror", lambda error: failures.append(str(error)))
 
-                page.goto(origin + "/labs/", wait_until="networkidle")
-                prepare_page(page, "/labs/")
+                page.goto(origin + "/labs/observatory/?reference=1", wait_until="networkidle")
+                prepare_page(page, "/labs/observatory/")
                 for mode in ("rootprint", "sfcs", "constant", "affine", "sparse", "committed"):
                     control = page.locator(f".proof-mode[data-mode='{mode}']")
                     control.click()

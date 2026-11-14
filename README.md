@@ -58,8 +58,10 @@ find public -type f \( -name '*.js' -o -name '*.mjs' \) -print0 \
 With the pinned Playwright browser runtime installed, run
 `python3 tests/browser_site_design.py --root public` for the complete route
 and responsive layout matrix, `tests/browser_home_evidence.py` for published
-record inspection, and `tests/browser_research_interfaces.py` for the research
-instruments. These accompany the verification and commercial security suites
+record inspection, and `tests/browser_labs_workspace.py` for scoped local verification and rerun
+exports, and `tests/browser_research_interfaces.py` for retained reference
+instruments. The browser profiles, limits and source-identity procedure are
+documented in [docs/LABS.md](docs/LABS.md). These accompany the verification and commercial security suites
 in the production deployment gate.
 
 Production changes should be reviewed as pull requests. Only a validated commit
