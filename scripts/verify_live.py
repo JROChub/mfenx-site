@@ -14,6 +14,12 @@ from urllib.request import Request, urlopen
 
 
 BLOCKED_ROUTES = (
+    "/app.js",
+    "/app.css",
+    "/bootstrap.js",
+    "/observatory.css",
+    "/labs/context.css",
+    "/labs/context-bootstrap.js",
     "/lightsout/atomic/",
     "/lightsout/atomic/index.html",
     "/lightsout/atomic/atomic.mjs",

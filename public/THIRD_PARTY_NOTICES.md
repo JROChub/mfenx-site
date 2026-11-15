@@ -37,7 +37,9 @@ License: MIT. The complete license text is published at
 D3 geographic rendering
 
 `vendor/d3/d3-geo.min.js` (3.1.1) and `vendor/d3/d3-array.min.js` (3.2.4)
-are redistributed with their ISC licenses in the same directory. Source:
+are redistributed with their license texts in the same directory. D3 uses
+the ISC license; the bundled GeographicLib MIT notice is also retained in
+`d3-geo.LICENSE`. Source:
 https://github.com/d3/d3-geo and https://github.com/d3/d3-array. Exact local
 digests and package sources are recorded in `labs/map/sources.json`.
 
