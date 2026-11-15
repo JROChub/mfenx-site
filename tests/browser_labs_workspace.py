@@ -31,7 +31,7 @@ def run(root, output):
                 accept_downloads=True, reduced_motion="reduce", service_workers="block"
             )
             context.add_init_script(
-                "Object.defineProperty(navigator,'clipboard',{value:{writeText:async v=>window.copied=v}})"
+                "Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async v=>window.copied=v}})"
             )
 
             def route(r):
@@ -263,11 +263,37 @@ def run(root, output):
                 "src", "/labs/map/"
             )
             frame = page.frame_locator("#world-content iframe")
-            expect(frame.locator("body")).to_have_attribute("data-map-ready", "true", timeout=30000)
+            expect(frame.locator("body")).to_have_attribute(
+                "data-map-ready", "true", timeout=30000
+            )
             expect(frame.locator("h1")).to_have_text("MFENX Map")
+            expect(frame.locator('.map-footer a[href="/labs/"]')).not_to_be_visible()
             frame.locator("#map-search").fill("Tokyo")
             frame.locator("#search-results button").first.click()
             expect(frame.locator("#selection-title")).to_have_text("Tokyo")
+            with page.expect_download() as embedded_download:
+                frame.locator("#export-view").click()
+            embedded_file = output / "embedded-map-view.json"
+            embedded_download.value.save_as(embedded_file)
+            embedded_record = json.loads(embedded_file.read_text())
+            assert (
+                embedded_record["schema"] == "mfenx/map-view/v1"
+                and embedded_record["selection"]["name"] == "Tokyo"
+            )
+            assert not any(
+                key in embedded_record
+                for key in ["artifact", "receipt", "rootprint", "policy"]
+            )
+            with context.expect_page() as opened:
+                frame.locator("#full-map").click()
+            full_map = opened.value
+            full_map.on("pageerror", lambda e: errors.append(str(e)))
+            full_map.wait_for_selector("body[data-map-ready=true]")
+            expect(full_map).to_have_url(origin + "/labs/map/")
+            expect(full_map.locator("h1")).to_have_text("MFENX Map")
+            expect(full_map.locator('.map-footer a[href="/labs/"]')).to_be_visible()
+            assert full_map.evaluate("window.opener===null")
+            full_map.close()
             page.goto("about:blank", wait_until="load")
             context.unroute_all(behavior="ignoreErrors")
             page.keyboard.press("Escape")

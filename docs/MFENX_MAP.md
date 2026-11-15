@@ -5,6 +5,10 @@ receive artifacts, proof attachments, fingerprints or labels from the workspace.
 The earlier scene, bootstrap and interface implementation have been removed.
 The former context URL redirects to this map; query parameters cannot restore
 the removed interface.
+When embedded in Labs, the map omits navigation back into another workspace
+inside the frame. Its explicit export and full-map controls are permitted by
+the frame configuration. Full-map navigation opens an independent window with
+`noopener`; no artifact content is transferred.
 
 Geometry and rendering
 

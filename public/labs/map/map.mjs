@@ -11,6 +11,7 @@ import {
   longitude,
   clamp,
 } from "./math.mjs";
+if (window.self !== window.top) document.body.dataset.embedded = "true";
 const d3 = globalThis.d3,
   $ = (id) => document.getElementById(id),
   node = (tag, value = "", cls = "") => {

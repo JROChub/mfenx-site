@@ -1491,7 +1491,10 @@ $("world-open").addEventListener("click", () => {
     frame.src = "/labs/map/";
     frame.title = "MFENX Map";
     frame.referrerPolicy = "no-referrer";
-    frame.setAttribute("sandbox", "allow-scripts allow-same-origin");
+    frame.setAttribute(
+      "sandbox",
+      "allow-scripts allow-same-origin allow-downloads allow-popups allow-popups-to-escape-sandbox",
+    );
     $("world-content").append(frame);
   }
   $("world-dialog").showModal();
