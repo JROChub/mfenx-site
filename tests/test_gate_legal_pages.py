@@ -9,7 +9,7 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1] / "public"
 PAGES = ("terms", "privacy", "refunds", "support")
-CONTACT = "mailto:lexluger.dev@proton.me"
+CONTACT = "mailto:licensing@mfenx.com"
 
 
 class Document(HTMLParser):
