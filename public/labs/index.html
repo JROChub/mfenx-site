@@ -46,7 +46,7 @@
             type="button"
             id="world-open"
           >
-            World context ↗
+            MFENX Map ↗
           </button>
         </div>
       </section>
@@ -256,7 +256,7 @@
       <footer class="workspace-footer">
         <p id="build-identity">Loading verifier identity…</p>
         <p>
-          World context and semantic explanations do not control verification
+          MFENX Map and semantic explanations do not control verification
           results.
         </p>
         <a href="/docs/admission/">Model admission and proof boundaries ↗</a
@@ -280,16 +280,16 @@
       ><button id="record-observation" class="primary">Record locally</button>
       <div id="observation-result" aria-live="polite"></div>
     </dialog>
-    <dialog id="world-dialog">
+    <dialog id="world-dialog" aria-labelledby="map-dialog-title">
       <form method="dialog">
         <div class="dialog-heading">
-          <h2>World context</h2>
-          <button value="close" aria-label="Close world context">×</button>
+          <h2 id="map-dialog-title">MFENX Map</h2>
+          <button value="close" aria-label="Close MFENX Map">×</button>
         </div>
       </form>
       <p>
-        City clocks and approximate astronomy. City selection does not locate
-        this verification run.
+        Explore geography, daylight and local time. Map selection does not
+        locate this verification run.
       </p>
       <div id="world-content"></div>
     </dialog>

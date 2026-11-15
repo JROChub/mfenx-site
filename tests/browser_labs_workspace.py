@@ -260,13 +260,14 @@ def run(root, output):
             assert not page.locator("#world-content iframe").count()
             page.locator("#world-open").click()
             expect(page.locator("#world-content iframe")).to_have_attribute(
-                "src", "/labs/observatory/"
+                "src", "/labs/map/"
             )
             frame = page.frame_locator("#world-content iframe")
-            expect(frame.locator("body")).to_have_class(
-                re.compile(r".*webgl-fallback.*"), timeout=30000
-            )
-            expect(frame.locator("#city-list .city-row").first).to_be_visible()
+            expect(frame.locator("body")).to_have_attribute("data-map-ready", "true", timeout=30000)
+            expect(frame.locator("h1")).to_have_text("MFENX Map")
+            frame.locator("#map-search").fill("Tokyo")
+            frame.locator("#search-results button").first.click()
+            expect(frame.locator("#selection-title")).to_have_text("Tokyo")
             page.goto("about:blank", wait_until="load")
             context.unroute_all(behavior="ignoreErrors")
             page.keyboard.press("Escape")

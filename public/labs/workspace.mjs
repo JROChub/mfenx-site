@@ -1488,8 +1488,8 @@ $("observation-input").addEventListener("input", () => {
 $("world-open").addEventListener("click", () => {
   if (!$("world-content").children.length) {
     const frame = document.createElement("iframe");
-    frame.src = "/labs/observatory/";
-    frame.title = "Orbital Observatory — independent world context";
+    frame.src = "/labs/map/";
+    frame.title = "MFENX Map";
     frame.referrerPolicy = "no-referrer";
     frame.setAttribute("sandbox", "allow-scripts allow-same-origin");
     $("world-content").append(frame);

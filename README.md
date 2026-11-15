@@ -59,8 +59,9 @@ With the pinned Playwright browser runtime installed, run
 `python3 tests/browser_site_design.py --root public` for the complete route
 and responsive layout matrix, `tests/browser_home_evidence.py` for published
 record inspection, and `tests/browser_labs_workspace.py` for scoped local verification and rerun
-exports, and `tests/browser_research_interfaces.py` for retained reference
-instruments. The browser profiles, limits and source-identity procedure are
+exports, and `tests/browser_research_interfaces.py` for research interfaces.
+MFENX Map rendering and source checks are described in
+[docs/MFENX_MAP.md](docs/MFENX_MAP.md). The browser profiles, limits and source-identity procedure are
 documented in [docs/LABS.md](docs/LABS.md). These accompany the verification and commercial security suites
 in the production deployment gate.
 

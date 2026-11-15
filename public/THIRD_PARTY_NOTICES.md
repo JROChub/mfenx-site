@@ -33,3 +33,20 @@ Source: <https://github.com/microsoft/onnxruntime/tree/v1.27.0/js/web>
 
 License: MIT. The complete license text is published at
 [`ckodmk/vendor/ort/LICENSE`](ckodmk/vendor/ort/LICENSE).
+
+D3 geographic rendering
+
+`vendor/d3/d3-geo.min.js` (3.1.1) and `vendor/d3/d3-array.min.js` (3.2.4)
+are redistributed with their license texts in the same directory. D3 uses
+the ISC license; the bundled GeographicLib MIT notice is also retained in
+`d3-geo.LICENSE`. Source:
+https://github.com/d3/d3-geo and https://github.com/d3/d3-array. Exact local
+digests and package sources are recorded in `labs/map/sources.json`.
+
+MFENX Map cartography
+
+Country geometry is derived from Natural Earth’s public-domain 1:50m Admin 0
+dataset. The source revision, upstream digest, selected display properties,
+coordinate rounding and display simplification are recorded in
+`labs/map/sources.json`. Terms: https://www.naturalearthdata.com/about/terms-of-use/.
+The detailed geometry is retained separately from the display approximation.
