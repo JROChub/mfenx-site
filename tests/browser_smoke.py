@@ -49,37 +49,21 @@ def main() -> int:
             home = context.new_page()
             home_requests: list[str] = []
             home.on("request", lambda request: home_requests.append(request.url))
-            assert_no_runtime_errors(home, failures, origin + "/labs/observatory/?reference=1")
+            assert_no_runtime_errors(home, failures, origin + "/labs/")
             try:
-                # finishBoot adds .hidden; its CSS deliberately makes the element
-                # invisible. Require completed startup, then its hidden state,
-                # rather than waiting for the completed screen to be visible.
-                home.wait_for_selector("#boot-screen.hidden", state="attached", timeout=20_000)
-                home.wait_for_selector("#boot-screen", state="hidden", timeout=20_000)
-                assert "LIGHTS OUT" in home.locator(".top-actions").inner_text()
-                nav_text = home.locator(".top-actions").inner_text()
-                assert "STATUS" not in nav_text and "72H" not in nav_text
-                assert not home.locator('a[href="status.html"], a[href="campaign.html"], a[href="register.html"]').count()
-                home.locator("#portal-top-toggle").click()
-                assert home.locator("#portal-drawer").get_attribute("aria-hidden") == "false"
-                home.locator("#portal-input").fill("MFENX browser smoke test")
-                home.locator("#portal-input-verify").click()
-                home.wait_for_function("document.querySelector('#portal-result')?.dataset.status === 'valid'", timeout=10_000)
-                home.locator("#portal-panel-close").click()
-                home.locator("#observatory-toggle").click()
-                assert "observatory-open" in (home.locator("body").get_attribute("class") or "")
-                home.locator("#observatory-close").click()
-                home.locator("#evaluation-toggle").click()
-                assert "evaluation-open" in (home.locator("body").get_attribute("class") or "")
-                home.locator("#evaluation-close").click()
-                home.locator("#sfcs-orbit-toggle").click()
-                assert home.locator("#sfcs-orbit-toggle").get_attribute("aria-expanded") == "true"
-                home.locator("#sfcs-orbit-run").click()
-                home.wait_for_function("document.querySelector('#sfcs-run-console')?.dataset.status === 'valid'", timeout=15_000)
+                home.wait_for_selector("body[data-workspace-ready=true]")
+                home.locator("#run-example").click()
+                home.wait_for_function("document.querySelector('#outcome-state').dataset.state === 'accepted'")
+                assert home.locator(".branch-node").count()==4
+                home.locator("#observation-open").click()
+                home.locator("#observation-input").fill("MFENX browser smoke test")
+                home.locator("#record-observation").click()
+                home.wait_for_function("document.querySelector('#observation-result').textContent.includes('Observation recorded locally')")
+                home.keyboard.press("Escape")
             except (AssertionError, Exception) as exc:
-                failures.append(f"retained research homepage interaction check: {exc}")
+                failures.append(f"Labs interaction check: {exc}")
             if any("rpc.mfenx.com" in url for url in home_requests):
-                failures.append("retained research homepage requested rpc.mfenx.com")
+                failures.append("Labs requested rpc.mfenx.com")
             home.close()
 
             for width in (320, 390, 768, 1440):

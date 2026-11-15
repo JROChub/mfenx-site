@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f7f8fa" />
+    <meta name="tdm-reservation" content="1" />
+    <meta name="tdm-policy" content="https://mfenx.com/tweek/policy/no-ai/" />
+    <meta name="robots" content="noai, noimageai" />
+    <title>MFENX</title>
+    <meta
+      name="description"
+      content="MFENX Map: inspect geography, compare local time and explore the changing boundary between day and night."
+    />
+    <link rel="canonical" href="https://mfenx.com/labs/map/" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="stylesheet" href="/labs/map/map.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#map-workspace">Skip to MFENX Map</a>
+    <main id="map-workspace" tabindex="-1">
+      <header class="map-header">
+        <div class="map-brand">
+          <a href="/labs/" aria-label="Return to verification workspace"
+            >MFENX</a
+          ><span class="divider"></span>
+          <h1>MFENX Map</h1>
+        </div>
+        <div class="header-links">
+          <span>Geography · light · local time</span
+          ><a href="/labs/map/" target="_blank" rel="noopener" id="full-map"
+            >Open full map ↗</a
+          >
+        </div>
+      </header>
+      <div class="map-toolbar">
+        <div class="search-wrap">
+          <label class="visually-hidden" for="map-search"
+            >Find a country, city, or latitude, longitude</label
+          ><svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10" cy="10" r="6" />
+            <path d="m15 15 6 6" /></svg
+          ><input
+            id="map-search"
+            type="search"
+            autocomplete="off"
+            placeholder="Find a country, city or coordinates"
+          />
+          <div
+            id="search-results"
+            class="search-results"
+            hidden
+            aria-label="Search results"
+          ></div>
+        </div>
+        <div
+          class="projection-controls"
+          role="group"
+          aria-label="Map projection"
+        >
+          <button id="globe-view" aria-pressed="true">Globe</button
+          ><button id="atlas-view" aria-pressed="false">Atlas</button>
+        </div>
+        <button
+          id="sources-open"
+          aria-expanded="false"
+          aria-controls="map-sources"
+        >
+          Sources & methods
+        </button>
+      </div>
+      <div class="map-layout">
+        <section class="map-stage" aria-label="Interactive geographic view">
+          <div class="stage-heading">
+            <span id="projection-label">ORTHOGRAPHIC / EARTH</span
+            ><span id="view-center">Center 20° N · 15° E</span>
+          </div>
+          <canvas
+            id="map-canvas"
+            tabindex="0"
+            role="img"
+            aria-label="Interactive geographic map. Drag to rotate; use arrow keys to rotate, plus or minus to zoom. Search provides an accessible alternative to map selection."
+          ></canvas>
+          <div id="canvas-fallback" hidden>
+            Map rendering is unavailable. Search and the place inspector remain
+            usable.
+          </div>
+          <div id="map-tooltip" hidden></div>
+          <div class="stage-controls">
+            <div>
+              <button id="zoom-in" aria-label="Zoom in">+</button
+              ><button id="zoom-out" aria-label="Zoom out">−</button
+              ><button
+                id="reset-view"
+                aria-label="Reset map orientation and zoom"
+              >
+                Reset view</button
+              ><button id="follow-sun">Face the Sun</button>
+            </div>
+            <div class="layer-controls">
+              <label
+                ><input type="checkbox" id="daylight-layer" checked /> Day /
+                night</label
+              ><label
+                ><input type="checkbox" id="borders-layer" checked />
+                Borders</label
+              >
+            </div>
+          </div>
+          <div class="stage-bottom">
+            <span id="pointer-position">Drag to explore · select a country</span
+            ><span id="render-status">Loading geographic data</span>
+          </div>
+        </section>
+        <aside class="map-inspector" aria-labelledby="selection-title">
+          <div class="inspector-eyebrow">
+            <span id="selection-kind">SELECTED PLACE</span
+            ><button
+              id="clear-selection"
+              aria-label="Clear geographic selection"
+            >
+              ×
+            </button>
+          </div>
+          <h2 id="selection-title">Earth, in context.</h2>
+          <p id="selection-subtitle">Select a country or search for a place.</p>
+          <div id="selection-detail"></div>
+          <div id="solar-detail"></div>
+          <section class="comparison">
+            <label for="compare-place">Compare local time</label
+            ><select id="compare-place">
+              <option value="">Choose a city</option>
+            </select>
+            <div id="comparison-detail"></div>
+          </section>
+          <div class="inspector-note">
+            Geographic context is independent of artifact verification. A
+            selected place is not the location of a verification run.
+          </div>
+        </aside>
+      </div>
+      <section class="time-console" aria-label="Map time">
+        <div class="time-heading">
+          <div>
+            <span class="eyebrow" id="time-mode">DEVICE CLOCK</span
+            ><time id="map-time">—</time>
+          </div>
+          <div class="time-actions">
+            <button id="time-back" aria-label="Move map time back one hour">
+              −1 h</button
+            ><button id="time-now">Now</button
+            ><button
+              id="time-forward"
+              aria-label="Move map time forward one hour"
+            >
+              +1 h</button
+            ><button id="export-view">Export view</button>
+          </div>
+        </div>
+        <label class="visually-hidden" for="map-time-offset"
+          >Map time offset in hours from now</label
+        ><input
+          id="map-time-offset"
+          type="range"
+          min="-24"
+          max="24"
+          step="0.25"
+          value="0"
+        />
+        <div class="time-scale">
+          <span>−24 h</span><span id="time-offset-label">Current time</span
+          ><span>+24 h</span>
+        </div>
+        <details class="instant-setting">
+          <summary>Inspect a specific UTC instant</summary>
+          <div>
+            <label for="map-instant">UTC date and time</label
+            ><input
+              id="map-instant"
+              type="datetime-local"
+              min="1800-01-01T00:00"
+              max="2100-12-31T23:59"
+            /><button id="apply-instant">Inspect instant</button
+            ><span id="instant-message" role="status"
+              >Solar calculations, 1800–2100. Map geography remains the
+              documented source snapshot.</span
+            >
+          </div>
+        </details>
+      </section>
+      <section id="map-sources" class="map-sources" hidden>
+        <h2>Sources and calculation scope</h2>
+        <p>
+          Country geometry:
+          <a
+            href="https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+            target="_blank"
+            rel="noopener"
+            >Natural Earth, 1:50m</a
+          >. Generalized cartography; names and boundaries follow that source
+          snapshot.
+          <a href="/labs/map/sources.json" target="_blank" rel="noopener"
+            >Source revisions, transformations and SHA-256 digests</a
+          >.
+        </p>
+        <p>
+          Time comes from this device. City clocks use the browser’s IANA
+          time-zone database. Solar position uses Meeus equations described in
+          <a
+            href="https://gml.noaa.gov/grad/solcalc/calcdetails.html"
+            target="_blank"
+            rel="noopener"
+            >NOAA’s calculation notes</a
+          >. The terminator shows geometric solar elevation; sunrise and sunset
+          use −0.833°. These are calculated approximations, not weather
+          observations or certified timestamps.
+        </p>
+        <p>
+          Distances use the shortest arc on a sphere of mean radius 6,371.0088
+          km. No flights, service routes, validator locations or live
+          infrastructure are inferred. Map processing and exports are local; map
+          assets are served from this site.
+        </p>
+      </section>
+      <footer class="map-footer">
+        <span>Made with Natural Earth</span
+        ><span id="data-summary"
+          >Local cartography · no external map service</span
+        ><a href="/labs/">Verification workspace ↗</a>
+      </footer>
+      <div class="visually-hidden" role="status" id="map-announcement"></div>
+    </main>
+    <noscript
+      ><p>
+        MFENX Map requires JavaScript for local geographic inspection and
+        calculations.
+        <a href="/labs/map/sources.json"
+          >Inspect the geographic source inventory.</a
+        >
+      </p></noscript
+    >
+    <script src="/vendor/d3/d3-array.min.js"></script>
+    <script src="/vendor/d3/d3-geo.min.js"></script>
+    <script type="module" src="/labs/map/map.mjs"></script>
+  </body>
+</html>

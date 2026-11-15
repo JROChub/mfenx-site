@@ -27,7 +27,7 @@ ROUTES = (
     "/terms/", "/privacy/", "/refunds/", "/support/",
     "/gate/account/", "/gate/checkout/", "/gate/license/",
     "/gate/payment/", "/gate/payment/billing/",
-    "/labs/", "/labs/observatory/", "/ckodmk/", "/sain/", "/tessaryn/",
+    "/labs/", "/labs/map/", "/labs/observatory/", "/ckodmk/", "/sain/", "/tessaryn/",
     "/tweek/", "/tweek/verify/", "/tweek/policy/no-ai/", "/tweek/policy/no-genai/",
     "/tweek/policy/search-only/", "/tweek/policy/all-reserved/", "/tweek/policy/allowed/",
     "/campaign.html", "/register.html", "/status.html", "/network/contracts.html", "/slbit.html",
@@ -147,9 +147,8 @@ def published_routes(root: Path) -> set[str]:
 def prepare_page(page, route: str) -> None:
     if route == "/labs/":
         page.wait_for_selector("body[data-workspace-ready='true']",state="attached")
-    elif route == "/labs/observatory/":
-        page.wait_for_selector("#boot-screen.hidden", state="attached", timeout=30_000)
-        page.wait_for_selector("#boot-screen", state="hidden", timeout=30_000)
+    elif route in {"/labs/map/", "/labs/observatory/"}:
+        page.wait_for_selector("body[data-map-ready='true']", state="attached", timeout=30_000)
     elif route == "/tessaryn/":
         page.wait_for_selector("#app[data-ready='true']", timeout=30_000)
     elif route == "/sain/":

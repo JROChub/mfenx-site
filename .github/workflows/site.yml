@@ -64,7 +64,8 @@ jobs:
       - name: Check Power House canonical compatibility
         run: |
           python3 scripts/build_labs_verifier.py --check
-          node --test tests/test_power_house_canonical.mjs tests/test_labs_workspace.mjs
+          node --test tests/test_power_house_canonical.mjs tests/test_labs_workspace.mjs tests/test_mfenx_map.mjs
+          python3 scripts/build_map_cartography.py
 
       - name: Check research deep-link compatibility
         run: node tests/test_gate_legacy_links.mjs
@@ -121,6 +122,9 @@ jobs:
 
       - name: Exercise Labs input freshness, scoped results and reproducible exports
         run: .site-test-venv/bin/python tests/browser_labs_workspace.py --root public
+
+      - name: Exercise MFENX Map geography, time, exports and rendering boundaries
+        run: .site-test-venv/bin/python tests/browser_mfenx_map.py --root public
 
       - name: Exercise research instruments and unavailable service states
         run: .site-test-venv/bin/python tests/browser_research_interfaces.py --root public

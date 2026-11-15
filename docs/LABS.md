@@ -42,11 +42,13 @@ invalidate the prior outcome. Worker messages also require the current request
 identifier and input revision.
 
 The Rootprint map and inspector require no WebGL. The list view provides
-keyboard-accessible object selection. World context loads only on request at
-`/labs/observatory/`; it receives no artifact content or identity from the
-workspace. Its clocks and approximate astronomy are contextual observations,
-not model-execution or network-location evidence. The prior instrument surface
-remains at `/labs/observatory/?reference=1` for compatibility.
+keyboard-accessible object selection. MFENX Map loads only on request at
+`/labs/map/`; it receives no artifact content or identity from the workspace.
+Its geographic selection, local clocks and calculated solar context are
+independent of artifact verification. The previous scene and instrument shell
+have been removed. The former URL redirects to the current map and does not
+expose another Labs interface. See [MFENX_MAP.md](MFENX_MAP.md) for map geometry,
+rendering, calculations and source identities.
 
 Reproduction and source identity
 
