@@ -178,6 +178,18 @@ class RuntimeDelivery(unittest.TestCase):
             elif target.fragment:
                 self.assertIn(target.fragment, self.page.ids)
 
+    def test_customer_journey_tool_matches_published_qualification_identity(self):
+        record = json.loads((ROOT / "evidence/runtime-purchase-20261115/qualification.json").read_text())
+        tool = ROOT / record["software"]["qualification_program_download"].lstrip("/")
+        self.assertEqual(hashlib.sha256(tool.read_bytes()).hexdigest(),
+                         record["software"]["qualification_program_sha256"])
+        self.assertNotIn(tool.name, {item.name for item in PACKET.iterdir()})
+        self.assertEqual({row["plan"] for row in record["plans"]}, {"team", "business", "private"})
+        self.assertTrue(all(row["transaction_status"] == "completed" and row["amount_due_minor"] == 0
+                            and row["final_subscription_status"] == "canceled"
+                            and row["post_cancellation_download_http_status"] == 403
+                            for row in record["plans"]))
+
     def test_documentation_enterprise_and_license_link_to_installation(self):
         for name in ("docs/index.html", "enterprise/index.html", "gate/license/index.html"):
             page = Document((ROOT / name).read_text())

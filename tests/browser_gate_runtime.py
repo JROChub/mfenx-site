@@ -59,7 +59,8 @@ def test_readable_installation_and_downloads(page, width):
     expect(page.get_by_role("heading", level=1)).to_have_text("Authenticate. Install. Accept.")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     expect(page.get_by_role("main")).to_be_visible()
-    expect(page.locator("a[download]")).to_have_count(8)
+    expect(page.locator("a[download]")).to_have_count(9)
+    expect(page.locator('a[download][href="/gate/downloads/qualify_purchased_runtime.py"]')).to_have_count(1)
     release_files = page.locator('a[download][href^="/gate/downloads/runtime-0.3.0rc3/"]')
     expect(release_files).to_have_count(7)
     for link in release_files.all():
