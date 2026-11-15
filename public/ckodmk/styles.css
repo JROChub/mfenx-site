@@ -146,3 +146,60 @@ footer p { color: var(--muted); font-size: 12px; }
   html { scroll-behavior: auto; }
   *,*::before,*::after { transition: none !important; animation: none !important; }
 }
+
+/* Evaluation workspace: shared visual proportions with the Technology workspace. */
+:root { --text: #24303a; --muted: #586772; --line: #dce2e7; font-family: Arial, Helvetica, sans-serif; }
+body { line-height: 1.65; }
+main { padding-inline: 40px; }
+.site-header { max-width: 1440px; margin-inline: auto; padding: 20px 40px; background: transparent; }
+.intro { padding: 32px 0 28px; gap: 40px; margin-bottom: 0; align-items: center; }
+.product-version { display: flex; flex-wrap: wrap; gap: 8px 18px; letter-spacing: .07em; color: var(--accent); }
+.product-version span { color: var(--muted); }
+h1 { margin: 10px 0; font-size: 14px; font-weight: 400; letter-spacing: .015em; }
+.intro > div > p:last-child { max-width: 72ch; line-height: 1.8; }
+.runtime-summary { gap: 10px 20px; padding: 16px 20px; border-left: 2px solid var(--line); background: #f0f3f6; }
+.runtime-summary div { flex-wrap: wrap; padding-bottom: 8px; }
+.workflow-guide { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); margin: 22px 0 36px; border: 1px solid var(--line); background: var(--surface); }
+.workflow-guide a { display: grid; align-content: start; gap: 8px; padding: 20px; color: var(--text); text-decoration: none; }
+.workflow-guide a + a { border-left: 1px solid var(--line); }
+.workflow-guide a:hover { background: #eef4f8; }
+.workflow-guide span { color: var(--accent); font-size: 12px; letter-spacing: .06em; }
+.workflow-guide small { color: var(--muted); font-size: 12px; }
+.workspace-header,.section-header { display: grid; grid-template-columns: minmax(190px,.7fr) minmax(0,1fr); gap: 32px; margin-bottom: 18px; }
+.section-label { color: var(--accent); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 7px; }
+.pcm-section,.workspace,.reference-section,.resources-section { margin-bottom: 40px; scroll-margin-top: 20px; }
+.scope-note { font-size: 12px; color: var(--muted); border-left: 2px solid #a6b8c6; padding: 8px 12px; margin-bottom: 16px; max-width: 100ch; }
+.pcm-input,.pcm-result,.file-workspace,.result-panel,.candidate-result { padding: 24px; }
+.pcm-result,.result-panel { background: #fbfcfd; }
+.pcm-input label { margin-bottom: 20px; gap: 8px; }
+.pcm-result header,.candidate-result header { padding-bottom: 16px; }
+.pcm-checks li { padding: 16px 0; gap: 12px; }
+.pcm-checks li > span { width: 20px; height: 24px; text-align: center; background: #eef2f5; }
+.decision-badge { background: #edf2f6; padding: 5px 10px; }
+.decision-badge.pass { background: #edf5f0; }
+.decision-badge.block,.decision-badge.fail { background: #faf0ef; }
+.quick-run { padding: 20px 24px; background: #f0f4f7; }
+.file-grid { gap: 18px; margin-top: 22px; }
+.workflow-actions,.run-actions,.export-actions { gap: 10px; margin-top: 18px; }
+.metric-grid > div,.candidate-result dl div { padding: 14px 0; }
+.timing-panel { padding: 24px; }
+.candidate-list button { padding: 14px 18px; flex-wrap: wrap; }
+.command-card { padding: 22px 24px; }
+.document-body { border-top: 1px solid var(--line); padding-top: 24px; max-width: 100ch; }
+.document-body p { color: var(--muted); margin-top: 10px; }
+footer { padding: 22px 40px; }
+@media (max-width: 900px) {
+  .intro { gap: 20px; }
+  .workspace-header,.section-header { grid-template-columns: 1fr; gap: 8px; }
+  .workflow-guide a { padding: 16px; }
+}
+@media (max-width: 680px) {
+  main { padding-inline: 16px; }
+  .site-header,footer { padding: 16px; }
+  .intro { padding: 24px 0; }
+  .runtime-summary { padding: 12px; grid-template-columns: 1fr; }
+  .workflow-guide { grid-template-columns: 1fr; margin: 18px 0 28px; }
+  .workflow-guide a + a { border-left: 0; border-top: 1px solid var(--line); }
+  .pcm-input,.pcm-result,.file-workspace,.result-panel,.candidate-result,.timing-panel,.quick-run,.command-card { padding: 16px; }
+  .pcm-section,.workspace,.reference-section,.resources-section { margin-bottom: 32px; }
+}
