@@ -708,3 +708,9 @@ svg {
     min-height: 450px;
   }
 }
+
+body[data-embedded="true"] .map-brand > a,
+body[data-embedded="true"] .map-brand .divider,
+body[data-embedded="true"] .map-footer > a {
+  display: none;
+}
