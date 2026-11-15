@@ -1,12 +1,12 @@
 "use strict";
 
-const CACHE_NAME = "ckodmk-browser-admission-20261113";
+const CACHE_NAME = "ckodmk-browser-workspace-20261115";
 const MAX_CORE_ASSET_BYTES = 16 * 1024 * 1024;
 const CORE = Object.freeze([
   "./",
   "./index.html",
   "./manifest.webmanifest",
-  "./styles.css?v=20260926-instrument",
+  "./styles.css?v=20261115-workspace",
   "./app.js?v=20260810h",
   "./browser-optimizer.js?v=20260810f",
   "./browser-gate.js?v=20261113-admission",

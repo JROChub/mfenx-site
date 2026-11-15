@@ -22,7 +22,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/powerhouse-logo.svg">
   <link rel="apple-touch-icon" href="assets/icon-192.png">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="styles.css?v=20260926-instrument">
+  <link rel="stylesheet" href="styles.css?v=20261115-workspace">
   <script src="vendor/ort/ort.wasm.min.js" integrity="sha384-W2a9V+AEW9nNVTsl4WkYb9OmIWx/xOM2HJY/aTYflneh497ZVsWN9NG3ezc+1SAk" defer></script>
   <script src="app.js?v=20260810h" defer></script>
   <script src="browser-optimizer.js?v=20260810f" defer></script>
@@ -49,9 +49,9 @@
   <main>
     <section class="intro" aria-labelledby="intro-title">
       <div>
-        <p class="product-version">CKODMK 0.5.2</p>
-        <h1 id="intro-title">Local model evaluation</h1>
-        <p>Verify a signed package or compare source and candidate models. Files are processed on this device.</p>
+        <p class="product-version">CKODMK 0.5.2 <span>MODEL EVALUATION WORKSPACE</span></p>
+        <h1 id="intro-title">Inspect the model. Evaluate the change.</h1>
+        <p>Authenticate a signed model package, or compare a candidate against its source under an explicit evaluation contract. Inspect each result before exporting the retained candidate.</p>
       </div>
       <dl class="runtime-summary" aria-label="Application properties">
         <div><dt>Execution</dt><dd>In this browser</dd></div>
@@ -61,6 +61,12 @@
       </dl>
     </section>
 
+    <nav class="workflow-guide" aria-label="Choose a workflow">
+      <a href="#pcm-gate"><span>01 / SIGNED PACKAGE</span><strong>Authenticate and replay</strong><small>Check issuer authority, artifact bindings and the declared behavioral contract.</small></a>
+      <a href="#workspace"><span>02 / MODEL COMPARISON</span><strong>Evaluate a candidate</strong><small>Compare local ONNX models against a dataset and independently approved settings.</small></a>
+      <a href="#results"><span>03 / REFERENCE EVIDENCE</span><strong>Inspect recorded runs</strong><small>Review published measurements. A recorded result is separate from your local run.</small></a>
+    </nav>
+
     <section id="pcm-gate" class="pcm-section" aria-labelledby="pcm-title" tabindex="-1">
       <header class="workspace-header">
         <div><p class="section-label">Admission gate</p>
@@ -68,6 +74,7 @@
           </div>
         <p>The candidate cannot be downloaded from this gate until its issuer signature, RootID, file bindings, validity period and required behavioral checks pass.</p>
       </header>
+      <p class="scope-note">Admission applies to this package and its declared checks. It does not establish general model safety or authorize a production deployment.</p>
       <div class="pcm-card">
         <div class="pcm-input">
           <label><span>PCM package</span><input id="pcm-file" type="file" accept=".pcm,application/json"><small>A signed CKODMK PCM containing model lineage, release authorization, source, candidate, contract and replay data.</small></label>
@@ -261,7 +268,7 @@
         </div>
       </details>
     </section>
-  <section class="document-body" aria-label="Enterprise admission update"><h2>Checkpoint and browser admission update</h2>
+  <section class="document-body resources-section" aria-label="Enterprise admission update"><h2>Checkpoint and browser admission update</h2>
           <p>Candidate 0.5.3rc1 requires the qualified Torch 2.13.0 runtime before checkpoint decoding. Changed browser inputs invalidate previous approval and superseded evaluation results cannot unlock candidate downloads.</p>
           <p><a href="/docs/admission/">Engineering, distributions and acceptance evidence</a></p>
           </section>
