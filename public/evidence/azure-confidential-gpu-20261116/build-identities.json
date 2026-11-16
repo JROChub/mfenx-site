@@ -1,0 +1,88 @@
+{
+  "schema": "mfenx/confidential-gpu-build-identities/v1",
+  "gate_wheel": {
+    "version": "1.1.0rc5",
+    "sha256": "sha256:ab26e5078d3f8ebc82b34a5e66995dc88cd9b5184ebed5c3ec70723b4ae74ece",
+    "bytes": 42421,
+    "repeated_build_bytes_equal": true
+  },
+  "native_client": {
+    "trustee_revision": "512fed65642015b849f38fb13bfdec7806639987",
+    "guest_revision": "da8d93f2797088a5f0636c8c1eeb31da73784fe8",
+    "upstream_lock_sha256": "2825e03527615a351dde2dabe2ad25edef483c3ac627ca2e2658863264ae5087",
+    "derived_lock_sha256": "2e2c2b0e99e48abb1c076fbb021bca1ab3476e8bd2fbda06f6e066795fda26bd",
+    "client_sha256": "3e1159bc90aecf0be18b2cd1b5709d135502969aee549a9f08757217e3112ff2",
+    "features": "default-tls,az-snp-vtpm-attester,nvidia-attester",
+    "profile": "az-snp-vtpm-nvidia"
+  },
+  "native_service": {
+    "schema": "mfenx/trustee-hardware-service-build/v1",
+    "source_revision": "512fed65642015b849f38fb13bfdec7806639987",
+    "upstream_lock_sha256": "2825e03527615a351dde2dabe2ad25edef483c3ac627ca2e2658863264ae5087",
+    "features": "coco-as-builtin-no-verifier,attestation-service",
+    "verifiers": [
+      "az-snp-vtpm",
+      "nvidia"
+    ],
+    "server_sha256": "fcb63a98a44257685fba4a7f9d1f3c87e65e029cd7a9bb6c964c2dbff978031b",
+    "manifest_sha256": "47b9179cafd319fde3188fe85d1452835cfe2fabeeb94966365f295e85f5b284",
+    "azure_snp_verifier_sha256": "5134e5125c625506f0165bb7bd0d3ff0a51fc988a55da5e4dcec2fc73a5f0669",
+    "jwt_source_sha256": "d5c9983a93acad17bafdffe587b98de2908cdaa3f6f1ecec6263ba8eba3ec852",
+    "token_validity": {
+      "leeway_seconds": 0,
+      "validate_nbf": true
+    },
+    "requires_all_24_sha256_pcrs": true
+  },
+  "boot": {
+    "schema": "mfenx/qualification-efi-disk/v1",
+    "qualified": false,
+    "secret_material_included": false,
+    "vhd_bytes": 1073742336,
+    "vhd_sha256": "83658ea6071b6cd91940bd83b583cbcd5d13e9d54156ca67f776cc782efabfc3",
+    "files": {
+      "EFI/BOOT/BOOTX64.EFI": "6fe6e1bcbe6cf6baec8e056d40361ca1aa715cc04ddcc2855351de060b84350b",
+      "EFI/BOOT/grubx64.efi": "ac4bebfb86731945a58d71bae828ea72e5d4451d708913024a768e8820f8111f",
+      "EFI/ubuntu/grubx64.efi": "ac4bebfb86731945a58d71bae828ea72e5d4451d708913024a768e8820f8111f",
+      "EFI/BOOT/grub.cfg": "0f85ab2711af3377b155e4d2e37ed65cea9bb9917885fa2709433964057adb4f",
+      "EFI/ubuntu/grub.cfg": "0f85ab2711af3377b155e4d2e37ed65cea9bb9917885fa2709433964057adb4f",
+      "EFI/mfenx/vmlinuz": "384892088fe233e2ed8000a5f0c9eac8a81a2eb0481cd2ee1818545b85dee2a4",
+      "EFI/mfenx/initrd.gz": "8223f6acfe2e021044d16c853676eb5603420fc02992a78a6355e81536319f28",
+      "EFI/mfenx/boot-public.der": "6ee20fc01a82f0123e4be4be61da3adf1e3bc7445000e457b9f203e2c7850f39"
+    }
+  },
+  "verity": {
+    "schema": "mfenx/azure-verity-probe-build/v1",
+    "qualified": false,
+    "model_key_present": false,
+    "verity_root_hash": "aabd5881ae9f06dd64509330fcbc5c030e5b49d87f776d4d3f253b231e95aa1c",
+    "salt": "ce556d577c88f3cb906edbce2e1952215b14ab72fae61cea58f7de67e99757a3",
+    "data_blocks": 531453,
+    "hash_offset": 2176831488,
+    "files": {
+      "runtime.squashfs": {
+        "sha256": "9eff059bdab5fd8b89113e46fe4629fc7f4cee562ec752f147395fcc11b0944f",
+        "bytes": 2176831488
+      },
+      "runtime.verity": {
+        "sha256": "85c8de802ecbaf4be26ab978f7c75d79b3d7183f50a58b84961afa938c62eeb9",
+        "bytes": 17145856
+      },
+      "initrd.gz": {
+        "sha256": "8223f6acfe2e021044d16c853676eb5603420fc02992a78a6355e81536319f28",
+        "bytes": 55374119
+      }
+    },
+    "runtime_source": "gpu-verity-owner-fde",
+    "preloaded_crypto": "aesni_intel"
+  },
+  "authenticode_sha256": {
+    "grub": "6fbd7c01a9acf020d2cd7197f16ed381b83669e443c5686e211a499f608b8983",
+    "shim": "724de6844dd0fe618ba5776c7bca0728be38a6544e24e44ef259b987b7abce80",
+    "kernel": "6ae46532fd5adcc000456acba3c804c7c8f17e9e48fef33aadf52cceb6dc53dd"
+  },
+  "boot_certificate_sha256": "sha256:6ee20fc01a82f0123e4be4be61da3adf1e3bc7445000e457b9f203e2c7850f39",
+  "appraisal_certificate_sha256": "sha256:0faedb167ee3b05052ed19a0943653720222b963431d2df2746691c05599cced",
+  "workload_source_sha256": "sha256:ab3ba17da11f40dd5d93e8e1462e09bdee44c7e0fd9aec918cd3166a3f124d5b",
+  "activation_verifier_source_sha256": "sha256:a2e0e2cc050d21592421d26e157d1c88ea09a15b4b9085550ed7af39ba3c3e3f"
+}

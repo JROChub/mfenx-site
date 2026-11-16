@@ -1,0 +1,8 @@
+{
+  "schema": "mfenx/azure-gpu-producer-check/v1",
+  "verity_positive_verified": true,
+  "changed_runtime_block_rejected": true,
+  "public_bootstrap_template_matches_qualified_program": true,
+  "efi_vhd_footer_and_capacity_valid": true,
+  "hardware_requalification_performed_by_this_check": false
+}

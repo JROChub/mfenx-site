@@ -1,0 +1,7 @@
+{
+  "schema": "mfenx/qualification-retirement/v1",
+  "temporary_resource_group_absent": true,
+  "verified_unix_seconds": 1794826402,
+  "gpu_and_temporary_disks_images_storage_removed": true,
+  "cleanup_guard_stopped_after_absence_verified": true
+}

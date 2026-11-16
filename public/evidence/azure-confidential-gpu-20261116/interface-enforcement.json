@@ -1,0 +1,7 @@
+{
+  "schema": "mfenx/confidential-workload-interface-check/v1",
+  "ssh_exec_denied": true,
+  "ssh_exec_exit": 255,
+  "unapproved_command_output_absent": true,
+  "undeclared_http_endpoints_denied": true
+}

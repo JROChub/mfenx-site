@@ -1,0 +1,11 @@
+{
+  "schema": "mfenx/azure-platform-appraisal/v1",
+  "signature_valid": true,
+  "issuer": "https://sharedcus.cus.attest.azure.net",
+  "azure_compliance": "azure-compliant-cvm",
+  "secure_boot": true,
+  "caller_challenge_bound": false,
+  "scope": "Platform appraisal only; does not authorize a workload or model key.",
+  "issued_at": 1794812154,
+  "expires_at": 1794840954
+}

@@ -1,0 +1,10 @@
+{
+  "schema": "mfenx/confidential-gpu-broker-outage/v1",
+  "started_unix_ns": 1794825664762809600,
+  "approved_model_key_reads_before_outage": 4,
+  "broker_connection_unavailable": true,
+  "scope": "Broker interruption after two legitimate recovery key deliveries; lease enforcement observed separately.",
+  "result_observed_unix_ns": 1794825731080359460,
+  "authenticated_completed_report_after_outage": true,
+  "expired_native_calls": 0
+}

@@ -70,6 +70,9 @@ jobs:
       - name: Authenticate archived Azure CPU qualification evidence
         run: node --test tests/test_azure_evidence.mjs
 
+      - name: Authenticate archived Azure confidential GPU evidence
+        run: node --test tests/test_azure_gpu_evidence.mjs
+
       - name: Check research deep-link compatibility
         run: node tests/test_gate_legacy_links.mjs
 
