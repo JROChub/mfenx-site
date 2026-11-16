@@ -1,0 +1,58 @@
+{
+  "actual_guest_policy_denied": true,
+  "requested_command": [
+    "/usr/bin/id"
+  ],
+  "cli_exit_code": 0,
+  "policy_decision": {
+    "decision": "deny",
+    "input": {
+      "argList": [
+        "/usr/bin/id"
+      ],
+      "capabilities": "[unprivileged]",
+      "containerID": "c43ce6e6e51d9e909e8f6aa8ed536d7b91c6d84d64b472d07ee0cb2b98e4c7b0",
+      "envList": [
+        "TERM=<<redacted>>",
+        "HOSTNAME=<<redacted>>",
+        "PATH=<<redacted>>",
+        "BUILD_DIR=<<redacted>>",
+        "APP_IDENTITY_ENDPOINT=<<redacted>>",
+        "Fabric_ApplicationName=<<redacted>>",
+        "Fabric_CodePackageName=<<redacted>>",
+        "Fabric_Epoch=<<redacted>>",
+        "Fabric_Id=<<redacted>>",
+        "Fabric_NetworkingMode=<<redacted>>",
+        "Fabric_NodeIPOrFQDN=<<redacted>>",
+        "Fabric_ReplicaId=<<redacted>>",
+        "Fabric_ReplicaName=<<redacted>>",
+        "Fabric_ServiceDnsName=<<redacted>>",
+        "Fabric_ServiceName=<<redacted>>",
+        "IDENTITY_API_VERSION=<<redacted>>",
+        "IDENTITY_HEADER=<<redacted>>",
+        "IDENTITY_SERVER_THUMBPRINT=<<redacted>>"
+      ],
+      "groups": [
+        {
+          "id": "0",
+          "name": "root"
+        }
+      ],
+      "noNewPrivileges": false,
+      "umask": "0022",
+      "user": {
+        "id": "0",
+        "name": "root"
+      },
+      "workingDir": "/"
+    },
+    "reason": {
+      "errors": [
+        "invalid command",
+        "invalid env list: APP_IDENTITY_ENDPOINT",
+        "invalid noNewPrivileges",
+        "invalid user"
+      ]
+    }
+  }
+}

@@ -31,12 +31,12 @@
       </nav>
     </header>
     <main class="page" id="content" tabindex="-1">
-<section class="document-head"><div><div class="section-label">MFENX / Measured runtime</div><h1>Measured runtime references</h1><p>Boot identity, independent policy and explicit vendor recovery requirements.</p></div><aside>Gate 1.1.0rc4<br>14 November 2026<br>Confidential model execution unqualified</aside></section><div class="document-grid document-body"><nav class="contents" aria-label="On this page"><a href="#scope">Compatibility and scope</a><a href="#references">Reference format and authority</a><a href="#image">Image construction</a><a href="#observed">Observed enforcement</a><a href="#tests">Regression evidence</a><a href="#sources">References</a><a href="#downloads">Source and observations</a></nav><div class="reading"><p>Gate 1.1.0rc4 adds an explicit encrypted-policy v2 path for a self-contained
+<section class="document-head"><div><div class="section-label">MFENX / Measured runtime</div><h1>Measured runtime references</h1><p>Boot identity, independent policy and explicit vendor recovery requirements.</p></div><aside>Gate 1.1.0rc4<br>14 November 2026<br>Voltage TDX profile unqualified</aside></section><div class="document-grid document-body"><nav class="contents" aria-label="On this page"><a href="#scope">Compatibility and scope</a><a href="#references">Reference format and authority</a><a href="#image">Image construction</a><a href="#observed">Observed enforcement</a><a href="#tests">Regression evidence</a><a href="#sources">References</a><a href="#downloads">Source and observations</a></nav><div class="reading"><p>Gate 1.1.0rc4 adds an explicit encrypted-policy v2 path for a self-contained
 TDX EFI RAM-root workload. This is a reference implementation with tested
 parsing, policy enforcement and measured boot. Confidential model execution
 remains unqualified on the inspected allocations: the broker denied the key
 because the platform did not satisfy the required firmware baseline. Neither
-CPU nor GPU protected model inference is represented as completed.</p>
+CPU nor GPU protected model inference on those allocations is represented as completed. The separately scoped <a href="/docs/admission/azure/">Azure SEV-SNP CPU profile</a> subsequently completed protected key release, retained inference, revocation and recovery.</p>
 <h2 id="scope">Compatibility and scope</h2>
 
 <p>Encrypted-policy v1 retains its exact Initdata requirement. The v2 policy adds

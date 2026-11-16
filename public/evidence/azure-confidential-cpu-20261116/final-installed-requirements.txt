@@ -1,0 +1,13 @@
+cffi==2.1.1
+cryptography==50.0.0
+flatbuffers==25.12.19
+mfenx-gate @ file:///tmp/mfenx_gate-1.1.0rc4-py3-none-any.whl#sha256=0d426d3ed5ba0209617e1585fc3360fc78c6145408b4cfeef862621d9008e35c
+ml_dtypes==0.6.0
+numpy==2.5.5
+onnx==1.23.2
+onnxruntime==1.32.0
+packaging==26.3
+protobuf==7.36.2
+pycparser==3.12
+typing_extensions==4.16.0
+

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="tdm-reservation" content="1" />
+    <meta name="tdm-policy" content="https://mfenx.com/tweek/policy/no-ai/" />
+    <meta name="robots" content="noai, noimageai" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f8fa" />
+    <title>MFENX</title>
+    <meta
+      name="description"
+      content="MFENX Azure SEV-SNP confidential CPU model admission: measured workload, scoped key release, retained inference and recovery evidence."
+    />
+    <link rel="canonical" href="https://mfenx.com/docs/admission/azure/" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="stylesheet" href="/gate.css?v=20260926-instrument" />
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="site-header">
+      <a class="wordmark" href="/" aria-label="MFENX home">MFENX</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/gate/">Gate</a>
+        <a href="/lightsout/">Lights Out</a>
+        <a href="/labs/">Technology</a>
+        <a href="/docs/">Developers</a>
+        <a href="/company/">Company</a>
+        <a href="/pricing/">Pricing</a>
+        <a class="nav-start" href="/verify/">Verify a receipt</a>
+      </nav>
+    </header>
+    <main class="page" id="content" tabindex="-1">
+<section class="document-head"><div><div class="section-label">MFENX / Confidential CPU execution</div><h1>Protected model admission on Azure</h1><p>Measured SEV-SNP execution, recipient-bound key release and retained-byte inference, demonstrated at the deployment boundary.</p></div><aside>Profile azure-aci-sevsnp-cpu/v1<br>16 November 2026 UTC<br>Gate 1.1.0rc4</aside></section>
+<div class="document-grid document-body"><nav class="contents" aria-label="On this page"><a href="#scope">Qualified scope</a><a href="#boundary">Trust and key delivery</a><a href="#observations">Observed enforcement</a><a href="#identities">Artifact identities</a><a href="#compatibility">Version compatibility</a><a href="#reproduce">Reproduction and commissioning</a><a href="#evidence">Retained evidence</a></nav><div class="reading">
+<h2 id="scope">Qualified scope</h2>
+<p>The Azure CPU reference profile completed protected decryption, exact-byte admission and native ONNX inference inside an Azure Confidential Container Instance using AMD SEV-SNP. Independent verification authenticated Microsoft Azure Attestation signatures and the measured workload policy. The same immutable image completed initial execution, recovery after model-key revocation, and recovery after activation-authority unavailability.</p>
+<p>This qualification covers one self-contained, 10,055-byte public Optdigits ONNX model and the recorded runtime, workload policy and authorities. All 1,797 predictions matched an independent reference; 1,729 matched the dataset labels. Source and candidate weights were identical. These observations establish neither a compression gain nor general model safety. No confidential GPU execution is qualified by this CPU result. The separate SFCS proof remains a bounded, fixed-model Optdigits evaluation relation; it does not prove arbitrary GPU kernels or this ONNX runtime.</p>
+<p>The tested path is a finite reference batch, not a public inference service or a sharded-model runtime. The existing loader limits remain in force. The dataset and original model are public. Encrypting this distribution demonstrates delivery enforcement; it cannot make previously public weights secret.</p>
+<h2 id="boundary">Trust and key delivery</h2>
+<pre><code>Independent HSM release signature + approved model and contract
+    → encrypted model in digest-pinned workload image
+    → measured SEV-SNP guest + approved CCE policy
+    → fresh attestation + recipient-bound Key Vault release
+    → AES-GCM authentication inside the protected workload
+    → exact plaintext identity + existing Gate retained-byte loader
+    → short-lived signed policy + authorized native inference
+    → lease expiry: session terminated; no further native calls</code></pre>
+<p>The key-release policy requires the approved measured CCE digest and the authenticated Azure attestation claims, including disabled debugging and migration and the supported compliance state. Azure Key Vault Premium releases the scoped wrapping key through the upstream secure-key-release sidecar to its attested recipient. The workload identity has key get/release permissions; it cannot sign activation policies or administer the vault. The sidecar has no public ingress.</p>
+<p>Release and activation signing use distinct non-exportable P-256 HSM keys. The RSA-HSM wrapping key is exportable only under its immutable attestation release policy. It is not a non-exportable signing key. The workload pins the activation public key and the complete policy template; a publisher outside the guest signs short-lived policies. Qualification leases lasted 60 seconds and the verifier caps remaining validity at five minutes. A new grant does not renew an already retained session.</p>
+<p>Trust includes AMD's hardware boundary, Azure's measured guest and CCE enforcement, Microsoft Azure Attestation, Key Vault, the approved image, the existing verifier and the independent release/policy authorities. The attestation service JWT has an eight-hour lifetime. Live observation additionally required a report issued within 120 seconds and bound to the exact report digest and run nonce. This must not be described as a five-minute hardware token. Public report tokens lack a recipient key and cannot themselves obtain a model key.</p>
+<p>The report is an assertion from the approved attested program, authenticated through Microsoft Azure Attestation. It is not a mathematical execution proof or a standalone implementation of AMD endorsement-chain verification. Confidentiality does not extend to vulnerabilities inside the trusted workload, arbitrary side channels, or unqualified accelerator paths. Python object deletion does not establish hardware zeroization.</p>
+<p>Platform references: <a href="https://learn.microsoft.com/en-us/azure/container-instances/confidential-containers-attestation-concepts">Azure measured-policy attestation</a> and <a href="https://learn.microsoft.com/en-us/azure/confidential-computing/skr-policy-examples">Key Vault attestation release rules</a>. The retained deployment evidence below establishes the MFENX-specific observations.</p>
+<h2 id="observations">Observed enforcement</h2>
+<table><caption>Actual final-image observations; software tests are recorded separately</caption><thead><tr><th scope="col">Boundary</th><th scope="col">Observed effect</th></tr></thead><tbody>
+<tr><th scope="row">Protected execution</th><td>Scoped key release, authenticated decryption and retained loading completed. All 1,797 predictions matched the reference in three independently attested runs.</td></tr>
+<tr><th scope="row">Ciphertext and key faults</th><td>A changed ciphertext with its ciphertext digest refreshed still failed GCM authentication. A wrong AES key also failed before model parsing.</td></tr>
+<tr><th scope="row">Session expiry</th><td>Each successful run waited for its actual lease to expire. The session terminated and zero additional native inference calls occurred.</td></tr>
+<tr><th scope="row">Key revocation and recovery</th><td>Disabling the actual wrapping key caused native key-release HTTP 403 and denied activation. Re-enabling it and restarting under a fresh lease restored protected inference.</td></tr>
+<tr><th scope="row">Wrong measured policy</th><td>The same workload image with a changed CCE policy was denied at native key release while the wrapping key remained enabled. No evaluation report was produced.</td></tr>
+<tr><th scope="row">Missing recipient</th><td>Key Vault rejected a real final-workload attestation token lacking recipient keys. This tests a missing recipient, not a different valid recipient's private key.</td></tr>
+<tr><th scope="row">Stale activation</th><td>An expired signed application grant denied activation before any model-key request.</td></tr>
+<tr><th scope="row">Authority unavailable</th><td>Removing access to the actual activation object denied activation before key release. Restoring access and issuing a fresh grant restored the complete protected run.</td></tr>
+<tr><th scope="row">Unapproved command</th><td>The final measured guest denied execution of /usr/bin/id. The guest policy decision was checked because Azure CLI returned zero despite that denial.</td></tr>
+</tbody></table>
+<p>The 22 integration unit tests cover bounded acquisition, signed activation and preparation failures. They supplement the deployment observations; their success alone does not qualify hardware. Archived reports were issued after session expiry to include the termination test. Historical signature verification does not make those expired grants usable for activation.</p>
+<h2 id="identities">Artifact identities</h2>
+<dl><dt>Profile</dt><dd><code>azure-aci-sevsnp-cpu/v1</code></dd><dt>Model SHA-256</dt><dd><code>efaf1bec54e8eea3d49f6ff5abef1482ca3f69775e5978772913032d75ad9ff9</code></dd><dt>CCE policy SHA-256</dt><dd><code>3b7edc19963ce5fde2ebee02e738af4408ae54df0a2aecb137f4287bf74d66fe</code></dd><dt>Workload image digest</dt><dd><code>sha256:77ddda60bbb961ea47eeb7c8c2b99807d2a6eff0f5ab1d327b5b8f2130fdd22e</code></dd></dl>
+<p>The <a href="/evidence/azure-confidential-cpu-20261116/source-identity.json">source record</a> identifies the tested source, merged revision, dependency lock, sidecar and frozen Gate wheel. The <a href="/evidence/azure-confidential-cpu-20261116/deployment-template.json">recorded deployment template</a> retains the exact tested policy. Resource names refer to a retired qualification deployment and must be replaced during commissioning.</p>
+<h2 id="compatibility">Version compatibility</h2>
+<table><caption>Distinct supported release channels</caption><thead><tr><th scope="col">Component</th><th scope="col">Role in this record</th></tr></thead><tbody>
+<tr><th scope="row">Public Gate 1.0.1 / Receipt v1 browser</th><td>Existing receipt protocol remains unchanged. The published browser authenticated the new HSM receipt, model and contract; a mutated model was rejected. Replay remained NOT_PERFORMED.</td></tr>
+<tr><th scope="row">Gate 1.1.0rc4</th><td>The existing frozen enterprise/admission wheel supplies retained model loading and serving policy. Its bytes and version were not replaced.</td></tr>
+<tr><th scope="row">CKODMK 0.5.2</th><td>The public browser/package channel is unchanged.</td></tr>
+<tr><th scope="row">CKODMK 0.5.3rc1</th><td>The qualification producer actually evaluated the standard ONNX model using explicitly recorded ONNX Runtime 1.32.0. This does not silently upgrade the legacy Gate issuance adapter.</td></tr>
+<tr><th scope="row">Azure integration profile v1</th><td>Additive deployment integration in the Gate repository. Receipt v1, PHA and Rootprint identities retain their established meanings.</td></tr>
+</tbody></table>
+<h2 id="reproduce">Reproduction and authority commissioning</h2>
+<p>The <a href="https://github.com/JROChub/mfenx-gate/tree/53d16f8b08d26c3bb21573425edb20da672c9b61/integrations/azure">reviewed integration</a> includes context preparation, pinned image construction, signed activation publication and tests. Prepare an encrypted context using independently approved public key metadata, publish an immutable image, generate and review its CCE policy, and enroll the resulting exact measurement in a dedicated wrapping key's release policy. Start with deny policy and lock the approved policy immutable after readback. A changed image requires a newly commissioned policy/key.</p>
+<p>The retained release receipt and signed activation grants can be authenticated offline with the included public keys. The archived MAA signatures, report bindings and artifact digests can also be checked offline. Reproducing live protected key delivery requires a new qualified Azure deployment and authorized keys. An imported report does not perform that deployment's verification.</p>
+<p>The qualification authorities were real Azure HSM keys, used for this named test scope. They were not customer production authorities. Each customer must enroll its own release and policy roots, permissions, protected minimum epoch/sequence, recovery procedure and independent approvals. Temporary qualification resources are retired after evidence collection; this reference does not commission a multi-tenant production fleet or establish protection against a privileged policy authority restoring old state.</p>
+<p>The historical <a href="/docs/admission/measured/">Voltage TDX firmware denial</a> and <a href="/docs/admission/encrypted/#qualification">earlier GPU observations</a> retain their original scope. Azure's accepted CPU profile does not qualify those configurations or waive their failed requirements.</p>
+<h2 id="evidence">Retained evidence</h2>
+<ul><li><a href="/evidence/azure-confidential-cpu-20261116/qualification.json">Qualification manifest and observed boundaries</a> · <a href="/evidence/azure-confidential-cpu-20261116/SHA256SUMS">Exact file checksums</a></li>
+<li><a href="/evidence/azure-confidential-cpu-20261116/final-positive-result.json">Initial attested run</a> · <a href="/evidence/azure-confidential-cpu-20261116/final-recovery-result.json">Key-recovery run</a> · <a href="/evidence/azure-confidential-cpu-20261116/final-authority-recovery-result.json">Authority-recovery run</a></li>
+<li><a href="/evidence/azure-confidential-cpu-20261116/standard-release/release-receipt.json">HSM-signed Receipt v1</a> · <a href="/evidence/azure-confidential-cpu-20261116/standard-release/issuer-public.der" download>Release public key</a> · <a href="/evidence/azure-confidential-cpu-20261116/standard-release/evaluation-report.json">Actual CKODMK evaluation</a></li>
+<li><a href="/evidence/azure-confidential-cpu-20261116/azure-integration-source.zip" download>Integration source, tests and dependency lock</a> · <a href="/evidence/azure-confidential-cpu-20261116/final-azure-unit-tests.log">22 software tests</a> · <a href="/evidence/azure-confidential-cpu-20261116/final-cleanup.json">Qualification resource cleanup</a></li></ul>
+</div></div></main>
+    <footer class="site-footer">
+      <span>mfenx LLC</span>
+      <nav aria-label="Footer">
+        <a href="/verify/">Free verifier</a><a href="/docs/">Documentation</a
+        ><a href="/enterprise/#data-flow">Data handling</a
+        ><a href="/labs/">Research</a>
+      </nav>
+      <span class="end-note">San Francisco, California</span>
+    </footer>
+  </body>
+</html>

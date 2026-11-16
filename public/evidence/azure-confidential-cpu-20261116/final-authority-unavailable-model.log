@@ -1,0 +1,3 @@
+[0;93m2026-11-16 04:59:07.123017382 [W:onnxruntime:Default, telemetry_1ds.cc:613 operator()] Failed to persist telemetry device ID; using an in-memory identifier[m
+{"activation": "DENIED", "stage": "activation", "error_type": "HTTPError", "reason": "operation failed"}
+

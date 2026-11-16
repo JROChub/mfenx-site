@@ -1,0 +1,29 @@
+[0;93m2026-11-16 04:31:36.072606084 [W:onnxruntime:Default, telemetry_1ds.cc:613 operator()] Failed to persist telemetry device ID; using an in-memory identifier[m
+test_authentic_lease_authorizes_only_fixed_release (test_activation.LeaseTests.test_authentic_lease_authorizes_only_fixed_release) ... ok
+test_changed_release_rejects (test_activation.LeaseTests.test_changed_release_rejects) ... ok
+test_changed_runtime_rejects_even_with_authority_signature (test_activation.LeaseTests.test_changed_runtime_rejects_even_with_authority_signature) ... ok
+test_epoch_below_floor_rejects (test_activation.LeaseTests.test_epoch_below_floor_rejects) ... ok
+test_expired_lease_rejects (test_activation.LeaseTests.test_expired_lease_rejects) ... ok
+test_modified_signature_rejects (test_activation.LeaseTests.test_modified_signature_rejects) ... ok
+test_overlarge_response_rejects (test_activation.LeaseTests.test_overlarge_response_rejects) ... ok
+test_overlong_lease_rejects (test_activation.LeaseTests.test_overlong_lease_rejects) ... ok
+test_wrong_authority_rejects (test_activation.LeaseTests.test_wrong_authority_rejects) ... ok
+test_wrong_deployment_rejects (test_activation.LeaseTests.test_wrong_deployment_rejects) ... ok
+test_retained_approval_encrypts_payload_without_writing_plaintext_key (test_prepare.PreparationTests.test_retained_approval_encrypts_payload_without_writing_plaintext_key) ... {"encrypted_model_sha256": "sha256:9357906836fea75440f4b2dc869330fa842b0495cbf52fed5235f8b0ffba17ca", "descriptor_sha256": "sha256:90a0b3017407bf2b5f8235e300f47b83fc0047a2dcc03c9d88be28ba20d2e121", "plaintext_key_written": false}
+ok
+test_unprotected_authority_rejects (test_prepare.PreparationTests.test_unprotected_authority_rejects) ... ok
+test_unqualified_wheel_rejects (test_prepare.PreparationTests.test_unqualified_wheel_rejects) ... ok
+test_wrong_dataset_rejects_before_output_creation (test_prepare.PreparationTests.test_wrong_dataset_rejects_before_output_creation) ... ok
+test_correct_pinned_key_unwraps_exact_model_key (test_qualification.DistributionTests.test_correct_pinned_key_unwraps_exact_model_key) ... ok
+test_duplicate_service_keys_reject (test_qualification.DistributionTests.test_duplicate_service_keys_reject) ... ok
+test_key_service_failure_never_returns_material (test_qualification.DistributionTests.test_key_service_failure_never_returns_material) ... ok
+test_modified_wrapped_key_rejects (test_qualification.DistributionTests.test_modified_wrapped_key_rejects) ... ok
+test_noncanonical_jwk_rejects (test_qualification.DistributionTests.test_noncanonical_jwk_rejects) ... ok
+test_oversized_service_response_rejects (test_qualification.DistributionTests.test_oversized_service_response_rejects) ... ok
+test_unapproved_key_type_rejects (test_qualification.DistributionTests.test_unapproved_key_type_rejects) ... ok
+test_unapproved_public_identity_rejects (test_qualification.DistributionTests.test_unapproved_public_identity_rejects) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 2.344s
+
+OK

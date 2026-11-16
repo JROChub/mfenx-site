@@ -67,6 +67,9 @@ jobs:
           node --test tests/test_power_house_canonical.mjs tests/test_labs_workspace.mjs tests/test_mfenx_map.mjs
           python3 scripts/build_map_cartography.py
 
+      - name: Authenticate archived Azure CPU qualification evidence
+        run: node --test tests/test_azure_evidence.mjs
+
       - name: Check research deep-link compatibility
         run: node tests/test_gate_legacy_links.mjs
 
