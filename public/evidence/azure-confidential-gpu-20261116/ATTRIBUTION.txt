@@ -1,0 +1,1 @@
+Optdigits: E. Alpaydin and C. Kaynak,1998,UCI Machine Learning Repository,DOI10.24432/C50P49,CC BY4.0. Model and dataset are the existing public MFENX qualification fixture. Neither UCI nor the dataset authors endorse MFENX. Third-party components retain their own notices.

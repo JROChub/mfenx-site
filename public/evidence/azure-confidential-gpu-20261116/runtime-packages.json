@@ -1,0 +1,238 @@
+{
+  "source": "Accepted immutable SquashFS metadata",
+  "packages": [
+    {
+      "name": "cffi",
+      "version": "2.1.1",
+      "metadata_sha256": "sha256:558bafb9093a8e790175d9ecff9688382981d744877dad86fd6770db0f4dc918"
+    },
+    {
+      "name": "cryptography",
+      "version": "50.0.0",
+      "metadata_sha256": "sha256:d4e345f82cb783877d73261f00303577cdf20d13229176c2d03a0a5603cb3ab5"
+    },
+    {
+      "name": "flatbuffers",
+      "version": "25.12.19",
+      "metadata_sha256": "sha256:9f38239f96faa21522a6aadab6912e1e560708bbe9c9f696a0679c9403fa089e"
+    },
+    {
+      "name": "mfenx-ckodmk",
+      "version": "0.5.1",
+      "metadata_sha256": "sha256:f5cbe062bbe757b2ee4bb6d64eb1a36f4d27f325222ea13304826adf5d009288"
+    },
+    {
+      "name": "mfenx-gate",
+      "version": "1.1.0rc5",
+      "metadata_sha256": "sha256:026cc85c3fb71883aeebd68fc9768376bf2e04adc615b6a065d0e714a6f2e731"
+    },
+    {
+      "name": "ml_dtypes",
+      "version": "0.6.0",
+      "metadata_sha256": "sha256:363d582174259be78c619e314216fc8979e5a5ec245337ee236b244945df3f01"
+    },
+    {
+      "name": "numpy",
+      "version": "2.5.4",
+      "metadata_sha256": "sha256:e2b909d6a37d76c2bc130f528d7fed0c517322bce16dc7846b6a6df30e200403"
+    },
+    {
+      "name": "nvidia-cublas-cu12",
+      "version": "12.9.1.4",
+      "metadata_sha256": "sha256:f5060547144e45c6bf8d000bf50f2428514ecc7eddd2cc255db9f898352bd146"
+    },
+    {
+      "name": "nvidia-cuda-nvrtc-cu12",
+      "version": "12.9.86",
+      "metadata_sha256": "sha256:2db271b84ab76428cbe8c147c861571d19cc0ee212114a1ca111c0b2678c072a"
+    },
+    {
+      "name": "nvidia-cuda-runtime-cu12",
+      "version": "12.9.79",
+      "metadata_sha256": "sha256:0ef5626898a1a85bf43b738b90bd64e366d819e2b0365e8ae43e3497f4c396d6"
+    },
+    {
+      "name": "nvidia-cudnn-cu12",
+      "version": "9.17.1.4",
+      "metadata_sha256": "sha256:a16c6f216fb354918fd52af7b0964d0ed3e19f803925688b8a322e104120145e"
+    },
+    {
+      "name": "nvidia-cufft-cu12",
+      "version": "11.4.1.4",
+      "metadata_sha256": "sha256:a70bee0c7929b928d36310f0c6f3e06f3752b4b617161659688e610a38470888"
+    },
+    {
+      "name": "nvidia-curand-cu12",
+      "version": "10.3.10.19",
+      "metadata_sha256": "sha256:a4db37db3c980c39e8f22b375d9ec57caf4b3f350225322317fdde02c03dfe1e"
+    },
+    {
+      "name": "nvidia-nvjitlink-cu12",
+      "version": "12.9.86",
+      "metadata_sha256": "sha256:c986710b54d3d1ee28d1ccf7bacf324ddc3e17783077fecc7c60183f761dbc9d"
+    },
+    {
+      "name": "onnx",
+      "version": "1.23.2",
+      "metadata_sha256": "sha256:65823abddbbfc93f52ed50f41a80f705eff466f3068d1709babdbb37303544b9"
+    },
+    {
+      "name": "onnxruntime-gpu",
+      "version": "1.26.0",
+      "metadata_sha256": "sha256:055fa69e5fc9df5f75c8ab34998b460a074eb7508f623d0a1a2ee5ef87821263"
+    },
+    {
+      "name": "packaging",
+      "version": "26.3",
+      "metadata_sha256": "sha256:70fdb89fc4d4a9a043bf7372b8972bcc883fddff34ab55e9cf80d73875384763"
+    },
+    {
+      "name": "pip",
+      "version": "26.1.2",
+      "metadata_sha256": "sha256:17832de47b5dc23e46253ba16462520036f28d9a27d5c30157784952ca4e69b2"
+    },
+    {
+      "name": "protobuf",
+      "version": "7.36.2",
+      "metadata_sha256": "sha256:445916389cc3a87d5f815d763192372a17a221339d474cb661523157bf07d61c"
+    },
+    {
+      "name": "pycparser",
+      "version": "3.12",
+      "metadata_sha256": "sha256:ad8db5fe2b0e0a3b0e8419fe5041b80be92470a40b06bd9c1462a0a8bb637c92"
+    },
+    {
+      "name": "autocommand",
+      "version": "2.2.2",
+      "metadata_sha256": "sha256:3800d9b91dceea2065a6ed6279383362e97ac38b8e56b9343f404ee531860099"
+    },
+    {
+      "name": "backports.tarfile",
+      "version": "1.2.0",
+      "metadata_sha256": "sha256:8215c54ead77d9dc5a108a25c6bdc72b5999aa6f62c9499a440359412afa5a51"
+    },
+    {
+      "name": "importlib_metadata",
+      "version": "8.7.1",
+      "metadata_sha256": "sha256:a3e38b9ee4326289d4864704f30e299ee769e2309ce9f4a75f0de1a50ad0a356"
+    },
+    {
+      "name": "jaraco.text",
+      "version": "4.0.0",
+      "metadata_sha256": "sha256:5c2fd09012c954f139b10624978d5335a654c34014cd06f6f466ca683dbc9c56"
+    },
+    {
+      "name": "jaraco.context",
+      "version": "6.1.0",
+      "metadata_sha256": "sha256:0435ebfc52055c5a9974ed20c171b6454383eaf9dbb1508814ba7ad97c59d712"
+    },
+    {
+      "name": "jaraco.functools",
+      "version": "4.4.0",
+      "metadata_sha256": "sha256:2e79da8dc3469924abe3ac8b22a3feb5692a79bf9f47bbc86b6535d618641849"
+    },
+    {
+      "name": "more-itertools",
+      "version": "10.8.0",
+      "metadata_sha256": "sha256:6ab3515145abe58b067f087c867631cf4cf5d653fed81b9642ee12086c3904b8"
+    },
+    {
+      "name": "packaging",
+      "version": "26.0",
+      "metadata_sha256": "sha256:3362bb7d6a26da2962ba8daaa4785cd0bacac21aba908a1195cc8f59580a265a"
+    },
+    {
+      "name": "platformdirs",
+      "version": "4.4.0",
+      "metadata_sha256": "sha256:bbc5216d5f4c77bfbc57227264d52e66bccde71ccf79e75e1a6046d029d30223"
+    },
+    {
+      "name": "tomli",
+      "version": "2.4.0",
+      "metadata_sha256": "sha256:f5ac0a1f8fba908b4646cd655309e91aad969b6787616ac571ca462a3832ffce"
+    },
+    {
+      "name": "wheel",
+      "version": "0.46.3",
+      "metadata_sha256": "sha256:22910aa97ca89cbcc20a019e27fe31360b7929a4bd66ca0d310f99a44f6ccd35"
+    },
+    {
+      "name": "zipp",
+      "version": "3.23.0",
+      "metadata_sha256": "sha256:bdd67d4d16cf0bf3b893e7d18cd3d2d774adb82f37ed985bc7770c607226b35b"
+    },
+    {
+      "name": "setuptools",
+      "version": "84.1.0",
+      "metadata_sha256": "sha256:adc9c90a8475c9efce59d6dbe2bfdfc3a68a9806a83b7771245ac6e9bb0e8649"
+    },
+    {
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "metadata_sha256": "sha256:b05084ca1d50879865178d9fff9fabeab61bdfb1f361bfbde95421ffc8f9be46"
+    },
+    {
+      "name": "wheel",
+      "version": "0.47.0",
+      "metadata_sha256": "sha256:d6e8cbbfa21513ed46be4027e61784b131b12c5cafacbde6913ce5ad01767643"
+    }
+  ],
+  "gpu_dependency_wheels": [
+    {
+      "package": "onnxruntime-gpu",
+      "version": "1.26.0",
+      "filename": "onnxruntime_gpu-1.26.0-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "9e6e4fb1ec9ae1cf456534d9115f106ab2a1ae96fa513b4ed0f4795302b4a2c6",
+      "size_bytes": 276978254
+    },
+    {
+      "package": "nvidia-cuda-runtime-cu12",
+      "version": "12.9.79",
+      "filename": "nvidia_cuda_runtime_cu12-12.9.79-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "sha256": "25bba2dfb01d48a9b59ca474a1ac43c6ebf7011f1b0b8cc44f54eb6ac48a96c3",
+      "size_bytes": 3493179
+    },
+    {
+      "package": "nvidia-cublas-cu12",
+      "version": "12.9.1.4",
+      "filename": "nvidia_cublas_cu12-12.9.1.4-py3-none-manylinux_2_27_x86_64.whl",
+      "sha256": "453611eb21a7c1f2c2156ed9f3a45b691deda0440ec550860290dc901af5b4c2",
+      "size_bytes": 581242350
+    },
+    {
+      "package": "nvidia-cufft-cu12",
+      "version": "11.4.1.4",
+      "filename": "nvidia_cufft_cu12-11.4.1.4-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "sha256": "c67884f2a7d276b4b80eb56a79322a95df592ae5e765cf1243693365ccab4e28",
+      "size_bytes": 200877592
+    },
+    {
+      "package": "nvidia-curand-cu12",
+      "version": "10.3.10.19",
+      "filename": "nvidia_curand_cu12-10.3.10.19-py3-none-manylinux_2_27_x86_64.whl",
+      "sha256": "49b274db4780d421bd2ccd362e1415c13887c53c214f0d4b761752b8f9f6aa1e",
+      "size_bytes": 68295626
+    },
+    {
+      "package": "nvidia-cudnn-cu12",
+      "version": "9.17.1.4",
+      "filename": "nvidia_cudnn_cu12-9.17.1.4-py3-none-manylinux_2_27_x86_64.whl",
+      "sha256": "b5083ced291edb2baf8eab09951c6bc58b79b2023c4ec885657a63acdf51d0bd",
+      "size_bytes": 647835891
+    },
+    {
+      "package": "nvidia-cuda-nvrtc-cu12",
+      "version": "12.9.86",
+      "filename": "nvidia_cuda_nvrtc_cu12-12.9.86-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl",
+      "sha256": "210cf05005a447e29214e9ce50851e83fc5f4358df8b453155d5e1918094dcb4",
+      "size_bytes": 89568129
+    },
+    {
+      "package": "nvidia-nvjitlink-cu12",
+      "version": "12.9.86",
+      "filename": "nvidia_nvjitlink_cu12-12.9.86-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl",
+      "sha256": "e3f1171dbdc83c5932a45f0f4c99180a70de9bd2718c1ab77d14104f6d7147f9",
+      "size_bytes": 39748338
+    }
+  ]
+}

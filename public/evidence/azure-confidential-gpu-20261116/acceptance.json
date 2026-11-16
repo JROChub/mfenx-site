@@ -1,0 +1,203 @@
+{
+  "schema": "mfenx/confidential-gpu-acceptance/v1",
+  "profile": "az-snp-vtpm-verity-nvidia/v1",
+  "owner": "MFENX maintainers",
+  "fixture": "Recorded public Optdigits ONNX/dataset and immutable runtime",
+  "tests": [
+    {
+      "id": "CG01",
+      "required_effect": "Authenticated approved CPU platform and complete measured boot",
+      "observed_effect": "Both independently checked boot/reference records",
+      "result": "OBSERVED",
+      "evidence": [
+        "initial/observation.json",
+        "recovery/observation.json",
+        "initial/broker-negatives.json",
+        "recovery/broker-negatives.json",
+        "recovery/broker-outage.json",
+        "interface-enforcement.json",
+        "retirement.json"
+      ]
+    },
+    {
+      "id": "CG02",
+      "required_effect": "Fresh native CPU/GPU appraisal and conditional key release",
+      "observed_effect": "Recovery CPU and GPU appraisals affirming; four cumulative approved model-key reads",
+      "result": "OBSERVED",
+      "evidence": [
+        "initial/observation.json",
+        "recovery/observation.json",
+        "initial/broker-negatives.json",
+        "recovery/broker-negatives.json",
+        "recovery/broker-outage.json",
+        "interface-enforcement.json",
+        "retirement.json"
+      ]
+    },
+    {
+      "id": "CG03",
+      "required_effect": "Wrong boot-PCR policy denies admission",
+      "observed_effect": "Two native denials and zero model/native calls per run",
+      "result": "OBSERVED",
+      "evidence": [
+        "initial/observation.json",
+        "recovery/observation.json",
+        "initial/broker-negatives.json",
+        "recovery/broker-negatives.json",
+        "recovery/broker-outage.json",
+        "interface-enforcement.json",
+        "retirement.json"
+      ]
+    },
+    {
+      "id": "CG04",
+      "required_effect": "Wrong GPU-device policy denies admission",
+      "observed_effect": "Two native denials and zero model/native calls per run",
+      "result": "OBSERVED",
+      "evidence": [
+        "initial/observation.json",
+        "recovery/observation.json",
+        "initial/broker-negatives.json",
+        "recovery/broker-negatives.json",
+        "recovery/broker-outage.json",
+        "interface-enforcement.json",
+        "retirement.json"
+      ]
+    },
+    {
+      "id": "CG05",
+      "required_effect": "Authenticated plaintext and retained CUDA execution",
+      "observed_effect": "Both1797-class-decision digests match independent reference; no CPU fallback",
+      "result": "OBSERVED",
+      "evidence": [
+        "initial/observation.json",
+        "recovery/observation.json",
+        "initial/broker-negatives.json",
+        "recovery/broker-negatives.json",
+        "recovery/broker-outage.json",
+        "interface-enforcement.json",
+        "retirement.json"
+      ]
+    },
+    {
+      "id": "CG06",
+      "required_effect": "Changed ciphertext pathname cannot substitute loaded model",
+      "observed_effect": "Actual retained model completes after staged ciphertext substitution",
+      "result": "OBSERVED",
+      "evidence": [
+        "initial/observation.json",
+        "recovery/observation.json",
+        "initial/broker-negatives.json",
+        "recovery/broker-negatives.json",
+        "recovery/broker-outage.json",
+        "interface-enforcement.json",
+        "retirement.json"
+      ]
+    },
+    {
+      "id": "CG07",
+      "required_effect": "Corrupted AEAD content and wrong key",
+      "observed_effect": "Two controlled authentication faults denied per run before corrupted-model parsing",
+      "result": "OBSERVED",
+      "evidence": [
+        "initial/observation.json",
+        "recovery/observation.json",
+        "initial/broker-negatives.json",
+        "recovery/broker-negatives.json",
+        "recovery/broker-outage.json",
+        "interface-enforcement.json",
+        "retirement.json"
+      ]
+    },
+    {
+      "id": "CG08",
+      "required_effect": "Local release revocation at serving boundary",
+      "observed_effect": "Zero further native calls; sessionTERMINATED",
+      "result": "OBSERVED",
+      "evidence": [
+        "initial/observation.json",
+        "recovery/observation.json",
+        "initial/broker-negatives.json",
+        "recovery/broker-negatives.json",
+        "recovery/broker-outage.json",
+        "interface-enforcement.json",
+        "retirement.json"
+      ]
+    },
+    {
+      "id": "CG09",
+      "required_effect": "Thirty-second retained serving lease expiry",
+      "observed_effect": "Zero further native calls; sessionTERMINATED",
+      "result": "OBSERVED",
+      "evidence": [
+        "initial/observation.json",
+        "recovery/observation.json",
+        "initial/broker-negatives.json",
+        "recovery/broker-negatives.json",
+        "recovery/broker-outage.json",
+        "interface-enforcement.json",
+        "retirement.json"
+      ]
+    },
+    {
+      "id": "CG10",
+      "required_effect": "Restart and fresh readmission",
+      "observed_effect": "Second protected run and fresh affirming CPU/GPU appraisals",
+      "result": "OBSERVED",
+      "evidence": [
+        "initial/observation.json",
+        "recovery/observation.json",
+        "initial/broker-negatives.json",
+        "recovery/broker-negatives.json",
+        "recovery/broker-outage.json",
+        "interface-enforcement.json",
+        "retirement.json"
+      ]
+    },
+    {
+      "id": "CG11",
+      "required_effect": "Broker outage after legitimate key delivery",
+      "observed_effect": "Broker unavailable while protected batch completes and lease expiry remains enforced",
+      "result": "OBSERVED",
+      "evidence": [
+        "initial/observation.json",
+        "recovery/observation.json",
+        "initial/broker-negatives.json",
+        "recovery/broker-negatives.json",
+        "recovery/broker-outage.json",
+        "interface-enforcement.json",
+        "retirement.json"
+      ]
+    },
+    {
+      "id": "CG12",
+      "required_effect": "No alternate remote command or model-loading interface",
+      "observed_effect": "SSHsessiondeniedexit255; undeclared HTTP endpoints404",
+      "result": "OBSERVED",
+      "evidence": [
+        "initial/observation.json",
+        "recovery/observation.json",
+        "initial/broker-negatives.json",
+        "recovery/broker-negatives.json",
+        "recovery/broker-outage.json",
+        "interface-enforcement.json",
+        "retirement.json"
+      ]
+    },
+    {
+      "id": "CG13",
+      "required_effect": "Retirement of temporary infrastructure",
+      "observed_effect": "Azure resource group absent after final capture",
+      "result": "OBSERVED",
+      "evidence": [
+        "initial/observation.json",
+        "recovery/observation.json",
+        "initial/broker-negatives.json",
+        "recovery/broker-negatives.json",
+        "recovery/broker-outage.json",
+        "interface-enforcement.json",
+        "retirement.json"
+      ]
+    }
+  ]
+}

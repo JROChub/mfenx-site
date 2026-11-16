@@ -1,0 +1,45 @@
+{
+  "schema": "mfenx/confidential-gpu-software-tests/v1",
+  "groups": [
+    {
+      "name": "Gate regression",
+      "collected": 136,
+      "passed": 103,
+      "skipped": 33,
+      "failures": 0,
+      "reason_for_skips": "Explicit hardware/proof opt-ins were not selected in this software command."
+    },
+    {
+      "name": "Azure SNP integration and observation authentication",
+      "passed": 15,
+      "failures": 0,
+      "skipped": 0
+    },
+    {
+      "name": "Bounded static TPM parser",
+      "passed": 5,
+      "failures": 0,
+      "skipped": 0
+    },
+    {
+      "name": "Azure signed activation protocol",
+      "passed": 22,
+      "failures": 0,
+      "skipped": 0
+    },
+    {
+      "name": "Native Azure verifier selected tests",
+      "passed": 28,
+      "failures": 0,
+      "ignored": 0,
+      "filtered_out": 34
+    },
+    {
+      "name": "Actual CUDA regression on supported stock kernel",
+      "passed": 10,
+      "failures": 0,
+      "skipped": 0
+    }
+  ],
+  "scope": "Software groups and live acceptance groups are distinct; no software-only result substitutes for native hardware appraisal."
+}

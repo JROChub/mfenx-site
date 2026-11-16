@@ -1,0 +1,127 @@
+{
+  "exp": 1794840954,
+  "iat": 1794812154,
+  "iss": "https://sharedcus.cus.attest.azure.net",
+  "jti": "8a85504469845ff89f28d6a9cb9ebd63d50d497e86ebabf63e2961011b393e15",
+  "nbf": 1794812154,
+  "secureboot": true,
+  "x-ms-attestation-type": "azurevm",
+  "x-ms-azurevm-attestation-protocol-ver": "2.0",
+  "x-ms-azurevm-attested-pcr-values": {
+    "pcr0": "NyvzQ0NFA5YioAl4S1BKSI79JqTS1VHRLjnTrH3iMts=",
+    "pcr1": "O5gcj/R5dFRuwt04uAD2+dM+98yW8+5+EDoticZd17M=",
+    "pcr2": "Mbqy2hyaimBZ6sWaS35d7AZRkKg0/OGL6zS/XM0+NEM=",
+    "pcr3": "PUWM/lXMA+ofRD8VYr7sjfUcdeFKn8+acjShPxmOeWk=",
+    "pcr4": "kvJDHRP1lOnsbkfs7FSvE5oqM2Wcdzx0f8NNBcvEcfc=",
+    "pcr5": "D+fYCwHV3PXZnNsipabvbjtgWq+sZ98uTPtbqGtTuSM=",
+    "pcr6": "CKPCD9OJGDit7uyk9s6OwZ6ehY/N4Ax8HLKxZy4gP+4=",
+    "pcr7": "8BTly/opfueHqXarxRvB1n4j4bnkpgEooRBt0K3vDFs="
+  },
+  "x-ms-azurevm-attested-pcrs": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "x-ms-azurevm-bootdebug-enabled": false,
+  "x-ms-azurevm-dbvalidated": true,
+  "x-ms-azurevm-dbxvalidated": true,
+  "x-ms-azurevm-debuggersdisabled": true,
+  "x-ms-azurevm-default-securebootkeysvalidated": true,
+  "x-ms-azurevm-elam-enabled": false,
+  "x-ms-azurevm-flightsigning-enabled": false,
+  "x-ms-azurevm-hvci-policy": 0,
+  "x-ms-azurevm-hypervisordebug-enabled": false,
+  "x-ms-azurevm-is-windows": false,
+  "x-ms-azurevm-kerneldebug-enabled": false,
+  "x-ms-azurevm-machinearchitecture": "x64",
+  "x-ms-azurevm-osbuild": "NotApplication",
+  "x-ms-azurevm-osdistro": "Ubuntu",
+  "x-ms-azurevm-ostype": "Linux",
+  "x-ms-azurevm-osversion-major": 22,
+  "x-ms-azurevm-osversion-minor": 4,
+  "x-ms-azurevm-signingdisabled": true,
+  "x-ms-azurevm-testsigning-enabled": false,
+  "x-ms-azurevm-vmid": "DE596BB3-5D7A-4C15-AE6F-3B52B732C8E9",
+  "x-ms-isolation-tee": {
+    "x-ms-attestation-type": "sevsnpvm",
+    "x-ms-compliance-status": "azure-compliant-cvm",
+    "x-ms-runtime": {
+      "keys": [
+        {
+          "e": "AQAB",
+          "key_ops": [
+            "sign"
+          ],
+          "kid": "HCLAkPub",
+          "kty": "RSA",
+          "n": "s_asgAABdc_7xGnmJRLpRGTs8JQx5SN726AYpsGKccOgbH3YfJ8zKHTwTNU5uzAaqCOAmfcqkRu1c4fdkaZ9Cqjfqrlh4toBbjjfjtiB59hyakabez8ZxNpCRvi8rX6u7d8vEQpr8iNMyPB8mopPhNKVLG8fyKo154wXa-tLNbYo8Rib1S-PSyPwNzNsSq5DPIMcQBSxhUoqQ9u7f8at8dOptcRmMtKyWELK5bm8hP4SF80jNl8EewRGWCgf5bCH20QAZfFVk4H6D7WkNAHCv5hRST7S3L8seFx3uRkmmLXOG76vNgZrqo25SyxS77YYQdgkGtjO_b0tM8d4-qC_ZQ"
+        },
+        {
+          "e": "AQAB",
+          "key_ops": [
+            "encrypt"
+          ],
+          "kid": "HCLEkPub",
+          "kty": "RSA",
+          "n": "pYFsFAABLSOHOhQL3tBWazcpkybb3fWHHwq9qMqW_AaD1atIsVYU6PlfSCZAEgjWQhjzzkPVvxQ4hB2y5U-zEy636o2WEO8_1FmaqZDx4Cx6FAsgN4mjYccwRt0KHiyGqnKrpAzUmWHr3we9rkVPh17rURKTif5fiP6wXZNtHb2SeJoW52eDkX3zN3UolodU4rord9WZln-4bpv5wIUhlb0MV-Y-dQgdiEMJhFjJDO07of0kBNTGHHd7HWHZUC4POgzgNYCdvdPH3nErnpVtRXc5ldoBwOZr-V36uMzlwL_9-BcbNV2h1vz66i88ym0qXEuHuCiQfQf0PTKufO6BgQ"
+        }
+      ],
+      "user-data": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "vm-configuration": {
+        "console-enabled": true,
+        "hardware-sealing-policy": "hash",
+        "root-cert-thumbprint": "6nZZnYaJc4KqUZ_yvA-mucFdYNouvlPnITnNMXsHl-0",
+        "secure-boot": true,
+        "tpm-enabled": true,
+        "tpm-persisted": true,
+        "vmUniqueId": "DE596BB3-5D7A-4C15-AE6F-3B52B732C8E9"
+      }
+    },
+    "x-ms-sevsnpvm-authorkeydigest": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "x-ms-sevsnpvm-bootloader-svn": 10,
+    "x-ms-sevsnpvm-chip-family": "Genoa",
+    "x-ms-sevsnpvm-chipid": "18f1624fe739bbc87f826df1092d655681b3ca2c525f9b0ebe07503b9197238395d0b4b6bf4007d510a1ae3c4a47f4f1402db81da06576efcf598039c0fa4a7c",
+    "x-ms-sevsnpvm-ciphertext-hiding-dram-enabled": false,
+    "x-ms-sevsnpvm-cxl-allowed": false,
+    "x-ms-sevsnpvm-familyId": "00252000000000000000000000000000",
+    "x-ms-sevsnpvm-guestsvn": 3,
+    "x-ms-sevsnpvm-hostdata": "0000000000000000000000000000000000000000000000000000000000000000",
+    "x-ms-sevsnpvm-idkeydigest": "942fd93ebde6ea7a96efadeafc60f1c6b3d10e703b1dafd7555b92f7f3d32d0e006767648cba5b102af3d65756af4177",
+    "x-ms-sevsnpvm-imageId": "02000000000000000000000000000000",
+    "x-ms-sevsnpvm-is-debuggable": false,
+    "x-ms-sevsnpvm-launchmeasurement": "6587d41e46995d71808f7d92d859e0ed093bea3c55a342c866a20cd1a213ae4e20241bdbc44d5255222da65cce1c7f48",
+    "x-ms-sevsnpvm-mem-aes256-xts-required": false,
+    "x-ms-sevsnpvm-microcode-svn": 88,
+    "x-ms-sevsnpvm-migration-allowed": false,
+    "x-ms-sevsnpvm-page-swap-disabled": false,
+    "x-ms-sevsnpvm-rapl-disabled": false,
+    "x-ms-sevsnpvm-reportdata": "1f7917df29f74f677aef765b981e0756462bada8e0e5d452e2dcb85b6c82936b0000000000000000000000000000000000000000000000000000000000000000",
+    "x-ms-sevsnpvm-reportid": "b136b84faf3044a02038b2931a5b51cd291356f708319d306f7666c8add5cc5a",
+    "x-ms-sevsnpvm-singlesocket": false,
+    "x-ms-sevsnpvm-smt-allowed": true,
+    "x-ms-sevsnpvm-snpfw-svn": 27,
+    "x-ms-sevsnpvm-tee-svn": 0,
+    "x-ms-sevsnpvm-vmpl": 0
+  },
+  "x-ms-policy-hash": "QsNi9UE365SgcskuV_a4p-uFQyGlNcIlQkrsi0UIy7o",
+  "x-ms-runtime": {
+    "keys": [
+      {
+        "e": "AQAB",
+        "key_ops": [
+          "encrypt",
+          "verify"
+        ],
+        "kid": "TpmEphemeralEncryptionKey",
+        "kty": "RSA",
+        "n": "00x0WgABA61Sq4oFHYLFfKF7jWd1HSLM4SXWdPKiUbbuApOGHkNLhU81yWaGP6RSlKpDYMnnhBB9kzDCCXSYukmNeWO_YRLgiqheNe-zXfuvGWJZA-ePk8v1HV-VbRNztmhZ1wuKOu6l6Cr0mKaL78q3m1UOCUzYZOrQk7JIe55WuP31T2YyfMCxQ_AxumraFPbg4IfvYpUXTsncldQVYCZ1NDJDR8u67XFV9gowTWWdL52p0_YowLsadU8KObGhHzV7B_JEt1uneKlhPYbl9pN0GmnRZz3-rMI1lilvI-V4WKZcsCAJm4XRZvXo89DHso5jlyiaxFs6LPqXp3kolQ"
+      }
+    ]
+  },
+  "x-ms-ver": "1.0"
+}

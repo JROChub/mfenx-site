@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="tdm-reservation" content="1" />
+    <meta name="tdm-policy" content="https://mfenx.com/tweek/policy/no-ai/" />
+    <meta name="robots" content="noai, noimageai" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f8fa" />
+    <title>MFENX</title>
+    <meta
+      name="description"
+      content="MFENX confidential CUDA admission: measured immutable boot, scoped model-key delivery, protected inference and restart recovery evidence."
+    />
+    <link rel="canonical" href="https://mfenx.com/docs/admission/azure/gpu/" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="stylesheet" href="/gate.css?v=20260926-instrument" />
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="site-header">
+      <a class="wordmark" href="/" aria-label="MFENX home">MFENX</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/gate/">Gate</a>
+        <a href="/lightsout/">Lights Out</a>
+        <a href="/labs/">Technology</a>
+        <a href="/docs/">Developers</a>
+        <a href="/company/">Company</a>
+        <a href="/pricing/">Pricing</a>
+        <a class="nav-start" href="/verify/">Verify a receipt</a>
+      </nav>
+    </header>
+    <main class="page" id="content" tabindex="-1">
+<section class="document-head"><div><div class="section-label">MFENX / Confidential GPU execution</div><h1>Protected CUDA model admission</h1><p>Measured boot, recipient-bound key delivery and retained-byte inference on an Azure confidential H100 reference.</p></div><aside>az-snp-vtpm-verity-nvidia/v1<br>16 November 2026 UTC<br>Gate 1.1.0rc5</aside></section>
+<div class="document-grid document-body"><nav class="contents" aria-label="On this page"><a href="#scope">Qualified scope</a><a href="#boundary">Trust boundary</a><a href="#observations">Observed enforcement</a><a href="#reproduce">Reproduction</a><a href="#evidence">Evidence</a></nav><div class="reading">
+<h2 id="scope">Qualified reference</h2>
+<p>The Azure Standard_NCC40ads_H100_v5 reference in centralus completed protected decryption, exact-byte admission and native CUDA inference in two runs, including a VM restart. The CPU boundary is AMD SEV-SNP/vTOM. The NVIDIA H100 NVL operated with confidential mode enabled and debugging disabled. Secure Boot, a vTPM and a read-only dm-verity root bound the approved workload to independently reviewed boot measurements.</p>
+<p>Each run produced 1,797 class decisions matching the retained reference; 1,729 matched dataset labels. Each made 1,798 native CUDA calls, including one call in the expiry test. CPU fallback was disabled. Qualification applies to the recorded 10,055-byte Optdigits ONNX model, runtime, hardware, boot and authorities. It does not establish general model safety, arbitrary GPU execution proofs, large-model serving or a commissioned production fleet. The model and dataset were already public; encryption cannot make previously disclosed weights secret.</p>
+<h2 id="boundary">Trust and key delivery</h2>
+<pre><code>Independent release receipt + approved contract
+    → encrypted model + signed activation
+    → approved Secure Boot + measured immutable root
+    → fresh CPU/GPU attestation + recipient binding
+    → independent broker policy + scoped key delivery
+    → protected authenticated decryption + exact-byte admission
+    → retained CUDA loading + lease-controlled execution</code></pre>
+<p>Trust includes the hardware and firmware, vendor endorsement infrastructure, Azure platform, pinned Trustee attestation verifier and broker, approved boot authority, runtime and independent release and activation authorities. The key broker checked the exact boot reference, GPU identity, runtime policy and recipient before delivery. Wrong PCR policy and wrong GPU identity each caused native policy denial before protected loading. A generic attestation success string is insufficient.</p>
+<p>The tested kernel was 6.8.0-1068-azure-fde with NVIDIA driver 595.91.07 and VBIOS 96.00.9F.00.04. The measured bootstrap loads the accelerated AES implementation before NVIDIA initialization. The owner-signed boot chain uses Azure custom UEFI certificate enrollment; the root filesystem is verified through dm-verity. Raw file digests, PE/Authenticode measurements and the verity Merkle root are distinct identities.</p>
+<p>Local lease expiry was observed using the approved guest clocks. Independent broker UTC controls new key deliveries. This record does not qualify independent trusted time, resistance to guest pausing or universal plaintext zeroization. The workload observation is authenticated with a model-key-derived MAC; the operator recomputed it outside the guest. Public readers can verify the archived appraisal and activation signatures and byte bindings, but cannot recompute that MAC without the authorized model key. It is not a mathematical execution proof.</p>
+<p>The initial diagnostic CPU appraisal preceded owner-boot enrollment and reports contraindicated; it was not treated as authorization. Explicit approved-boot policy governed actual key release. After restart, the diagnostic CPU and GPU appraisals both report affirming. The archive preserves these distinctions.</p>
+<h2 id="observations">Observed enforcement</h2>
+<table><caption>Actual deployment observations, distinct from software regression tests</caption><thead><tr><th scope="col">Boundary</th><th scope="col">Observed effect</th></tr></thead><tbody>
+<tr><th scope="row">Protected inference</th><td>Two complete CUDA runs; all 1,797 decisions matched the reference in each. No CPU fallback.</td></tr>
+<tr><th scope="row">Wrong boot or GPU policy</th><td>Eight cumulative native policy denials; four legitimate key deliveries. No model load or native inference under the denied policies.</td></tr>
+<tr><th scope="row">Ciphertext or key corruption</th><td>Two authenticated-decryption failures per run, before model parsing.</td></tr>
+<tr><th scope="row">Path substitution</th><td>The retained admitted model continued to execute after ciphertext pathname contents were replaced.</td></tr>
+<tr><th scope="row">Revocation and expiry</th><td>Local revocation and actual 30-second lease expiry terminated the respective sessions; zero additional native calls.</td></tr>
+<tr><th scope="row">Restart recovery</th><td>Fresh CPU/GPU appraisals, approved boot measurements and a new signed activation restored protected inference.</td></tr>
+<tr><th scope="row">Broker outage</th><td>The broker was stopped after legitimate delivery. Port unavailability was checked before and after the recovery report, over an interval exceeding the lease. Retained execution completed and expiry still denied further calls.</td></tr>
+<tr><th scope="row">Remote command isolation</th><td>An actual SSH command request was denied. Unapproved execution and upload HTTP paths returned 404.</td></tr>
+</tbody></table>
+<p>Software regression evidence is separate: 103 Gate tests passed with 33 explicitly skipped opt-in tests; 15 SNP integration tests, five TPM parser tests, 22 CPU activation tests and 28 selected native verifier tests passed. The actual CUDA regression suite passed ten tests. Skipped or filtered tests are not recorded as passes.</p>
+<h2 id="reproduce">Reproduction and customer commissioning</h2>
+<p>The existing Receipt v1 signature protocol and public Gate 1.0.1 / CKODMK 0.5.2 channels are unchanged. Gate 1.1.0rc5 adds this enterprise admission profile; the earlier CPU qualification retains its frozen 1.1.0rc4 artifact. The aligned enterprise controller candidate is 0.4.0rc6. Do not substitute a different wheel, boot image or runtime under this qualification.</p>
+<p><a href="/gate/downloads/mfenx_gate-1.1.0rc5-py3-none-any.whl" download>Gate 1.1.0rc5 wheel</a> · <a href="/gate/downloads/mfenx_gate-1.1.0rc5-py3-none-any.whl.sha256">SHA-256</a>. Existing <a href="/gate/downloads/LICENSE.txt">license terms</a> apply. Operator integration source is licensed access; contact <a href="mailto:licensing@mfenx.com">licensing@mfenx.com</a> for the recorded builders, enrollment and verification procedures. The source record identifies the exact tested revision. NVIDIA runtime binaries and private authority keys are not distributed in this evidence archive.</p>
+<p>Reproduction requires a supported confidential GPU allocation, independently approved boot and runtime identities, fresh attestation and authorized keys. Each customer must enroll its own release, boot, broker and policy authorities, protected epochs, revocation and recovery procedures. The qualification authorities are test-scope authorities, not customer trust roots. An imported report does not authorize a new deployment. Customers operate protected workloads where their policy requires them; receipt inspection does not require an always-on MFENX GPU service.</p>
+<p>The temporary qualification GPU, disks, images and storage were deleted after evidence collection. This record does not require a continuously billed qualification allocation.</p>
+<p>Platform reference: <a href="https://learn.microsoft.com/en-us/azure/virtual-machines/trusted-launch-secure-boot-custom-uefi">Azure custom UEFI Secure Boot certificates</a>. The <a href="/docs/admission/azure/">separate CPU qualification</a> and earlier hardware denials retain their original scope. SFCS proofs remain a bounded fixed-model evaluation relation, separate from this CUDA execution record.</p>
+<h2 id="evidence">Retained evidence</h2>
+<ul><li><a href="/evidence/azure-confidential-gpu-20261116/qualification.json">Qualification manifest</a> · <a href="/evidence/azure-confidential-gpu-20261116/SHA256SUMS">Exact inventory and checksums</a></li>
+<li><a href="/evidence/azure-confidential-gpu-20261116/acceptance.json">Acceptance observations</a> · <a href="/evidence/azure-confidential-gpu-20261116/software-tests.json">Software test record</a> · <a href="/evidence/azure-confidential-gpu-20261116/source-identity.json">Source identity</a></li>
+<li><a href="/evidence/azure-confidential-gpu-20261116/initial/observation.json">Initial protected run</a> · <a href="/evidence/azure-confidential-gpu-20261116/recovery/observation.json">Restart recovery run</a> · <a href="/evidence/azure-confidential-gpu-20261116/recovery/broker-outage.json">Broker outage observations</a></li>
+<li><a href="/evidence/azure-confidential-gpu-20261116/build-identities.json">Boot and runtime identities</a> · <a href="/evidence/azure-confidential-gpu-20261116/retirement.json">Resource retirement</a></li></ul>
+</div></div></main>
+    <footer class="site-footer">
+      <span>mfenx LLC</span>
+      <nav aria-label="Footer">
+        <a href="/verify/">Free verifier</a><a href="/docs/">Documentation</a
+        ><a href="/enterprise/#data-flow">Data handling</a
+        ><a href="/labs/">Research</a>
+      </nav>
+      <span class="end-note">San Francisco, California</span>
+    </footer>
+  </body>
+</html>

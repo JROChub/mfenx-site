@@ -1,0 +1,77 @@
+# HELP kbs_attestation_errors_total Total count of errors during attestation processing
+# TYPE kbs_attestation_errors_total counter
+kbs_attestation_errors_total 0
+# HELP kbs_attestation_requests_total Total count of attestation requests
+# TYPE kbs_attestation_requests_total counter
+kbs_attestation_requests_total 19
+# HELP kbs_attestation_successes_total Total count of attestation successes
+# TYPE kbs_attestation_successes_total counter
+kbs_attestation_successes_total{tee_type="az-snp-vtpm"} 19
+# HELP kbs_auth_errors_total Total count of errors during auth processing
+# TYPE kbs_auth_errors_total counter
+kbs_auth_errors_total 0
+# HELP kbs_auth_requests_total Total count of auth requests
+# TYPE kbs_auth_requests_total counter
+kbs_auth_requests_total 19
+# HELP kbs_auth_successes_total Total count of successfully authenticated requests
+# TYPE kbs_auth_successes_total counter
+kbs_auth_successes_total 19
+# HELP kbs_build_info KBS binary build info
+# TYPE kbs_build_info gauge
+kbs_build_info{build_date="2026-11-15T22:41:31.045-08:00",git_hash="512fed6564",version="0.1.0"} 1
+# HELP kbs_http_active_connections Count of HTTP connections being processed at the moment
+# TYPE kbs_http_active_connections gauge
+kbs_http_active_connections 0
+# HELP kbs_http_request_duration_seconds Distribution of request handling duration
+# TYPE kbs_http_request_duration_seconds histogram
+kbs_http_request_duration_seconds_bucket{le="0.0005"} 23
+kbs_http_request_duration_seconds_bucket{le="0.001"} 33
+kbs_http_request_duration_seconds_bucket{le="0.005"} 45
+kbs_http_request_duration_seconds_bucket{le="0.01"} 46
+kbs_http_request_duration_seconds_bucket{le="0.05"} 52
+kbs_http_request_duration_seconds_bucket{le="0.5"} 65
+kbs_http_request_duration_seconds_bucket{le="1"} 71
+kbs_http_request_duration_seconds_bucket{le="+Inf"} 71
+kbs_http_request_duration_seconds_sum 10.085376117999996
+kbs_http_request_duration_seconds_count 71
+# HELP kbs_http_request_size_bytes Distribution of request body sizes
+# TYPE kbs_http_request_size_bytes histogram
+kbs_http_request_size_bytes_bucket{le="32"} 35
+kbs_http_request_size_bytes_bucket{le="128"} 90
+kbs_http_request_size_bytes_bucket{le="512"} 95
+kbs_http_request_size_bytes_bucket{le="2048"} 96
+kbs_http_request_size_bytes_bucket{le="8192"} 105
+kbs_http_request_size_bytes_bucket{le="+Inf"} 142
+kbs_http_request_size_bytes_sum 880020
+kbs_http_request_size_bytes_count 142
+# HELP kbs_http_requests_total Total HTTP requests count
+# TYPE kbs_http_requests_total counter
+kbs_http_requests_total 71
+# HELP kbs_http_response_size_bytes Distribution of response body sizes
+# TYPE kbs_http_response_size_bytes histogram
+kbs_http_response_size_bytes_bucket{le="32"} 0
+kbs_http_response_size_bytes_bucket{le="128"} 0
+kbs_http_response_size_bytes_bucket{le="512"} 0
+kbs_http_response_size_bytes_bucket{le="2048"} 0
+kbs_http_response_size_bytes_bucket{le="8192"} 0
+kbs_http_response_size_bytes_bucket{le="+Inf"} 0
+kbs_http_response_size_bytes_sum 0
+kbs_http_response_size_bytes_count 0
+# HELP kbs_policy_approvals_total Total count of requests approved by KBS policy
+# TYPE kbs_policy_approvals_total counter
+kbs_policy_approvals_total 4
+# HELP kbs_policy_errors_total Total count of errors during KBS evaluation
+# TYPE kbs_policy_errors_total counter
+kbs_policy_errors_total 0
+# HELP kbs_policy_evaluations_total Total count of KBS policy evaluations
+# TYPE kbs_policy_evaluations_total counter
+kbs_policy_evaluations_total 12
+# HELP kbs_policy_violations_total Total count of requests denied by KBS policy
+# TYPE kbs_policy_violations_total counter
+kbs_policy_violations_total 8
+# HELP kbs_resource_reads_total KBS resource read count
+# TYPE kbs_resource_reads_total counter
+kbs_resource_reads_total{resource_path="mfenx/model-keys/94055471c5bc05b6db5a8b6717af227d4c2b913e0abd729532c003a8064179c4-8f004f576a9ac96daa664353"} 4
+# HELP kbs_resource_writes_total KBS resource write count
+# TYPE kbs_resource_writes_total counter
+kbs_resource_writes_total{resource_path="mfenx/model-keys/94055471c5bc05b6db5a8b6717af227d4c2b913e0abd729532c003a8064179c4-8f004f576a9ac96daa664353"} 2
