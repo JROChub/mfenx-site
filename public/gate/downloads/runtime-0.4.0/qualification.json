@@ -1,0 +1,33 @@
+{
+  "schema": "mfenx/current-runtime-publication-evidence/v1",
+  "version": "0.4.0",
+  "sequence": 2,
+  "sdk": "1.1.0",
+  "archive_sha256": "sha256:c672fe3666e5de0c9df2c49561a491a40153222330ded18ffaf47d410d18972a",
+  "publisher_key_sha256": "sha256:c11c70a4a29721aec1df7322a5dfae328ff4a60ebed110570cbd27279bca12a2",
+  "issuer_key_sha256": "sha256:2c04b488e5151534ec5cc58d2cbcd66e7924db207a45d3789a0c24ad68088e4d",
+  "existing_publisher_and_issuer_preserved": true,
+  "signature_verified": true,
+  "wrong_sequence_version_and_publisher_rejected": true,
+  "installer_and_license_lifecycle_acceptance": {
+    "schema": "mfenx/current-runtime-qualification/v1",
+    "version": "0.4.0",
+    "sdk": "1.1.0",
+    "archive_sha256": "c672fe3666e5de0c9df2c49561a491a40153222330ded18ffaf47d410d18972a",
+    "byte_identical_repeated_archive_builds": true,
+    "commands": [
+      {
+        "name": "installer",
+        "returncode": 0,
+        "seconds": 6.844903242999862
+      },
+      {
+        "name": "acceptance",
+        "returncode": 0,
+        "seconds": 7.90312393700151
+      }
+    ],
+    "complete": true
+  },
+  "license_granted": false
+}

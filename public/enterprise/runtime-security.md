@@ -40,14 +40,13 @@ Technical interfaces: https://mfenx.com/docs/
 Free verifier: https://mfenx.com/verify/
 Evidence: https://mfenx.com/evidence/
 
-Software-admission candidate
+Software admission
 
-Gate 1.1.0rc1 and organization service 0.4.0rc1 are development candidates;
-the published Gate 1.0.0 distribution remains the installed-release reference.
-Release Receipt v1 and its signature transcript are unchanged. Candidate
-qualification is separate from the installed runtime described above.
+Gate 1.1.0 and organization runtime 0.4.0 are the current software distributions.
+Release Receipt v1 and its signature transcript are unchanged. Historical signed
+packages and hardware-qualified images retain their exact recorded versions.
 
-The candidate `onnx-cpu-owned-bytes/v1` loader accepts self-contained ONNX
+The `onnx-cpu-owned-bytes/v1` loader accepts self-contained ONNX
 models up to 64 MiB. It authenticates the receipt, independent issuer and
 contract pins, explicit release approval and protected deployment policy, then
 verifies and retains immutable bytes through CPU loading and inference. External

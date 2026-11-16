@@ -1,0 +1,30 @@
+{
+  "schema": "mfenx/current-purchased-runtime-qualification/v1",
+  "version": "0.4.0",
+  "sdk": "1.1.0",
+  "cases": [
+    {
+      "plan": "private",
+      "checks": 42,
+      "seconds": 7.138658532998306,
+      "real_previously_purchased_license": true,
+      "new_purchase_or_renewal_performed": false,
+      "all_checks_passed": true
+    }
+  ],
+  "production_identity_provider_qualified": false,
+  "license_issuer_unchanged": true,
+  "complete": true,
+  "expired_license_checks": [
+    {
+      "plan": "team",
+      "case": "expired_real_license_denied",
+      "passed": true
+    },
+    {
+      "plan": "business",
+      "case": "expired_real_license_denied",
+      "passed": true
+    }
+  ]
+}

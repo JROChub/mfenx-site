@@ -69,10 +69,11 @@
 <dl><dt>Profile</dt><dd><code>azure-aci-sevsnp-cpu/v1</code></dd><dt>Model SHA-256</dt><dd><code>efaf1bec54e8eea3d49f6ff5abef1482ca3f69775e5978772913032d75ad9ff9</code></dd><dt>CCE policy SHA-256</dt><dd><code>3b7edc19963ce5fde2ebee02e738af4408ae54df0a2aecb137f4287bf74d66fe</code></dd><dt>Workload image digest</dt><dd><code>sha256:77ddda60bbb961ea47eeb7c8c2b99807d2a6eff0f5ab1d327b5b8f2130fdd22e</code></dd></dl>
 <p>The <a href="/evidence/azure-confidential-cpu-20261116/source-identity.json">source record</a> identifies the tested source, merged revision, dependency lock, sidecar and frozen Gate wheel. The <a href="/evidence/azure-confidential-cpu-20261116/deployment-template.json">recorded deployment template</a> retains the exact tested policy. Resource names refer to a retired qualification deployment and must be replaced during commissioning.</p>
 <h2 id="compatibility">Version compatibility</h2>
-<table><caption>Distinct supported release channels</caption><thead><tr><th scope="col">Component</th><th scope="col">Role in this record</th></tr></thead><tbody>
+<p>The current software pair is Gate 1.1.0 and CKODMK 0.5.3. The versions below identify the retained CPU qualification; their artifacts and identities remain unchanged.</p>
+<table><caption>Recorded qualification versions</caption><thead><tr><th scope="col">Component</th><th scope="col">Role in this record</th></tr></thead><tbody>
 <tr><th scope="row">Public Gate 1.0.1 / Receipt v1 browser</th><td>Existing receipt protocol remains unchanged. The published browser authenticated the new HSM receipt, model and contract; a mutated model was rejected. Replay remained NOT_PERFORMED.</td></tr>
 <tr><th scope="row">Gate 1.1.0rc4</th><td>The existing frozen enterprise/admission wheel supplies retained model loading and serving policy. Its bytes and version were not replaced.</td></tr>
-<tr><th scope="row">CKODMK 0.5.2</th><td>The public browser/package channel is unchanged.</td></tr>
+<tr><th scope="row">CKODMK 0.5.2</th><td>Historical package reference at qualification time; the current package is CKODMK 0.5.3.</td></tr>
 <tr><th scope="row">CKODMK 0.5.3rc1</th><td>The qualification producer actually evaluated the standard ONNX model using explicitly recorded ONNX Runtime 1.32.0. This does not silently upgrade the legacy Gate issuance adapter.</td></tr>
 <tr><th scope="row">Azure integration profile v1</th><td>Additive deployment integration in the Gate repository. Receipt v1, PHA and Rootprint identities retain their established meanings.</td></tr>
 </tbody></table>

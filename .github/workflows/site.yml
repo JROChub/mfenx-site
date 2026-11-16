@@ -98,7 +98,7 @@ jobs:
         run: python3 -m unittest -v tests.test_gate_legal_pages
 
       - name: Authenticate the organization-runtime delivery packet
-        run: python3 -m unittest -v tests.test_gate_runtime_delivery
+        run: python3 -m unittest -v tests.test_gate_runtime_delivery tests.test_current_runtime_delivery
 
       - name: Install pinned browser test runtime
         shell: bash

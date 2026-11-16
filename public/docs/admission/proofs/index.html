@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="tdm-reservation" content="1" />
+    <meta name="tdm-policy" content="https://mfenx.com/tweek/policy/no-ai/" />
+    <meta name="robots" content="noai, noimageai" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f8fa" />
+    <title>MFENX</title>
+    <meta
+      name="description"
+      content="Versioned FP32 and INT8 model-evaluation relations, complete dataset commitments and customer authority enrollment."
+    />
+    <link rel="canonical" href="https://mfenx.com/docs/admission/proofs/" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="stylesheet" href="/gate.css?v=20260926-instrument" />
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="site-header">
+      <a class="wordmark" href="/" aria-label="MFENX home">MFENX</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/gate/">Gate</a>
+        <a href="/lightsout/">Lights Out</a>
+        <a href="/labs/">Technology</a>
+        <a href="/docs/">Developers</a>
+        <a href="/company/">Company</a>
+        <a href="/pricing/">Pricing</a>
+        <a class="nav-start" href="/verify/">Verify a receipt</a>
+      </nav>
+    </header>
+    <main class="page" id="content" tabindex="-1">
+      <section class="document-head"><div><div class="section-label">MFENX / Execution evidence</div><h1>Model evaluation with committed inputs</h1><p>Interpret the approved model bytes, commit the complete evaluation data, and authenticate the defined computation before admission.</p></div><aside>Versioned guests<br>16 November 2026<br>Receipt v1 preserved</aside></section>
+      <div class="document-grid document-body"><nav class="contents" aria-label="On this page"><a href="#relation">Evaluation relations</a><a href="#coverage">Complete coverage</a><a href="#evidence">Retained evidence</a><a href="#reproduce">Reproduction</a><a href="#authority">Customer authority</a><a href="#versions">Current releases</a></nav><div class="reading">
+      <h2 id="relation">The model is an input to the proof</h2>
+      <p>The reusable guests parse committed ONNX bytes inside the virtual machine. They do not embed one model's weights, digest, tensor offsets or dataset identity. Independently provisioned policy selects the program, model, dataset, configuration, result and verifier identities.</p>
+      <div class="table-scroll" tabindex="0" aria-label="Evaluation specification"><table><caption>Versioned evaluation relations</caption><thead><tr><th scope="col">Relation</th><th scope="col">Computations</th><th scope="col">Numerical rules</th></tr></thead><tbody>
+      <tr><th scope="row">FP32 v1</th><td>Variable dense and convolutional graphs: MatMul, Gemm, Add, Mul, Relu, Identity, Conv, MaxPool and Flatten.</td><td>Ordered, nonfused FP32 operations; finite values; first-index argmax.</td></tr>
+      <tr><th scope="row">Quantized v2</th><td>The nine FP32 operators plus QuantizeLinear, DequantizeLinear, DynamicQuantizeLinear, QLinearMatMul, QLinearConv, MatMulInteger, Cast to FP32 and the supported QGemm profile.</td><td>U8/I8 operands, exact I32 accumulation and bias, checked overflow, explicit scaling, ties-to-even rounding and saturation.</td></tr>
+      </tbody></table></div>
+      <p>The quantized profile covers CKODMK's static INT8 and browser-produced dynamic INT8 paths, including per-channel weights. These are restricted interpreters: external tensors, unsupported used domains, unsupported operations, malformed attributes and out-of-profile shapes reject.</p>
+      <p>The selected bounds are 1 MiB of model bytes, 16 MiB of committed dataset bytes, 4,096 dataset rows, 256 rows per batch, 32 graph nodes and 16,777,216 charged operations per execution. Convolution uses one NCHW batch, bounded channels and spatial dimensions, unit dilation and group one. The source specifies all supported attributes and storage limits.</p>
+      <p>Retained quantized inference uses the explicit <code>onnx-cpu-quantized-owned-bytes/v1</code> runtime profile. It restricts operators, attributes and opsets, permits only the built-in QGemm contribution, and disables graph optimization. The original CPU profile retains its existing configuration identity and rejects custom domains. A required proof is authenticated before the model parser or inference session runs.</p>
+      <h2 id="coverage">Every required row must be represented</h2>
+      <p>The 164-byte public journal commits the model, complete dataset, batch configuration and ordered result bytes. Its public counters identify the evaluated interval, correct predictions, threshold result, dataset dimensions and class count. A cryptographically valid receipt can attest a failed predicate; admission must reject that failure.</p>
+      <p>The evaluation-set profile requires ordered batches covering the entire declared dataset exactly once. Gaps, overlaps, duplicate or substituted receipts, unrelated programs or datasets, inconsistent dimensions and inadequate aggregate counts deny admission. Each receipt is independently verified; the set is not a recursive aggregation proof.</p>
+      <p>Optional RISC Zero succinct compression changes receipt transport while preserving the guest execution statement and deterministic PHA and Rootprint identities. Admission retains its 8 MiB per-proof and 32 MiB proof-set limits. Compression does not change the relation or expand its guarantees.</p>
+      <h2 id="evidence">Qualification at the enforcement boundary</h2>
+      <p>The retained record separates interpreter differential tests, actual proof generation, protocol-specific verification and model admission. The SDK tests consume the real receipts, execute the retained ONNX object after pathname replacement, reject altered evidence before model parsing, and check a complete evaluation under its independently selected threshold.</p>
+      <p>The browser-produced INT8 reference model was also evaluated on all 1,797 public Optdigits test rows with ONNX Runtime 1.32.0. It classified 1,729 correctly. Its predictions and logits matched the independent declared relation exactly in that CPU observation. The proof qualification record identifies the corresponding commitments and checks.</p>
+      <p>These proofs establish the defined evaluation computation. They do not establish general model safety or execution of arbitrary native GPU instructions. The separately retained <a href="/docs/admission/azure/gpu/">confidential GPU qualification</a> identifies its actual measured workload, model and hardware boundary.</p>
+      <p>Recorded files and reproduction instructions are listed in the release evidence inventory. Qualification does not install a customer trust root or authorize a new deployment.</p>
+      <h2 id="reproduce">Authenticate the protocol and the selected statement</h2>
+      <p>The <a href="https://github.com/JROChub/power_house/releases/tag/sfcs-verifier-20261116">native verification distribution</a> includes the CPU executable, corresponding first-party and dependency sources, notices, build identity and an Ed25519-signed checksum inventory. Its executable SHA-256 is <code>313723edba5b31fe2528dc86217f2e743f20ce8abe24d094cbe6d52d9d2e4ecb</code>. Authenticate the publisher through an independent trust channel before execution.</p>
+      <p><a href="/evidence/model-evaluation-20261116/model-evaluation-guest-sources.zip" download>Both evaluation guests, reference implementations, fixtures and lockfiles</a> · <a href="/evidence/model-evaluation-20261116/source-inventory.json">Source inventory</a>.</p>
+      <p>Use the checksum-pinned native verifier and independently approve the guest/program identity. A generic PHA-core check, imported success report or screenshot is insufficient.</p>
+      <pre><code>julian sfcs verify-risc0-pha execution.pha
+julian sfcs verify-risc0-capsule execution.phm
+mfenx-gate verify-execution execution.pha \
+  --requirement approved-requirement.json \
+  --expected-requirement-sha256 "$APPROVED_REQUIREMENT_SHA256" \
+  --model-sha256 "$APPROVED_MODEL_SHA256" \
+  --verifier /protected/julian</code></pre>
+      <p>The Gate result authenticates the approved execution relation and explicitly leaves serving authorization unperformed. Activation additionally requires the authenticated release, approved deployment policy and retained model loader. A model package cannot select its own issuer or verifier authority.</p>
+      <h2 id="authority">Owner-approved release and policy roles</h2>
+      <p>Production customer enrollment uses an independently provisioned P-256 owner root, distinct release and policy keys, role-possession signatures and a one-use 256-bit challenge. The signed enrollment binds tenant, deployment, contract, runtime configuration, policy floors and approved proof programs. Published demonstration keys are rejected as production roles.</p>
+      <p>The CLI prepares exact external-signing transcripts and assembles signed enrollment and deployment-policy envelopes. The serving authority rechecks current enrollment before each operation. Revocation, expiry, superseded enrollment or unavailable protected state denies subsequent calls. Already-running native operations may finish.</p>
+      <p>The <a href="/gate/downloads/customer-authority-enrollment-1.1.0.md">versioned enrollment procedure</a> specifies external-signing transcripts, CLI commands, policy publication and state handling. The same instructions are authenticated inside the signed organization runtime archive. The operator protects bootstrap pins, authority state, backups and the runtime host. This software profile does not turn a local database into rollback-resistant hardware or provide a trusted external clock. Hardware-qualified profiles retain their separate measured-boot and key-broker policy.</p>
+      <h2 id="versions">One current software release pair</h2>
+      <div class="table-scroll" tabindex="0" aria-label="Evaluation specification"><table><caption>Software and retained qualification identities</caption><thead><tr><th scope="col">Component</th><th scope="col">Current software</th><th scope="col">Compatibility</th></tr></thead><tbody>
+      <tr><th scope="row">Gate</th><td>1.1.0</td><td>Receipt v1 transcript and existing verification commands preserved.</td></tr>
+      <tr><th scope="row">CKODMK</th><td>0.5.3</td><td>Versioned current optimization profiles; original producer profiles and frozen evidence retained.</td></tr>
+      <tr><th scope="row">Organization runtime</th><td>0.4.0 with Gate 1.1.0</td><td>New offline package; existing license and organization interfaces preserved.</td></tr>
+      <tr><th scope="row">Measured CPU / GPU records</th><td>Exact retained rc4 / rc5 distributions</td><td>Historical wheels, approvals and measured images remain identified by their original hashes.</td></tr>
+      </tbody></table></div>
+      <p>Receipt verification supports Python 3.11 or newer without numerical extras. The current numerical and offline-runtime qualification uses CPython 3.13 on Linux x86_64. <a href="/docs/">Install the current software</a> · <a href="/docs/admission/">Admission and serving contracts</a>.</p>
+      <p>Optdigits: E. Alpaydin and C. Kaynak, UCI Machine Learning Repository, <a href="https://doi.org/10.24432/C50P49">DOI 10.24432/C50P49</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The dataset authors and UCI do not endorse MFENX.</p>
+      </div></div>
+    </main>
+    <footer class="site-footer">
+      <span>mfenx LLC</span>
+      <nav aria-label="Footer">
+        <a href="/verify/">Free verifier</a><a href="/docs/">Documentation</a
+        ><a href="/enterprise/#data-flow">Data handling</a
+        ><a href="/labs/">Research</a>
+      </nav>
+      <span class="end-note">San Francisco, California</span>
+    </footer>
+  </body>
+</html>
