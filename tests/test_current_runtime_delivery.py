@@ -6,7 +6,7 @@ import subprocess
 import tarfile
 import tempfile
 import unittest
-from test_gate_runtime_delivery import ROOT, DOMAIN, PUBLISHER, ISSUER
+from tests.test_gate_runtime_delivery import ROOT, DOMAIN, PUBLISHER, ISSUER
 
 class CurrentRuntimeDelivery(unittest.TestCase):
     def test_current_signature_package_and_license_authority(self):
