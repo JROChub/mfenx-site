@@ -1,0 +1,34 @@
+{
+  "version": "1.0.0",
+  "anyOf": [
+    {
+      "authority": "https://sharedeus.eus.attest.azure.net",
+      "allOf": [
+        {
+          "claim": "x-ms-attestation-type",
+          "equals": "sevsnpvm"
+        },
+        {
+          "claim": "x-ms-compliance-status",
+          "equals": "azure-compliant-uvm"
+        },
+        {
+          "claim": "x-ms-sevsnpvm-hostdata",
+          "equals": "3b7edc19963ce5fde2ebee02e738af4408ae54df0a2aecb137f4287bf74d66fe"
+        },
+        {
+          "claim": "x-ms-sevsnpvm-is-debuggable",
+          "equals": false
+        },
+        {
+          "claim": "x-ms-sevsnpvm-migration-allowed",
+          "equals": false
+        },
+        {
+          "claim": "x-ms-sevsnpvm-vmpl",
+          "equals": 0
+        }
+      ]
+    }
+  ]
+}

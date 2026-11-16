@@ -1,0 +1,109 @@
+{
+  "schema": "mfenx/qualification-observation/v1",
+  "profile": "azure-aci-sevsnp-cpu/v1",
+  "scope": "Azure ACI Confidential SEV-SNP, fixed public standard ONNX Optdigits batch, independently approved CCE policy and qualification authorities",
+  "decision": "QUALIFIED_FOR_RECORDED_CPU_REFERENCE_PROFILE",
+  "source_identity": "source-identity.json",
+  "model_sha256": "efaf1bec54e8eea3d49f6ff5abef1482ca3f69775e5978772913032d75ad9ff9",
+  "successful_runs": [
+    "final-positive-verification.json",
+    "final-recovery-verification.json",
+    "final-authority-recovery-verification.json"
+  ],
+  "observed_tests": [
+    {
+      "id": "AZ01",
+      "boundary": "protected-model-load",
+      "evidence": "final-positive-result.json",
+      "effect": "attested protected key release, authenticated plaintext, retained loading; 1797 exact reference predictions"
+    },
+    {
+      "id": "AZ02",
+      "boundary": "aead-before-parser",
+      "evidence": "final-positive-result.json",
+      "effect": "changed ciphertext with refreshed ciphertext digest and wrong AES key rejected"
+    },
+    {
+      "id": "AZ03",
+      "boundary": "retained-serving-lease",
+      "evidence": "final-positive-result.json",
+      "effect": "actual lease expiry terminates session; zero subsequent native calls"
+    },
+    {
+      "id": "AZ04",
+      "boundary": "key-revocation",
+      "evidence": "final-key-revoked-skr.log",
+      "effect": "disabled key causes native HTTP403 and activation denial"
+    },
+    {
+      "id": "AZ05",
+      "boundary": "key-recovery",
+      "evidence": "final-recovery-result.json",
+      "effect": "enabled key plus fresh activation restores protected evaluation"
+    },
+    {
+      "id": "AZ06",
+      "boundary": "measured-policy",
+      "evidence": "final-wrong-policy-skr.log",
+      "effect": "changed CCE denied native key release while key enabled"
+    },
+    {
+      "id": "AZ07",
+      "boundary": "recipient-required",
+      "evidence": "final-missing-recipient-error.log",
+      "effect": "real final-workload token without recipient keys rejected by Key Vault"
+    },
+    {
+      "id": "AZ08",
+      "boundary": "expired-application-activation",
+      "evidence": "final-expired-activation-model.log",
+      "effect": "activation denied before model-key request"
+    },
+    {
+      "id": "AZ09",
+      "boundary": "authority-unavailable",
+      "evidence": "final-authority-unavailable-model.log",
+      "effect": "actual inaccessible activation object causes denial before model-key request"
+    },
+    {
+      "id": "AZ10",
+      "boundary": "authority-recovery",
+      "evidence": "final-authority-recovery-result.json",
+      "effect": "access restored plus fresh activation restores complete protected run"
+    },
+    {
+      "id": "AZ11",
+      "boundary": "unapproved-guest-exec",
+      "evidence": "final-unapproved-exec-verified.json",
+      "effect": "actual guest policy denies command despite CLI exit0"
+    },
+    {
+      "id": "AZ12",
+      "boundary": "legacy-receipt-compatibility",
+      "evidence": "published-browser-compatibility.json",
+      "effect": "HSM signature and exact model/contract verified; mutation denied; replay NOT_PERFORMED"
+    }
+  ],
+  "software_tests": {
+    "count": 22,
+    "evidence": "final-azure-unit-tests.log"
+  },
+  "assumptions": [
+    "AMD hardware boundary and Azure measured guest/CCE enforcement",
+    "Microsoft Azure Attestation fixed issuer and Key Vault policy enforcement",
+    "Reviewed digest-pinned workload and upstream secure-key-release sidecar",
+    "Independent release and activation policy authorities"
+  ],
+  "not_qualified": [
+    "Confidential GPU execution",
+    "General model safety or arbitrary GPU kernel proofs",
+    "Multi-tenant production fleet commissioning",
+    "Large sharded models",
+    "Hardware zeroization",
+    "Different valid recipient private-key substitution",
+    "Stale vendor-token replay beyond the actual tested application lease"
+  ],
+  "authority_scope": "Real HSM qualification authorities, retired after this test. Customer production roots require independent enrollment.",
+  "privacy_scope": "Original model and dataset are public; encrypted delivery cannot revoke prior plaintext access.",
+  "cleanup": "final-cleanup.json"
+}

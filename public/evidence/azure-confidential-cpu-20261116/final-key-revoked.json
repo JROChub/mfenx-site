@@ -1,0 +1,15 @@
+{
+  "kid": "https://mfenx-cc-qual-20261115.vault.azure.net/keys/model-release-kek-v4/95f2e003a7f6450e95a6633888c6716b",
+  "attributes": {
+    "created": "2026-11-16T04:19:56+00:00",
+    "enabled": false,
+    "expires": null,
+    "exportable": true,
+    "hsmPlatform": "2",
+    "keySize": 3072,
+    "notBefore": null,
+    "recoverableDays": 7,
+    "recoveryLevel": "CustomizedRecoverable+Purgeable",
+    "updated": "2026-11-16T04:39:36+00:00"
+  }
+}

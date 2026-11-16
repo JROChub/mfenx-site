@@ -1,0 +1,15 @@
+{
+  "hardware_profile": "azure-aci-sevsnp-cpu/v1",
+  "observed_at": "2026-11-16T04:42:21.704465+00:00",
+  "signature_verified": true,
+  "measured_policy_matches": true,
+  "fresh_report_binding_matches": true,
+  "protected_evaluation_rows": 1797,
+  "all_predictions_match": true,
+  "corrupted_ciphertext_rejected": true,
+  "wrong_key_rejected": true,
+  "expired_session_terminated": true,
+  "post_expiry_native_calls": 0,
+  "retained_activation": "31.json",
+  "run_nonce": "b9720b68e9ef8625830109904c9e7c16ba9132765eec455fa5bd8e4182144478"
+}

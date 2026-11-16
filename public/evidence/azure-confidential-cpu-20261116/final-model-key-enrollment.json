@@ -1,0 +1,46 @@
+{
+  "attributes": {
+    "created": "2026-11-16T04:19:56+00:00",
+    "enabled": true,
+    "expires": null,
+    "exportable": true,
+    "hsmPlatform": "2",
+    "keySize": 3072,
+    "notBefore": null,
+    "recoverableDays": 7,
+    "recoveryLevel": "CustomizedRecoverable+Purgeable",
+    "updated": "2026-11-16T04:36:04+00:00"
+  },
+  "key": {
+    "crv": null,
+    "d": null,
+    "dp": null,
+    "dq": null,
+    "e": "AQAB",
+    "k": null,
+    "keyOps": [
+      "encrypt",
+      "decrypt",
+      "sign",
+      "verify",
+      "wrapKey",
+      "unwrapKey"
+    ],
+    "kid": "https://mfenx-cc-qual-20261115.vault.azure.net/keys/model-release-kek-v4/95f2e003a7f6450e95a6633888c6716b",
+    "kty": "RSA-HSM",
+    "n": "jS4lUvKAR1Tll8W11KbTL1cz29W7F3gGqVxQi6382ZREmbWgqbx2n3mscApLggfin98OF9ny7rRQi7v4nMuiJxn08QJKJs8ts7cBief3ww7GmOX45joFPfKSTH7Te8yqqcDm3zwshIp4xGqtiIMJ80z+2qiDd79+uJtZp/EsA0Ns/6mV+8UI1s4GzQksjQnbpwZ3ccoqFT5mBsEtkEl+T6P/MHpl0L0FEH7ilug4ouh4DwU7FLgOXDRJOzh+N+K79FokdkfmitwRS2j5cAq7MtIo2kklbK/C/Xfhda1nViHYMknxnJFceNv9rm6fEgczlK4nqTTiPAZ8eGN47DITxXWAksPmNODpfT1gooFg8DwEIBfPgNnobmm6xyknbWrvTCzRxEjCt+mtge06cZmmWa8KiklJWmXWK/jBG33tHYqtRqgz4aG/z737xFL7SDbIUq5PEy3VMycKqaxLq8ocGZJYj0vabiOUqUw40Q7PEn4ysSIwZVRm8S37K/1RCxb7",
+    "p": null,
+    "q": null,
+    "qi": null,
+    "t": null,
+    "x": null,
+    "y": null
+  },
+  "managed": null,
+  "releasePolicy": {
+    "contentType": "application/json; charset=utf-8",
+    "encodedPolicy": "{\"version\":\"1.0.0\",\"anyOf\":[{\"authority\":\"https://sharedeus.eus.attest.azure.net\",\"allOf\":[{\"claim\":\"x-ms-attestation-type\",\"equals\":\"sevsnpvm\"},{\"claim\":\"x-ms-compliance-status\",\"equals\":\"azure-compliant-uvm\"},{\"claim\":\"x-ms-sevsnpvm-hostdata\",\"equals\":\"3b7edc19963ce5fde2ebee02e738af4408ae54df0a2aecb137f4287bf74d66fe\"},{\"claim\":\"x-ms-sevsnpvm-is-debuggable\",\"equals\":false},{\"claim\":\"x-ms-sevsnpvm-migration-allowed\",\"equals\":false},{\"claim\":\"x-ms-sevsnpvm-vmpl\",\"equals\":0}]}]}",
+    "immutable": true
+  },
+  "tags": null
+}

@@ -1,0 +1,23 @@
+{
+  "repository": "https://github.com/JROChub/mfenx-gate",
+  "tested_source_commit": "1cd66bda63d3b52a76f97a9e823826fca5d9db22",
+  "merged_commit": "53d16f8b08d26c3bb21573425edb20da672c9b61",
+  "main_ci_run": 43807128778,
+  "profile": "azure-aci-sevsnp-cpu/v1",
+  "model_image": "mfenxccqual20261115.azurecr.io/mfenx-protected-loader@sha256:77ddda60bbb961ea47eeb7c8c2b99807d2a6eff0f5ab1d327b5b8f2130fdd22e",
+  "skr_image": "mcr.microsoft.com/aci/skr@sha256:deb7d4a4462b3df7c8e97e4d23c628ef967b2fb2a8b059afb9e2954e21f4bbe5",
+  "gate_wheel_sha256": "0d426d3ed5ba0209617e1585fc3360fc78c6145408b4cfeef862621d9008e35c",
+  "files": {
+    "integrations/azure/README.md": "sha256:2503fedb5af1dd1212205739a2a759846b5e7127d1ba65e3f004ae2886b32816",
+    "integrations/azure/activation.py": "sha256:a2e0e2cc050d21592421d26e157d1c88ea09a15b4b9085550ed7af39ba3c3e3f",
+    "integrations/azure/publish_activation.py": "sha256:5d9d87440f795510e1ef15e11f3856c54c608e311a4654a7023dcccc20acaeb8",
+    "integrations/azure/test_activation.py": "sha256:df6f02eff43f5b94392698a910e7b8879829ebfd241a2c3d7609b5432d7fc100",
+    "integrations/azure/qualify.py": "sha256:5d24b914507c69017205a88fa66e6ba3b2e4d283b79222a6e05c51cc387680dd",
+    "integrations/azure/test_prepare.py": "sha256:ecb063041b3d6d98e852cc9541646b421b746600f9498fbc97c4e2b54741bbc8",
+    "integrations/azure/Dockerfile": "sha256:032d2e805aea7d7ba479ffc6729de45fb4f2154a532552ffd6854f2935cd99ac",
+    "integrations/azure/prepare.py": "sha256:1353840b1884825742d85cecf8b540db75698bec6c3d724a5a9a12e7cf184e8f",
+    "integrations/azure/test_qualification.py": "sha256:6ab448ce779de5b9369f855c5d1ca118db3344ecbf30d3812b4da0bbfdace3c1",
+    "integrations/azure/requirements.lock": "sha256:4a3c4894a088306184cf45154773f4098ff144e1674abe1be7afbb728441bea0",
+    "integrations/azure/build_runtime_policy.py": "sha256:9d28d3dbccc50ae725735946b7c9c08c73fd96a9dbc4f5babeb8fcd02f248add"
+  }
+}

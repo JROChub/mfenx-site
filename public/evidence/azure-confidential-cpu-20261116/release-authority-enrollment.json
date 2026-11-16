@@ -1,0 +1,11 @@
+{
+  "schema": "mfenx/azure-authority-enrollment/v1",
+  "scope": "mfenx/azure-confidential-qualification",
+  "azure_key_id": "https://mfenx-cc-qual-20261115.vault.azure.net/keys/release-receipt-authority/20a7106aa9ef4b308919c41a863d5bcb",
+  "public_key_sha256": "sha256:d0d43dec2f876e411b05580c428185de7435104ac43cf2b26066397f1497bf6c",
+  "protection": "EC-HSM",
+  "exportable": false,
+  "receipt_sha256": "sha256:94055471c5bc05b6db5a8b6717af227d4c2b913e0abd729532c003a8064179c4",
+  "contract_sha256": "sha256:d41e833fc52eb36b6629b565bd879cef13c5e17cc1ea78261b24aa08701dc1b8",
+  "executed_report_sha256": "sha256:7bdf3d65d7ca620da011c059d240551b195bc50ff297aff8fb5cc0bd9a13a3f6"
+}

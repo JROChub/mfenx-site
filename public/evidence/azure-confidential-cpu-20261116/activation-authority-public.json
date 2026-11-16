@@ -1,0 +1,38 @@
+{
+  "attributes": {
+    "created": "2026-11-16T03:53:40+00:00",
+    "enabled": true,
+    "expires": null,
+    "exportable": false,
+    "hsmPlatform": "2",
+    "keySize": null,
+    "notBefore": null,
+    "recoverableDays": 7,
+    "recoveryLevel": "CustomizedRecoverable+Purgeable",
+    "updated": "2026-11-16T03:53:40+00:00"
+  },
+  "key": {
+    "crv": "P-256",
+    "d": null,
+    "dp": null,
+    "dq": null,
+    "e": null,
+    "k": null,
+    "keyOps": [
+      "sign",
+      "verify"
+    ],
+    "kid": "https://mfenx-cc-qual-20261115.vault.azure.net/keys/activation-lease-authority/8537ab18b37b477d8c5995f6fe790c88",
+    "kty": "EC-HSM",
+    "n": null,
+    "p": null,
+    "q": null,
+    "qi": null,
+    "t": null,
+    "x": "IMSNC6TXOcD2EQhZiQcKDHU8HnUW2i+YpdDaCtQWGQA=",
+    "y": "hDTuGtxNdqeu9HpAK6oLotS263ANasmxHrDQYMNJsRM="
+  },
+  "managed": null,
+  "releasePolicy": null,
+  "tags": null
+}

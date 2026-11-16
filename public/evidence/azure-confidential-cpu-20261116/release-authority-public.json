@@ -1,0 +1,38 @@
+{
+  "attributes": {
+    "created": "2026-11-16T04:05:46+00:00",
+    "enabled": true,
+    "expires": null,
+    "exportable": false,
+    "hsmPlatform": "2",
+    "keySize": null,
+    "notBefore": null,
+    "recoverableDays": 7,
+    "recoveryLevel": "CustomizedRecoverable+Purgeable",
+    "updated": "2026-11-16T04:05:46+00:00"
+  },
+  "key": {
+    "crv": "P-256",
+    "d": null,
+    "dp": null,
+    "dq": null,
+    "e": null,
+    "k": null,
+    "keyOps": [
+      "sign",
+      "verify"
+    ],
+    "kid": "https://mfenx-cc-qual-20261115.vault.azure.net/keys/release-receipt-authority/20a7106aa9ef4b308919c41a863d5bcb",
+    "kty": "EC-HSM",
+    "n": null,
+    "p": null,
+    "q": null,
+    "qi": null,
+    "t": null,
+    "x": "80gW7WXrAiIQTrm98vgiK/r3L1tHM3XoeysS6Zuo1rE=",
+    "y": "LiNC/o1dnWxupCVedeEh9VL43PT1lOJI871MuFKrv2c="
+  },
+  "managed": null,
+  "releasePolicy": null,
+  "tags": null
+}

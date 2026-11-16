@@ -35,3 +35,4 @@ https://mfenx.com/tweek/policy/no-genai/
 https://mfenx.com/tweek/policy/search-only/
 https://mfenx.com/tweek/verify/
 https://mfenx.com/verify/
+https://mfenx.com/docs/admission/azure/
