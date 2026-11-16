@@ -1,0 +1,13 @@
+Data attribution
+
+Optical Recognition of Handwritten Digits: E. Alpaydin and C. Kaynak (1998),
+UCI Machine Learning Repository. DOI: https://doi.org/10.24432/C50P49
+Source: https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits
+Dataset license: Creative Commons Attribution 4.0 International (CC BY 4.0),
+https://creativecommons.org/licenses/by/4.0/
+
+MFENX supplies model training, quantization, evaluation encodings, selected
+fixtures and reference calculations. These are adaptations and observations;
+the dataset creators and UCI do not endorse MFENX or these results. Synthetic
+fixtures are separately generated and are not presented as original UCI records.
+Dataset rights remain separate from the licenses for MFENX source and software.

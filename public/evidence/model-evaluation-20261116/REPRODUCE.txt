@@ -1,0 +1,46 @@
+MFENX committed-input evaluation evidence, 16 November 2026
+
+Scope: public qualification fixtures, not deployment authorization.
+The checker recomputes all 23 journals, verifies 46 native proof/capsule
+artifacts, enforces complete coverage of 1,797 rows, rejects an aggregate
+threshold of 1,730, checks historical receipt compatibility, and rejects an
+altered external receipt whose PHA core identity is unchanged.
+
+Requirements: Linux x86_64 with glibc 2.39 or newer, CPython 3.13, Bash, OpenSSL,
+and the checksum-pinned CPU verifier. No GPU or proving service is required.
+The dependency lock selects the qualified Linux x86_64 wheels. The numerical
+and proof inputs are public fixtures; the checker performs no network calls.
+
+Obtain the public mfenx-site source and select the reviewed release commit.
+Work from its repository root. Authenticate the publisher through a separate
+trust channel before executing downloaded software. Publisher SPKI SHA-256:
+c11c70a4a29721aec1df7322a5dfae328ff4a60ebed110570cbd27279bca12a2
+The inventory signature transcript is the exact bytes:
+MFENX-SFCS-RELEASE-CHECKSUMS-V1 followed by LF, then SHA256SUMS.
+
+set -euo pipefail
+evidence=public/evidence/model-evaluation-20261116
+publisher=public/gate/downloads/runtime-0.4.0/publisher.pem
+openssl pkey -pubin -in "$publisher" -outform DER > publisher.der
+printf '%s  %s\n' c11c70a4a29721aec1df7322a5dfae328ff4a60ebed110570cbd27279bca12a2 publisher.der | sha256sum --check --strict
+printf 'MFENX-SFCS-RELEASE-CHECKSUMS-V1\n' > signed-message.bin
+cat "$evidence/SHA256SUMS" >> signed-message.bin
+openssl pkeyutl -verify -pubin -inkey "$publisher" -rawin \
+  -in signed-message.bin -sigfile "$evidence/SHA256SUMS.sig"
+(cd "$evidence" && sha256sum --check --strict SHA256SUMS)
+
+python3.13 -m venv .evaluation-check
+.evaluation-check/bin/python -m pip install --require-hashes -r "$evidence/requirements.txt"
+printf '%s  %s\n' 10335a8d924709a04ec8e8e21edbe71db80911509ac35187d4ffc5f6cbe8e38a \
+  public/gate/downloads/mfenx_gate-1.1.0-py3-none-any.whl | sha256sum --check --strict
+.evaluation-check/bin/python -m pip install --no-deps public/gate/downloads/mfenx_gate-1.1.0-py3-none-any.whl
+curl --fail --location --proto '=https' --proto-redir '=https' \
+  https://github.com/JROChub/power_house/releases/download/sfcs-verifier-20261116/julian-linux-x86_64 \
+  --output julian
+printf '%s  %s\n' 313723edba5b31fe2528dc86217f2e743f20ce8abe24d094cbe6d52d9d2e4ecb julian | sha256sum --check --strict
+chmod 755 julian
+.evaluation-check/bin/python "$evidence/verify_evidence.py" --root public \
+  --verifier ./julian --gate-cli .evaluation-check/bin/mfenx-gate
+
+The JSON result records observed effects. Verification does not provision
+customer authority, replay arbitrary GPU kernels or establish general safety.

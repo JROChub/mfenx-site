@@ -36,3 +36,4 @@ https://mfenx.com/tweek/policy/search-only/
 https://mfenx.com/tweek/verify/
 https://mfenx.com/verify/
 https://mfenx.com/docs/admission/azure/
+https://mfenx.com/docs/admission/proofs/
