@@ -168,10 +168,49 @@ jobs:
       - name: Exercise runtime delivery and purchase-entry documentation in Chromium
         run: .site-test-venv/bin/python -m pytest tests/browser_gate_runtime.py -q
 
+  proof-evidence:
+    name: Reproduce model-evaluation evidence
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out the evidence and verifier contract
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Select the qualified Python minor version
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: '3.13'
+      - name: Install the pinned reference and receipt-verification dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m venv .proof-evidence
+          .proof-evidence/bin/python -m pip install --require-hashes -r tests/requirements-model-evidence.txt
+          printf '%s  %s\n' 10335a8d924709a04ec8e8e21edbe71db80911509ac35187d4ffc5f6cbe8e38a public/gate/downloads/mfenx_gate-1.1.0-py3-none-any.whl | sha256sum --check --strict
+          .proof-evidence/bin/python -m pip install --no-deps public/gate/downloads/mfenx_gate-1.1.0-py3-none-any.whl
+      - name: Acquire the independently pinned native verifier
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --tlsv1.2 \
+            --max-time 180 --max-filesize 80000000 \
+            https://github.com/JROChub/power_house/releases/download/sfcs-verifier-20261116/julian-linux-x86_64 \
+            --output "$RUNNER_TEMP/julian"
+          printf '%s  %s\n' 313723edba5b31fe2528dc86217f2e743f20ce8abe24d094cbe6d52d9d2e4ecb "$RUNNER_TEMP/julian" | sha256sum --check --strict
+          chmod 755 "$RUNNER_TEMP/julian"
+      - name: Recompute references and verify every execution receipt
+        shell: bash
+        run: |
+          set -euo pipefail
+          .proof-evidence/bin/python scripts/verify_model_evaluation_evidence.py \
+            --root public --verifier "$RUNNER_TEMP/julian" \
+            --gate-cli "$GITHUB_WORKSPACE/.proof-evidence/bin/mfenx-gate"
+
   deploy:
     name: Deploy mfenx.com
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    needs: validate
+    needs: [validate, proof-evidence]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
