@@ -28,12 +28,12 @@ jobs:
         run: |
           set -euo pipefail
           python3 -c 'import sys; assert sys.version_info >= (3, 11)'
-          wheel="$RUNNER_TEMP/mfenx_gate-1.0.1-py3-none-any.whl"
+          wheel="$RUNNER_TEMP/mfenx_gate-1.1.0-py3-none-any.whl"
           curl --fail --silent --show-error --location --proto '=https' --tlsv1.2 \
             --max-time 60 --max-filesize 10485760 \
-            https://mfenx.com/gate/downloads/mfenx_gate-1.0.1-py3-none-any.whl \
+            https://mfenx.com/gate/downloads/mfenx_gate-1.1.0-py3-none-any.whl \
             --output "$wheel"
-          printf '%s  %s\n' '14659e64788110d48e0b0069c81556c489096cc0650b34cf8a67a6cbb355d090' "$wheel" | sha256sum --check --strict
+          printf '%s  %s\n' '10335a8d924709a04ec8e8e21edbe71db80911509ac35187d4ffc5f6cbe8e38a' "$wheel" | sha256sum --check --strict
           python3 -m venv "$RUNNER_TEMP/mfenx-gate"
           "$RUNNER_TEMP/mfenx-gate/bin/python" -m pip install --disable-pip-version-check "$wheel"
           printf '%s\n' "$RUNNER_TEMP/mfenx-gate/bin" >> "$GITHUB_PATH"
@@ -50,7 +50,7 @@ jobs:
           printf '%s' "$MFENX_TRUST_SPKI" | base64 --decode > "$RUNNER_TEMP/mfenx-issuer.der"
 
       - name: Verify receipt, artifact and approved contract
-        uses: JROChub/model-gate-action@3b0ede631c1038bbdf76e3a1a1b439606f14e9a6
+        uses: JROChub/model-gate-action@8844ee7714b2158a366c1e833cb6feace554360d
         with:
           receipt: release/release-receipt.json
           model: release/model.onnx
