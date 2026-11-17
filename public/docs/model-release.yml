@@ -50,7 +50,7 @@ jobs:
           printf '%s' "$MFENX_TRUST_SPKI" | base64 --decode > "$RUNNER_TEMP/mfenx-issuer.der"
 
       - name: Verify receipt, artifact and approved contract
-        uses: JROChub/model-gate-action@4cea4b5dcf44098e7e2e0e267a9fed58ea7a4a34
+        uses: JROChub/model-gate-action@9794abb23a65fd3c62dc67d8cd639f80a233dca4
         with:
           receipt: release/release-receipt.json
           model: release/model.onnx
