@@ -1,0 +1,64 @@
+"""Authenticate the authoritative status and derive its public presentation."""
+from pathlib import Path
+import argparse
+import datetime
+import hashlib
+import html
+import json
+import subprocess
+import tempfile
+
+ROOT=Path(__file__).resolve().parents[1]/'public'
+PIN='c11c70a4a29721aec1df7322a5dfae328ff4a60ebed110570cbd27279bca12a2'
+DOMAIN=b'MFENX-QUALIFICATION-STATUS-V1\n'
+
+def authenticate(root=ROOT):
+    directory=root/'evidence/qualification-status-v1/sequence-1'
+    raw=(directory/'status.json').read_bytes()
+    if len(raw)>65536:raise ValueError('status limit')
+    key=directory/'publisher.pem'
+    der=subprocess.run(['openssl','pkey','-pubin','-in',str(key),'-outform','DER'],check=True,capture_output=True,timeout=10).stdout
+    if hashlib.sha256(der).hexdigest()!=PIN:raise ValueError('publisher pin mismatch')
+    with tempfile.TemporaryDirectory() as temporary:
+        message=Path(temporary)/'message';message.write_bytes(DOMAIN+raw)
+        subprocess.run(['openssl','pkeyutl','-verify','-pubin','-inkey',str(key),'-rawin','-in',str(message),'-sigfile',str(directory/'status.sig')],check=True,capture_output=True,timeout=10)
+    status=json.loads(raw)
+    now=datetime.datetime.now(datetime.timezone.utc)
+    times=[datetime.datetime.fromisoformat(status[k].replace('Z','+00:00')) for k in ['issued_at','expires_at']]
+    if not times[0]<=now<times[1] or (times[1]-times[0]).total_seconds()>2592000:raise ValueError('status is not current')
+    if status['schema']!='mfenx/qualification-status/v1' or status['sequence']!=1:raise ValueError('unexpected status revision')
+    if (root/'.well-known/mfenx-qualification-status-v1.json').read_bytes()!=raw:raise ValueError('feed differs from immutable snapshot')
+    if (root/'.well-known/mfenx-qualification-status-v1.json.sig').read_bytes()!=(directory/'status.sig').read_bytes():raise ValueError('feed signature differs')
+    for entry in status['evidence']:
+        if not entry['path'].startswith('fixtures/'):continue
+        path=directory/entry['path']
+        if '..' in Path(entry['path']).parts or 'sha256:'+hashlib.sha256(path.read_bytes()).hexdigest()!=entry['sha256']:raise ValueError('fixture mismatch')
+    return status,raw
+
+def render(root=ROOT):
+    status,raw=authenticate(root);escape=lambda value:html.escape(str(value))
+    template=(root/'docs/index.html').read_text().replace('https://mfenx.com/docs/\"','https://mfenx.com/docs/qualification/\"').replace('<title>MFENX</title>','<title>Qualification status · MFENX</title>');start=template.index('    <main ');end=template.index('    </main>',start)+len('    </main>')
+    def table(columns,rows):return '<div style="overflow-x:auto"><table><thead><tr>'+''.join('<th scope="col">'+escape(c)+'</th>' for c in columns)+'</tr></thead><tbody>'+''.join('<tr>'+''.join('<td>'+escape(c)+'</td>' for c in row)+'</tr>' for row in rows)+'</tbody></table></div>'
+    content='''    <main class="page document-body" id="content" tabindex="-1"><section class="document-head"><div><div class="section-label">Security / Qualification</div><h1>Qualification status</h1><p>Accepted proof profiles, verifier identities and supported deployment combinations, derived from the signed release-authority statement.</p></div></section>'''
+    content+='<p>Snapshot sequence '+str(status['sequence'])+'. Issued '+escape(status['issued_at'])+'; expires '+escape(status['expires_at'])+'. Manifest SHA-256: <code style="overflow-wrap:anywhere">'+hashlib.sha256(raw).hexdigest()+'</code>.</p>'
+    content+='<p>This is project-authored qualification evidence. Independent institutional validation and an external organization’s private-model deployment have not been performed. A signature authenticates this statement; it does not perform an execution proof or authorize serving.</p>'
+    content+='<p><a href="/.well-known/mfenx-qualification-status-v1.json">Signed status bytes</a> · <a href="/.well-known/mfenx-qualification-status-v1.json.sig">Detached signature</a> · <a href="/evidence/qualification-status-v1/sequence-1/publisher.pem">Publisher key</a> · <a href="/evidence/qualification-status-v1/sequence-1/operator-procedure.md">Operator procedure and acceptance priorities</a></p>'
+    content+='<p>Obtain the publisher SPKI SHA-256 independently: <code style="overflow-wrap:anywhere">'+PIN+'</code>. Snapshot verification requires this pin, signature authentication, expiry checking and protected monotonic operator state. An unauthenticated downloaded key cannot select its own authority.</p>'
+    content+='<p><strong>Proof profiles</strong></p>'+table(['Profile','Status','Established scope'],[(p['id'],p['status'],p['scope']) for p in status['profiles']])
+    content+='<p><strong>Approved native verifier</strong></p>'+table(['Build','Platform','SHA-256'],[(v['id'],v['platform'],v['sha256']) for v in status['verifiers']])
+    content+='<p><strong>Backend parameter identities</strong></p>'+table(['Parameter','Tagged digest'],status['backend']['parameters'].items())
+    content+='<p><strong>Deployment combinations</strong></p>'+table(['Combination','Qualification','Scope / assumptions'],[(d['id'],d['status'],d.get('scope',d.get('threat_model',''))) for d in status['deployment_combinations']])
+    content+='<p><strong>Superseded evidence</strong></p>'+table(['Profile','Disposition','Remaining meaning'],[(d['id'],d['status'],d['remaining_assurance']) for d in status['retired']])
+    content+='<p><strong>Reproduce acceptance and rejection</strong></p><p>The Linux x86_64 / glibc ≥ 2.39 / CPython 3.13 kit installs the hash-locked SDK and pinned native verifier, accepts the current proof and capsule, and rejects genuine retired, corrupted and development-mode receipts. Verification needs no GPU. Authenticate the archive checksum and internal inventory signatures before executing the installer; the complete procedure is included above.</p><p><a href="/gate/downloads/qualification/qualification-kit-v1-sequence-1.tar.gz" download>Operator reproduction kit</a> · <a href="/gate/downloads/qualification/SHA256SUMS">Archive checksum</a> · <a href="/gate/downloads/qualification/SHA256SUMS.sig">Checksum signature</a> · <a href="/evidence/qualification-status-v1/sequence-1/verification.json">Observed protocol checks</a> · <a href="/evidence/qualification-status-v1/sequence-1/backend-identities.json">Backend derivation</a></p>'
+    content+='<p><strong>Authorization freshness</strong></p><p>Policy v3 requires the signed status independently of release and customer policy. Serving checks it before every operation. Local retirement denies subsequent calls; an operation already executing may finish. Offline verification cannot observe unpublished or uninstalled revocation. Operators must refresh status before its expiry or their stricter maximum age, preserve rollback floors and protect the state and clock.</p></main>'
+    return template[:start]+content+template[end:]
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--check',action='store_true');args=parser.parse_args()
+    output=ROOT/'docs/qualification/index.html';expected=render()
+    if args.check:
+        if output.read_text()!=expected:raise ValueError('qualification page differs from authenticated manifest')
+    else:output.parent.mkdir(exist_ok=True);output.write_text(expected)
+    print('Authenticated current qualification status and generated presentation')
+
+if __name__=='__main__':main()

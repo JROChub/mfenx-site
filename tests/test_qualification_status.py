@@ -1,0 +1,73 @@
+"""Authenticate publication bytes and observe current/retired protocol behavior."""
+import copy
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import tarfile
+import tempfile
+import unittest
+from unittest.mock import patch
+from scripts.qualification_status import ROOT,PIN,authenticate,render
+
+class QualificationPublication(unittest.TestCase):
+    def test_authenticated_feed_and_derived_page(self):
+        status,raw=authenticate()
+        self.assertEqual(status['external_validation'],{'evidence':[],'status':'not-performed'})
+        self.assertEqual((ROOT/'docs/qualification/index.html').read_text(),render())
+        wheel=ROOT/'gate/downloads/mfenx_gate-1.1.1-py3-none-any.whl'
+        expected=next(c['sha256'] for c in status['components'] if c['id']=='gate')
+        self.assertEqual('sha256:'+hashlib.sha256(wheel.read_bytes()).hexdigest(),expected)
+        with tarfile.open(ROOT/'gate/downloads/runtime-0.4.1/mfenx-gate-licensed-runtime-0.4.1-linux-x86_64-py313.tar.gz') as archive:
+            for name in ['status.json','status.sig','publisher.pem']:
+                self.assertEqual(archive.extractfile('mfenx-gate-licensed-runtime/qualification/'+name).read(),(ROOT/'evidence/qualification-status-v1/sequence-1'/name).read_bytes())
+
+    def test_modified_signature_or_feed_rejected(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root=Path(temporary)
+            shutil.copytree(ROOT/'evidence/qualification-status-v1',root/'evidence/qualification-status-v1')
+            shutil.copytree(ROOT/'.well-known',root/'.well-known')
+            manifest=root/'evidence/qualification-status-v1/sequence-1/status.json';raw=manifest.read_bytes()
+            manifest.write_bytes(raw+b' ')
+            with self.assertRaises(subprocess.CalledProcessError):authenticate(root)
+            manifest.write_bytes(raw);(root/'.well-known/mfenx-qualification-status-v1.json').write_bytes(raw+b' ')
+            with self.assertRaises(ValueError):authenticate(root)
+
+    def test_kit_inventory_signature_and_snapshot_binding(self):
+        packet=ROOT/'gate/downloads/qualification'
+        sums=(packet/'SHA256SUMS').read_bytes();expected,name=sums.decode().strip().split('  ',1)
+        self.assertEqual(hashlib.sha256((packet/name).read_bytes()).hexdigest(),expected)
+        with tempfile.TemporaryDirectory() as temporary:
+            root=Path(temporary);message=root/'message';message.write_bytes(b'MFENX-SFCS-RELEASE-CHECKSUMS-V1\n'+sums)
+            subprocess.run(['openssl','pkeyutl','-verify','-pubin','-inkey',str(packet/'publisher.pem'),'-rawin','-in',str(message),'-sigfile',str(packet/'SHA256SUMS.sig')],capture_output=True,check=True,timeout=10)
+            with tarfile.open(packet/name) as archive:archive.extractall(root/'kit',filter='data')
+            kit=root/'kit';inventory=(kit/'SHA256SUMS').read_bytes();message.write_bytes(b'MFENX-SFCS-RELEASE-CHECKSUMS-V1\n'+inventory)
+            subprocess.run(['openssl','pkeyutl','-verify','-pubin','-inkey',str(packet/'publisher.pem'),'-rawin','-in',str(message),'-sigfile',str(kit/'SHA256SUMS.sig')],capture_output=True,check=True,timeout=10)
+            for line in inventory.decode().splitlines():
+                expected,name=line.split('  ',1);self.assertEqual(hashlib.sha256((kit/name).read_bytes()).hexdigest(),expected)
+            for name in ['status.json','status.sig','publisher.pem']:
+                self.assertEqual((kit/'qualification'/name).read_bytes(),(ROOT/'evidence/qualification-status-v1/sequence-1'/name).read_bytes())
+
+    @unittest.skipUnless(os.environ.get('MFENX_QUALIFICATION_NATIVE'),'requires pinned native executable and CPython 3.13')
+    def test_actual_fresh_install_acceptance_and_rejection(self):
+        import sys
+        with tempfile.TemporaryDirectory(prefix='mfenx-qualification-') as temporary:
+            root=Path(temporary);kit=root/'kit';kit.mkdir()
+            with tarfile.open(ROOT/'gate/downloads/qualification/qualification-kit-v1-sequence-1.tar.gz') as archive:archive.extractall(kit,filter='data')
+            args=[sys.executable,str(kit/'install.py'),'--expected-publisher-sha256','sha256:'+PIN,'--minimum-sequence','1','--output',str(root/'installed'),'--state-directory',str(root/'state'),'--verifier',os.environ['MFENX_QUALIFICATION_NATIVE']]
+            result=subprocess.run(args,capture_output=True,text=True,timeout=240)
+            self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+            observed=json.loads(result.stdout)
+            self.assertEqual([c['accepted'] for c in observed['checks']],[True,True,False,False,False])
+            self.assertEqual(observed['deployment_authorization'],'NOT_PERFORMED')
+            # Bad root and modified installer dependencies must fail before installation.
+            for case in ['root','inventory']:
+                changed=list(args);changed[changed.index('--output')+1]=str(root/('denied-'+case))
+                if case=='root':changed[changed.index('--expected-publisher-sha256')+1]='sha256:'+'0'*64
+                else:(kit/'requirements.txt').write_text('unapproved-package==1\n')
+                failure=subprocess.run(changed,capture_output=True,text=True,timeout=30)
+                self.assertNotEqual(failure.returncode,0);self.assertFalse((root/('denied-'+case)).exists())
+
+if __name__=='__main__':unittest.main()
