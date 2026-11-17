@@ -1,0 +1,106 @@
+{
+  "authority": "project-authored CI observation",
+  "cases": [
+    {
+      "differences": 15,
+      "first_differences": [
+        51,
+        115,
+        191,
+        363,
+        430,
+        519,
+        648,
+        723
+      ],
+      "optimization": "ORT_DISABLE_ALL",
+      "rows": 1797,
+      "seconds": 0.04029618300000237,
+      "x64quantprecision": "0"
+    },
+    {
+      "differences": 15,
+      "first_differences": [
+        51,
+        115,
+        191,
+        363,
+        430,
+        519,
+        648,
+        723
+      ],
+      "optimization": "ORT_DISABLE_ALL",
+      "rows": 1797,
+      "seconds": 0.07936339100000112,
+      "x64quantprecision": "1"
+    },
+    {
+      "differences": 15,
+      "first_differences": [
+        51,
+        115,
+        191,
+        363,
+        430,
+        519,
+        648,
+        723
+      ],
+      "optimization": "ORT_ENABLE_BASIC",
+      "rows": 1797,
+      "seconds": 0.05856317300000313,
+      "x64quantprecision": "0"
+    },
+    {
+      "differences": 15,
+      "first_differences": [
+        51,
+        115,
+        191,
+        363,
+        430,
+        519,
+        648,
+        723
+      ],
+      "optimization": "ORT_ENABLE_BASIC",
+      "rows": 1797,
+      "seconds": 0.03409561200000155,
+      "x64quantprecision": "1"
+    },
+    {
+      "differences": 15,
+      "first_differences": [
+        51,
+        115,
+        191,
+        363,
+        430,
+        519,
+        648,
+        723
+      ],
+      "optimization": "ORT_ENABLE_EXTENDED",
+      "rows": 1797,
+      "seconds": 0.029623013999994896,
+      "x64quantprecision": "0"
+    },
+    {
+      "differences": 0,
+      "first_differences": [],
+      "optimization": "ORT_ENABLE_EXTENDED",
+      "rows": 1797,
+      "seconds": 0.02786368600000344,
+      "x64quantprecision": "1"
+    }
+  ],
+  "ci_run": "https://github.com/JROChub/mfenx-gate/actions/runs/44004228875",
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "dataset_sha256": "sha256:931cc2fd638f00db4ded007bb35088fc21df8f9e1211d6a9e7acf33223ad477c",
+  "diagnostic_source_commit": "184d895",
+  "model_sha256": "sha256:cbb46d6b7934cc873967f4e0c1fec607940608c7496fab31f49c80b3fcf4ddb3",
+  "runtime": "1.32.0",
+  "schema": "mfenx/quantized-runtime-compatibility/v1",
+  "scope": "1797 public reference rows; not a universal equivalence proof for arbitrary model transformations"
+}

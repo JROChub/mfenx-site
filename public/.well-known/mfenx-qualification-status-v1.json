@@ -32,22 +32,28 @@
   "components": [
     {
       "id": "gate",
-      "sha256": "sha256:d0bb9bb9936d6ee9adce29402ae02e81d47e6064f03d4fa4b0dff9fb74188970",
-      "url": "https://mfenx.com/gate/downloads/mfenx_gate-1.1.4-py3-none-any.whl",
-      "version": "1.1.4"
+      "sha256": "sha256:685d0d3a886e346be5bfec37001392e53e9420279ccfc8841854317ec681d768",
+      "url": "https://mfenx.com/gate/downloads/mfenx_gate-1.2.0-py3-none-any.whl",
+      "version": "1.2.0"
     },
     {
-      "delivery_sequence": 6,
-      "gate": "1.1.4",
+      "delivery_sequence": 7,
+      "gate": "1.2.0",
       "id": "organization-runtime",
-      "version": "0.4.4",
-      "wheel_sha256": "sha256:edc824706b1d2db6f77f5d21c5cda74ed9c33265a0275be86187c13ab9c1db98"
+      "version": "0.5.0",
+      "wheel_sha256": "sha256:a4e4651060d2bcfe62175fb1ccfab5b0f389682a4db34912bbc30b984b2abec0"
     },
     {
       "id": "ckodmk",
       "scope": "Existing evaluation and checkpoint inventory profiles; not sharded serving.",
       "sha256": "sha256:e334bbd8e883a218570581f636494f6c76be060870e8a76ba384d115aa299f44",
       "version": "0.5.3"
+    },
+    {
+      "id": "gate-supported-1.1.4",
+      "sha256": "sha256:d0bb9bb9936d6ee9adce29402ae02e81d47e6064f03d4fa4b0dff9fb74188970",
+      "url": "https://mfenx.com/gate/downloads/mfenx_gate-1.1.4-py3-none-any.whl",
+      "version": "1.1.4"
     }
   ],
   "deployment_combinations": [
@@ -60,7 +66,7 @@
       "proof_profile": "onnx-fp32-evaluation/v1",
       "python": "3.13",
       "runtime": "onnx-cpu-owned-bytes/v1",
-      "sdk": "1.1.4",
+      "sdk": "1.2.0",
       "status": "project-qualified",
       "threat_model": "Trusted kernel, process, dynamic libraries, operator policy, state and clock."
     },
@@ -73,7 +79,7 @@
       "proof_profile": "onnx-int8-precise-evaluation/v2",
       "python": "3.13",
       "runtime": "onnx-cpu-quantized-owned-bytes/v3",
-      "sdk": "1.1.4",
+      "sdk": "1.2.0",
       "status": "project-qualified",
       "threat_model": "Trusted kernel, process, dynamic libraries, operator policy, state and clock."
     },
@@ -107,6 +113,48 @@
       "id": "external-private-model-deployment/v1",
       "scope": "Requires another organization, independently controlled authorities, its own useful private model and published attack, performance and recovery observations.",
       "status": "not-performed"
+    },
+    {
+      "id": "current-cpu-fp32/v1-gate-1.1.4",
+      "onnxruntime": "1.32.0",
+      "owner_enrollment": "mfenx/customer-authority-enrollment/v2",
+      "platform": "Linux x86_64",
+      "policy": "mfenx/admission-policy/v3",
+      "proof_profile": "onnx-fp32-evaluation/v1",
+      "python": "3.13",
+      "runtime": "onnx-cpu-owned-bytes/v1",
+      "sdk": "1.1.4",
+      "status": "project-qualified",
+      "threat_model": "Trusted kernel, process, dynamic libraries, operator policy, state and clock."
+    },
+    {
+      "id": "current-cpu-int8/v3-gate-1.1.4",
+      "onnxruntime": "1.32.0",
+      "owner_enrollment": "mfenx/customer-authority-enrollment/v2",
+      "platform": "Linux x86_64",
+      "policy": "mfenx/admission-policy/v3",
+      "proof_profile": "onnx-int8-precise-evaluation/v2",
+      "python": "3.13",
+      "runtime": "onnx-cpu-quantized-owned-bytes/v3",
+      "sdk": "1.1.4",
+      "status": "project-qualified",
+      "threat_model": "Trusted kernel, process, dynamic libraries, operator policy, state and clock."
+    },
+    {
+      "distribution": "mfenx/onnx-external-to-inline/v1",
+      "id": "sealed-external-onnx-materialization/v1",
+      "maximum_materialized_bytes": 67108864,
+      "onnxruntime": "1.32.0",
+      "owner_enrollment": "mfenx/customer-authority-enrollment/v2",
+      "platform": "Linux x86_64",
+      "policy": "mfenx/admission-policy/v3",
+      "proof_profile": "onnx-fp32-evaluation/v1",
+      "python": "3.13",
+      "runtime": "onnx-cpu-owned-bytes/v1",
+      "scope": "Signed source inventory, sealed ranges, exact Receipt v1 derivative and required model proof. Materialization, not lazy arbitrary checkpoint serving.",
+      "sdk": "1.2.0",
+      "status": "project-qualified",
+      "threat_model": "Trusted kernel, process, dynamic libraries, operator policy, state and clock."
     }
   ],
   "evidence": [
@@ -166,17 +214,37 @@
       "sha256": "sha256:acb35210d6ee7e8b4a2587536bab8dd1164f6d033f2b9c17e933730ddac1c0d8"
     },
     {
-      "bytes": 596,
+      "bytes": 5332,
+      "path": "bundle-performance.json",
+      "sha256": "sha256:fb918aa870c083240c9807e670ec6f2557d0680a272523d6431dcfba75297674"
+    },
+    {
+      "bytes": 346,
+      "path": "bundle-benchmark-environment.json",
+      "sha256": "sha256:f73d716b1fedcb48325c1e292a710b116ea8a344b02efaf275c552a8741affc1"
+    },
+    {
+      "bytes": 37572,
+      "path": "qualified-full-sdk-tests.log",
+      "sha256": "sha256:7ac69082ffc03173ef6a7c0a632e8bd6f3bf460241ef5cdcd36d97233915d7e3"
+    },
+    {
+      "bytes": 8157,
+      "path": "qualified-native-tests.log",
+      "sha256": "sha256:27e8a6c7f7ec84b537a4558786f9d699f4b01da10f2e223e1b0bc0ba3ae82a71"
+    },
+    {
+      "bytes": 694,
       "path": "project-tests.json",
-      "sha256": "sha256:3c62ba6f6d4c3721072865d8b6063dd552a72fc30253fadd000b1eb4c940c8a9"
+      "sha256": "sha256:1c13ba1f5150f0d40018b80cb8b9c61b423400ab7064bbd70a13a3824c051efe"
     }
   ],
-  "expires_at": "2026-11-24T02:52:57Z",
+  "expires_at": "2026-11-24T10:06:06Z",
   "external_validation": {
     "evidence": [],
     "status": "not-performed"
   },
-  "issued_at": "2026-11-17T02:52:57Z",
+  "issued_at": "2026-11-17T10:06:06Z",
   "limitations": [
     "Current proof-profile authorization does not activate serving. Customer release, policy and retained-model loading checks remain mandatory.",
     "The ONNX relations have published size, shape, operation and batch limits. Correct execution is distinct from dataset adequacy or general model safety.",
@@ -265,7 +333,7 @@
     },
     {
       "id": "onnx-int8-evaluation/v2",
-      "scope": "The mathematical evaluation relation remains verifiable, but quantized runtime v1 has host-dependent U8S8 saturation and is not current serving qualification. Use the precise runtime v2 and its separately approved profile.",
+      "scope": "The mathematical evaluation relation remains verifiable, but quantized runtime v1 has host-dependent U8S8 saturation and is not current serving qualification. Use the precise runtime v3 and its separately approved profile.",
       "status": "retired"
     },
     {
@@ -304,7 +372,7 @@
     }
   ],
   "schema": "mfenx/qualification-status/v1",
-  "sequence": 4,
+  "sequence": 5,
   "verifiers": [
     {
       "backend": "risc0-3.1.0-circuits-4.1.0",

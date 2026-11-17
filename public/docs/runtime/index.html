@@ -36,7 +36,7 @@
           <p>The customer-operated service for organization policy, receipt registration, deployment authorization and usage allowances. Authenticate the release before running its installer; verify your purchased license separately.</p>
         </div>
         <aside>
-          Release <strong>0.4.4</strong><br />Sequence 6<br />8,653,804-byte archive
+          Release <strong>0.5.0</strong><br />Sequence 6<br />8,657,534-byte archive
           <p>CPython 3.13<br />Linux x86_64<br />glibc 2.34 or newer</p>
         </aside>
       </header>
@@ -52,13 +52,13 @@
               <thead><tr><th scope="col">Object</th><th scope="col">File</th></tr>
           </thead>
               <tbody>
-                <tr><th scope="row">Runtime archive</th><td><a href="/gate/downloads/runtime-0.4.4/mfenx-gate-licensed-runtime-0.4.4-linux-x86_64-py313.tar.gz" download>Linux x86_64 / CPython 3.13 bundle</a></td></tr>
-                <tr><th scope="row">Signed description</th><td><a href="/gate/downloads/runtime-0.4.4/delivery-manifest.json" download>delivery-manifest.json</a></td></tr>
-                <tr><th scope="row">Detached signature</th><td><a href="/gate/downloads/runtime-0.4.4/delivery-manifest.sig" download>delivery-manifest.sig</a></td></tr>
-                <tr><th scope="row">Local verifier</th><td><a href="/gate/downloads/runtime-0.4.4/delivery_manifest.py" download>delivery_manifest.py</a></td></tr>
-                <tr><th scope="row">Publisher public key</th><td><a href="/gate/downloads/runtime-0.4.4/publisher.pem" download>publisher.pem</a></td></tr>
-                <tr><th scope="row">Installation reference</th><td><a href="/gate/downloads/runtime-0.4.4/quickstart.md" download>Complete command-by-command guide</a></td></tr>
-                <tr><th scope="row">Public trust reference</th><td><a href="/gate/downloads/runtime-0.4.4/release-pins.json" download>Release and issuer pins</a></td></tr>
+                <tr><th scope="row">Runtime archive</th><td><a href="/gate/downloads/runtime-0.5.0/mfenx-gate-licensed-runtime-0.5.0-linux-x86_64-py313.tar.gz" download>Linux x86_64 / CPython 3.13 bundle</a></td></tr>
+                <tr><th scope="row">Signed description</th><td><a href="/gate/downloads/runtime-0.5.0/delivery-manifest.json" download>delivery-manifest.json</a></td></tr>
+                <tr><th scope="row">Detached signature</th><td><a href="/gate/downloads/runtime-0.5.0/delivery-manifest.sig" download>delivery-manifest.sig</a></td></tr>
+                <tr><th scope="row">Local verifier</th><td><a href="/gate/downloads/runtime-0.5.0/delivery_manifest.py" download>delivery_manifest.py</a></td></tr>
+                <tr><th scope="row">Publisher public key</th><td><a href="/gate/downloads/runtime-0.5.0/publisher.pem" download>publisher.pem</a></td></tr>
+                <tr><th scope="row">Installation reference</th><td><a href="/gate/downloads/runtime-0.5.0/quickstart.md" download>Complete command-by-command guide</a></td></tr>
+                <tr><th scope="row">Public trust reference</th><td><a href="/gate/downloads/runtime-0.5.0/release-pins.json" download>Release and issuer pins</a></td></tr>
               </tbody>
             </table>
           </div>
@@ -68,7 +68,7 @@
           <p>Enroll the full publisher fingerprint through an already trusted MFENX channel or your administrator’s trust configuration. A fingerprint downloaded beside an archive does not authenticate itself. Store the accepted version and sequence floor outside the download directory.</p>
           <dl class="runtime-pins">
             <div><dt>Publisher · Ed25519 SPKI SHA-256</dt><dd><code>c11c70a4a29721aec1df7322a5dfae328ff4a60ebed110570cbd27279bca12a2</code></dd></div>
-            <div><dt>Version / minimum sequence</dt><dd>0.4.4 / 6</dd></div>
+            <div><dt>Version / minimum sequence</dt><dd>0.5.0 / 7</dd></div>
             <div><dt>Manifest validity · UTC</dt><dd><time datetime="2026-11-16T18:43:21+00:00">16 November 2026, 18:43:21</time> to <time datetime="2027-11-16T18:43:21+00:00">16 November 2027, 18:43:21</time>, excluding the end.</dd></div>
           </dl>
           <p>The manifest binds a separate live entitlement issuer at <code>https://license.mfenx.com</code>, key ID <code>mfenx-license-live-20260924</code>. Its public SPKI SHA-256 is:</p>
@@ -90,17 +90,17 @@ PY
 openssl pkeyutl -verify -pubin -inkey publisher.pem -rawin \
   -in signed-message.bin -sigfile delivery-manifest.sig</code></pre>
           <p>Stop unless OpenSSL succeeds. Inspect the authenticated manifest as data: check product, target, exact version, sequence, current time and issuer scope. Compare both the archive and verifier byte counts and SHA-256 values with their signed records before extracting or executing either.</p>
-          <pre><code>wc -c mfenx-gate-licensed-runtime-0.4.4-linux-x86_64-py313.tar.gz delivery_manifest.py
-sha256sum mfenx-gate-licensed-runtime-0.4.4-linux-x86_64-py313.tar.gz delivery_manifest.py</code></pre>
+          <pre><code>wc -c mfenx-gate-licensed-runtime-0.5.0-linux-x86_64-py313.tar.gz delivery_manifest.py
+sha256sum mfenx-gate-licensed-runtime-0.5.0-linux-x86_64-py313.tar.gz delivery_manifest.py</code></pre>
           <dl class="runtime-pins">
-            <div><dt>Archive · 8,653,804 bytes</dt><dd><code>c93d01d12a0555a16696972511bc2c7fcc09d24f6463666642905ecffc736563</code></dd></div>
+            <div><dt>Archive · 8,657,534 bytes</dt><dd><code>3a805f0f055d1be9489acb39e77d47613bfb695d83d3f2d36e39ae3bb77e3027</code></dd></div>
             <div><dt>Verifier · 17,460 bytes</dt><dd><code>3340d0452be607204064a463af1149f8a5684f83f4184395b885234a83846cff</code></dd></div>
           </dl>
           <p class="note">The detached signature covers exact manifest bytes, not reformatted JSON. A reliable clock and administrator-maintained release policy are required: an offline check cannot discover newer releases or revoked keys.</p>
 
           <h2 id="install">Install without a package index</h2>
           <p>After authentication, extract the archive into your private directory. Every destination ancestor must be owned by the operator or root and must not be writable by other users; a root-owned sticky temporary directory is permitted. Choose a new, persistent runtime environment outside the extracted bundle; replace the absolute paths below with your operator-owned locations.</p>
-          <pre><code>tar -xzf mfenx-gate-licensed-runtime-0.4.4-linux-x86_64-py313.tar.gz
+          <pre><code>tar -xzf mfenx-gate-licensed-runtime-0.5.0-linux-x86_64-py313.tar.gz
 cd mfenx-gate-licensed-runtime
 python3.13 -I install.py /absolute/path/to/new-runtime-venv</code></pre>
           <p>The installer rejects an existing destination, verifies its inventory and installs the exact hashed wheels without dependency resolution or network package downloads. Python’s <code>venv</code> and pip bootstrap must already be present. It does not start or register a service.</p>
@@ -110,8 +110,8 @@ python3.13 -I install.py /absolute/path/to/new-runtime-venv</code></pre>
   --signature /absolute/download/delivery-manifest.sig \
   --publisher-key /absolute/download/publisher.pem \
   --publisher-key-sha256 sha256:c11c70a4a29721aec1df7322a5dfae328ff4a60ebed110570cbd27279bca12a2 \
-  --archive /absolute/download/mfenx-gate-licensed-runtime-0.4.4-linux-x86_64-py313.tar.gz \
-  --expected-version 0.4.4 --minimum-sequence 6 \
+  --archive /absolute/download/mfenx-gate-licensed-runtime-0.5.0-linux-x86_64-py313.tar.gz \
+  --expected-version 0.5.0 --minimum-sequence 7 \
   --expected-origin https://license.mfenx.com \
   --trust-directory /absolute/private/new-trust-directory</code></pre>
           <p>Use your enrolled publisher pin and retained sequence floor, increasing that floor after accepting a later release. This command exports <code>trusted-license-issuer.pem</code> and <code>verified-release-trust.json</code>. It does not grant a license or alter runtime configuration.</p>
@@ -129,14 +129,14 @@ python3.13 -I install.py /absolute/path/to/new-runtime-venv</code></pre>
   --holder-sha256 sha256:OWN_PURCHASE_KEY_FINGERPRINT</code></pre>
 
           <h2 id="acceptance">Exercise the installed runtime</h2>
-          <p>The signed 0.4.4 packet includes Gate 1.1.4 and 22 locked wheels. Repeated archive builds were byte-identical. Its offline installer and isolated HTTP license-lifecycle acceptance passed. The publisher and live entitlement issuer are unchanged; the minimum release sequence is 6. See the <a href="/gate/downloads/runtime-0.4.4/qualification.json">retained release checks</a>.</p>
+          <p>The signed 0.5.0 packet includes Gate 1.2.0 and 22 locked wheels. Repeated archive builds were byte-identical. Its offline installer and isolated HTTP license-lifecycle acceptance passed. The publisher and live entitlement issuer are unchanged; the minimum release sequence is 7. See the <a href="/gate/downloads/runtime-0.5.0/qualification.json">retained release checks</a>.</p>
           <p>The historical installed 0.4.0 runtime also passed 42 customer-journey checks using the previously purchased, still-valid Private license. The retained Team and Business test grants are expired and were correctly denied. This rerun did not create an order or renew a subscription. <a href="/gate/downloads/runtime-0.4.0/purchased-license-checks.json">Historical installed-use record</a>.</p>
           <p>Live purchase and installed-use checks on 15 November 2026 covered Team, Business and Private using completed, fully discounted Paddle orders and the unchanged signed <code>0.3.0rc3</code> runtime. The issued licenses passed 44, 44 and 42 customer-journey checks respectively, including the downloaded registration client, scoped access, concurrent retries, recovery and restart persistence. Team and Business renewal used the real encrypted purchase-key backups; Private's annual signed term was checked with Python network calls disabled.</p>
           <p>The <a href="/evidence/runtime-purchase-20261115/qualification.json">machine-readable qualification record</a> identifies the tested releases, checks and boundaries. The executable <a href="/gate/downloads/qualify_purchased_runtime.py" download>customer-journey suite</a> accepts a separately issued license. Its local HTTPS identity fixture checks OIDC protocol behavior; configure and test your own identity provider and production TLS deployment separately.</p>
           <p>This additional test tool is outside the frozen delivery packet. Authenticate its source and compare its SHA-256 with the qualification record before execution; a checksum alone is not publisher authentication. It creates disposable local fixtures and does not issue a license.</p>
           <p>From the extracted bundle, run its 14-case acceptance worker with a new empty, operator-owned scratch directory. It uses synthetic licenses and identities, real loopback HTTP and Python-level network guards. It does not activate your purchase or validate your organization’s identity-provider integration.</p>
           <pre><code>/absolute/path/to/new-runtime-venv/bin/python -I acceptance.py \
-  --_worker /absolute/path/to/empty-scratch --_expected-version 0.4.4</code></pre>
+  --_worker /absolute/path/to/empty-scratch --_expected-version 0.5.0</code></pre>
           <p>After your own deployment acceptance, use the licensed entry point behind your configured TLS proxy:</p>
           <pre><code>/absolute/path/to/new-runtime-venv/bin/uvicorn \
   gate_control.licensed_app:create_app --factory \
@@ -182,7 +182,7 @@ python3.13 -I install.py /absolute/path/to/new-runtime-venv</code></pre>
         </div>
       </div>
     <section class="document-body" aria-label="Enterprise admission update"><h2>Deployment and proof profiles</h2><p>The current admission record includes protected immutable publication and authenticated H100 GPU serving with native model-proof verification, independent process deadlines and retained authorization state. Hardware qualification retains its recorded SDK, model and image identities.</p>
-          <p>Organization service 0.4.4 and Gate 1.1.4 provide the current software-admission interfaces. Updating an installation still requires explicit administrator policy and deployment approval.</p>
+          <p>Organization service 0.5.0 and Gate 1.2.0 provide the current software-admission interfaces. Updating an installation still requires explicit administrator policy and deployment approval.</p>
           <p><a href="/docs/admission/">Engineering, distributions and acceptance evidence</a></p>
           <p><a href="/docs/admission/encrypted/">Encrypted admission and Trustee integration · rc4</a>: authenticated decryption into retained model bytes, independently pinned key delivery and 116 passing software tests. <a href="/docs/admission/measured/">Measured-boot references and an explicit TCB recovery floor</a> extend the policy; the inspected platform failed that hardware baseline.</p>
           <p><a href="/docs/admission/measured/">Measured-runtime observations</a>: the self-contained image booted with matching quote references. Model-key release denied the out-of-date platform firmware baseline. <a href="/docs/admission/encrypted/#qualification">Earlier H100 canary and CUDA observations</a> remain separate from confidential model qualification.</p>

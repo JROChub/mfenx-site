@@ -13,7 +13,7 @@ PIN='c11c70a4a29721aec1df7322a5dfae328ff4a60ebed110570cbd27279bca12a2'
 DOMAIN=b'MFENX-QUALIFICATION-STATUS-V1\n'
 
 def authenticate(root=ROOT):
-    directory=root/'evidence/qualification-status-v1/sequence-4'
+    directory=root/'evidence/qualification-status-v1/sequence-5'
     raw=(directory/'status.json').read_bytes()
     if len(raw)>65536:raise ValueError('status limit')
     key=directory/'publisher.pem'
@@ -26,12 +26,16 @@ def authenticate(root=ROOT):
     now=datetime.datetime.now(datetime.timezone.utc)
     times=[datetime.datetime.fromisoformat(status[k].replace('Z','+00:00')) for k in ['issued_at','expires_at']]
     if not times[0]<=now<times[1] or (times[1]-times[0]).total_seconds()>2592000:raise ValueError('status is not current')
-    if status['schema']!='mfenx/qualification-status/v1' or status['sequence']!=4:raise ValueError('unexpected status revision')
+    if status['schema']!='mfenx/qualification-status/v1' or status['sequence']!=5:raise ValueError('unexpected status revision')
     if (root/'.well-known/mfenx-qualification-status-v1.json').read_bytes()!=raw:raise ValueError('feed differs from immutable snapshot')
     if (root/'.well-known/mfenx-qualification-status-v1.json.sig').read_bytes()!=(directory/'status.sig').read_bytes():raise ValueError('feed signature differs')
     for entry in status['evidence']:
         path=directory/entry['path']
         if (Path(entry['path']).is_absolute() or '..' in Path(entry['path']).parts or not path.resolve().is_relative_to(directory.resolve()) or path.stat().st_size!=entry['bytes'] or 'sha256:'+hashlib.sha256(path.read_bytes()).hexdigest()!=entry['sha256']):raise ValueError('fixture mismatch')
+    benchmark=json.loads((directory/'bundle-performance.json').read_bytes())
+    source=(directory/'benchmark_bundle_admission.py').read_bytes()
+    if benchmark['source_sha256']!='sha256:'+hashlib.sha256(source).hexdigest():
+        raise ValueError('benchmark reproduction source differs from authenticated commitment')
     return status,raw
 
 def render(root=ROOT):
@@ -41,16 +45,20 @@ def render(root=ROOT):
     content='''    <main class="page document-body" id="content" tabindex="-1"><section class="document-head"><div><div class="section-label">Security / Qualification</div><h1>Qualification status</h1><p>Accepted proof profiles, verifier identities and supported deployment combinations, derived from the signed release-authority statement.</p></div></section>'''
     content+='<p>Snapshot sequence '+str(status['sequence'])+'. Issued '+escape(status['issued_at'])+'; expires '+escape(status['expires_at'])+'. Manifest SHA-256: <code style="overflow-wrap:anywhere">'+hashlib.sha256(raw).hexdigest()+'</code>.</p>'
     content+='<p>This is project-authored qualification evidence. Independent institutional validation and an external organization’s private-model deployment have not been performed. A signature authenticates this statement; it does not perform an execution proof or authorize serving.</p>'
-    content+='<p><a href="/.well-known/mfenx-qualification-status-v1.json">Signed status bytes</a> · <a href="/.well-known/mfenx-qualification-status-v1.json.sig">Detached signature</a> · <a href="/evidence/qualification-status-v1/sequence-4/publisher.pem">Publisher key</a> · <a href="/evidence/qualification-status-v1/sequence-4/operator-procedure.md">Operator procedure and acceptance priorities</a></p>'
+    content+='<p><a href="/.well-known/mfenx-qualification-status-v1.json">Signed status bytes</a> · <a href="/.well-known/mfenx-qualification-status-v1.json.sig">Detached signature</a> · <a href="/evidence/qualification-status-v1/sequence-5/publisher.pem">Publisher key</a> · <a href="/evidence/qualification-status-v1/sequence-5/operator-procedure.md">Operator procedure and acceptance priorities</a></p>'
     content+='<p>Obtain the publisher SPKI SHA-256 independently: <code style="overflow-wrap:anywhere">'+PIN+'</code>. Snapshot verification requires this pin, signature authentication, expiry checking and protected monotonic operator state. An unauthenticated downloaded key cannot select its own authority.</p>'
     content+='<p><strong>Proof profiles</strong></p>'+table(['Profile','Status','Established scope'],[(p['id'],p['status'],p['scope']) for p in status['profiles']])
     content+='<p><strong>Approved native verifier</strong></p>'+table(['Build','Platform','SHA-256'],[(v['id'],v['platform'],v['sha256']) for v in status['verifiers']])
     content+='<p><strong>Backend parameter identities</strong></p>'+table(['Parameter','Tagged digest'],status['backend']['parameters'].items())
     content+='<p><strong>Deployment combinations</strong></p>'+table(['Combination','Qualification','Scope / assumptions'],[(d['id'],d['status'],d.get('scope',d.get('threat_model',''))) for d in status['deployment_combinations']])
-    comparison=json.loads((root/'evidence/qualification-status-v1/sequence-4/runtime-compatibility.json').read_bytes())
+    benchmark=json.loads((root/'evidence/qualification-status-v1/sequence-5/bundle-performance.json').read_bytes())
+    content+='<p><strong>Sealed distribution measurements</strong></p><p>Project-controlled synthetic dense matrices consume every weight. Each case measures 500 requests at concurrency four, with durable admission audit, after all original paths are removed. Outputs matched the identical native CPU configuration. These measurements establish neither independent customer operation nor model-quality or proof-backed scale.</p>'
+    content+=table(['Weights (MiB)','Admission (s)','Native p95 (ms)','Admitted p95 (ms)','Peak process RSS (MiB)'],[(c['weight_mib'],round(c['admission_seconds'],3),round(c['native']['p95_ms'],3),round(c['admitted_with_durable_audit']['p95_ms'],3),round(c['peak_process_rss_kib']/1024,1)) for c in benchmark['cases']])
+    content+='<p>Peak RSS includes construction, protobuf, baseline and admitted execution within one process; materialization makes complete copies. The admitted timing includes serialization and transactional audit. The baseline has ten warm-up calls; admitted samples include its first inference. <a href="/evidence/qualification-status-v1/sequence-5/bundle-performance.json">Complete measurements and source digest</a> · <a href="/evidence/qualification-status-v1/sequence-5/bundle-benchmark-environment.json">Execution environment</a> · <a href="/evidence/qualification-status-v1/sequence-5/benchmark_bundle_admission.py" download>Reproduction source</a>. Use the pinned Gate 1.2.0 CPU dependencies and CKODMK 0.5.3.</p>'
+    comparison=json.loads((root/'evidence/qualification-status-v1/sequence-5/runtime-compatibility.json').read_bytes())
     content+='<p><strong>Quantized runtime configuration comparison</strong></p><p>'+escape(comparison['cpu'])+'; '+escape(comparison['scope'])+'. The precise runtime requires extended optimization and precision mode together. A zero here describes this finite reference evaluation.</p>'+table(['Optimization','Precision mode','Rows','Changed decisions'],[(c['optimization'],c['x64quantprecision'],c['rows'],c['differences']) for c in comparison['cases']])
     content+='<p><strong>Superseded evidence</strong></p>'+table(['Profile','Disposition','Remaining meaning'],[(d['id'],d['status'],d['remaining_assurance']) for d in status['retired']])
-    content+='<p><strong>Reproduce acceptance and rejection</strong></p><p>The Linux x86_64 / glibc ≥ 2.39 / CPython 3.13 kit installs the hash-locked SDK and pinned native verifier, accepts the current proof and capsule, and rejects genuine retired, corrupted and development-mode receipts. Verification needs no GPU. Authenticate the archive checksum and internal inventory signatures before executing the installer; the complete procedure is included above.</p><p><a href="/gate/downloads/qualification/sequence-4/qualification-kit-v1-sequence-4.tar.gz" download>Operator reproduction kit</a> · <a href="/gate/downloads/qualification/sequence-4/SHA256SUMS">Archive checksum</a> · <a href="/gate/downloads/qualification/sequence-4/SHA256SUMS.sig">Checksum signature</a> · <a href="/evidence/qualification-status-v1/sequence-4/verification.json">Observed protocol checks</a> · <a href="/evidence/qualification-status-v1/sequence-4/backend-identities.json">Backend derivation</a></p>'
+    content+='<p><strong>Reproduce acceptance and rejection</strong></p><p>The Linux x86_64 / glibc ≥ 2.39 / CPython 3.13 kit installs the hash-locked SDK and pinned native verifier, accepts the current proof and capsule, and rejects genuine retired, corrupted and development-mode receipts. Verification needs no GPU. Authenticate the archive checksum and internal inventory signatures before executing the installer; the complete procedure is included above.</p><p><a href="/gate/downloads/qualification/sequence-5/qualification-kit-v1-sequence-5.tar.gz" download>Operator reproduction kit</a> · <a href="/gate/downloads/qualification/sequence-5/SHA256SUMS">Archive checksum</a> · <a href="/gate/downloads/qualification/sequence-5/SHA256SUMS.sig">Checksum signature</a> · <a href="/evidence/qualification-status-v1/sequence-5/verification.json">Observed protocol checks</a> · <a href="/evidence/qualification-status-v1/sequence-5/backend-identities.json">Backend derivation</a></p>'
     content+='<p><strong>Authorization freshness</strong></p><p>Policy v3 requires the signed status independently of release and customer policy. Serving checks it before every operation. Local retirement denies subsequent calls; an operation already executing may finish. Offline verification cannot observe unpublished or uninstalled revocation. Operators must refresh status before its expiry or their stricter maximum age, preserve rollback floors and protect the state and clock.</p></main>'
     return template[:start]+content+template[end:]
 

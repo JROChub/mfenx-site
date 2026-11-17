@@ -61,10 +61,10 @@ def test_readable_installation_and_downloads(page, width):
     expect(page.get_by_role("main")).to_be_visible()
     expect(page.locator("a[download]")).to_have_count(9)
     expect(page.locator('a[download][href="/gate/downloads/qualify_purchased_runtime.py"]')).to_have_count(1)
-    release_files = page.locator('a[download][href^="/gate/downloads/runtime-0.4.4/"]')
+    release_files = page.locator('a[download][href^="/gate/downloads/runtime-0.5.0/"]')
     expect(release_files).to_have_count(7)
     for link in release_files.all():
-        assert link.get_attribute("href").startswith("/gate/downloads/runtime-0.4.4/")
+        assert link.get_attribute("href").startswith("/gate/downloads/runtime-0.5.0/")
         assert (ROOT / link.get_attribute("href").lstrip("/")).is_file()
     expect(page.locator('a[download][href="/gate/downloads/register_receipt.py"]')).to_have_count(1)
     for anchor in page.get_by_role("navigation", name="On this page").get_by_role("link").all():
