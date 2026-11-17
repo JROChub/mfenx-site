@@ -1,0 +1,21 @@
+{
+  "authority": "project-authored conformance",
+  "default_sdk": {
+    "failed": 0,
+    "log_sha256": "sha256:893e64c0762318e5b09692111df6e68137857cd8c6e75f628c8d237ed4a1fba5",
+    "passed": 143,
+    "skipped": 51,
+    "total": 194
+  },
+  "external_validation": "NOT_PERFORMED",
+  "fresh_protocol_cases": 5,
+  "schema": "mfenx/qualification-project-tests/v1",
+  "selected_native_and_status": {
+    "failed": 0,
+    "log_sha256": "sha256:f1091c62410c9a0276c610a38cf9b877b283e88f62220dd5743d0a2a068860fc",
+    "native_admission": 18,
+    "skipped": 0,
+    "status_unit": 13,
+    "total": 31
+  }
+}
