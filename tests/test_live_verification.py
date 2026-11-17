@@ -68,6 +68,20 @@ class BlockedRouteVerification(unittest.TestCase):
         self.assertEqual(errors, [])
         self.assertEqual(calls, 2)
 
+    def test_boundary_is_observed_before_bulk_download_and_failures_are_retained(self):
+        for boundary_errors in ([], ['retired route unavailable']):
+            with self.subTest(errors=boundary_errors), tempfile.TemporaryDirectory() as temporary:
+                root=Path(temporary);asset=root/'index.html';asset.write_text('approved')
+                events=[]
+                def boundary(origin):events.append('boundary');return list(boundary_errors)
+                def verify(root,origin,path):events.append('asset');return None
+                with patch('sys.argv',['verify_live','--root',str(root),'--origin',self.origin,'--workers','1']), \
+                        patch.object(live,'wait_for_release'), \
+                        patch.object(live,'verify_blocked',side_effect=boundary), \
+                        patch.object(live,'verify_file',side_effect=verify):
+                    self.assertEqual(live.main(),1 if boundary_errors else 0)
+                self.assertEqual(events,['boundary','asset'])
+
     def test_persistent_network_failure_is_not_a_passing_boundary(self):
         errors, calls, _ = self.verify([TimeoutError("edge unavailable")] * 4)
         self.assertEqual(calls, 4)
