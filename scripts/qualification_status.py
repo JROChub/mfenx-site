@@ -36,6 +36,27 @@ def authenticate(root=ROOT):
     source=(directory/'benchmark_bundle_admission.py').read_bytes()
     if benchmark['source_sha256']!='sha256:'+hashlib.sha256(source).hexdigest():
         raise ValueError('benchmark reproduction source differs from authenticated commitment')
+    errata=root/'docs/qualification/errata-20261117'
+    inventory=(errata/'SHA256SUMS').read_bytes()
+    with tempfile.TemporaryDirectory() as temporary:
+        message=Path(temporary)/'message';message.write_bytes(b'MFENX-SFCS-RELEASE-CHECKSUMS-V1\n'+inventory)
+        subprocess.run(['openssl','pkeyutl','-verify','-pubin','-inkey',str(key),'-rawin','-in',str(message),'-sigfile',str(errata/'SHA256SUMS.sig')],check=True,capture_output=True,timeout=10)
+    entries=[line.split('  ',1) for line in inventory.decode('ascii').splitlines()]
+    if len(entries)!=2 or {name for digest,name in entries}!={'erratum.json','operator-procedure.md'}:
+        raise ValueError('unexpected documentation erratum inventory')
+    for digest,name in entries:
+        path=errata/name
+        if path.stat().st_size>1024**2 or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
+            raise ValueError('documentation erratum digest mismatch')
+    correction=json.loads((errata/'erratum.json').read_bytes())
+    if (correction['schema']!='mfenx/documentation-erratum/v1'
+            or correction['qualification_manifest_sha256']!='sha256:'+hashlib.sha256(raw).hexdigest()
+            or correction['approved_native_sha256']!=status['verifiers'][0]['sha256']
+            or correction['corrected_procedure_sha256']!='sha256:'+hashlib.sha256((errata/'operator-procedure.md').read_bytes()).hexdigest()
+            or correction['registry_version']!='0.4.1'
+            or correction['existing_artifact_bytes_changed'] is not False
+            or correction['executable_or_protocol_changes'] is not False):
+        raise ValueError('documentation correction concerns a different qualification')
     return status,raw
 
 def render(root=ROOT):
@@ -45,7 +66,8 @@ def render(root=ROOT):
     content='''    <main class="page document-body" id="content" tabindex="-1"><section class="document-head"><div><div class="section-label">Security / Qualification</div><h1>Qualification status</h1><p>Accepted proof profiles, verifier identities and supported deployment combinations, derived from the signed release-authority statement.</p></div></section>'''
     content+='<p>Snapshot sequence '+str(status['sequence'])+'. Issued '+escape(status['issued_at'])+'; expires '+escape(status['expires_at'])+'. Manifest SHA-256: <code style="overflow-wrap:anywhere">'+hashlib.sha256(raw).hexdigest()+'</code>.</p>'
     content+='<p>This is project-authored qualification evidence. Independent institutional validation and an external organization’s private-model deployment have not been performed. A signature authenticates this statement; it does not perform an execution proof or authorize serving.</p>'
-    content+='<p><a href="/.well-known/mfenx-qualification-status-v1.json">Signed status bytes</a> · <a href="/.well-known/mfenx-qualification-status-v1.json.sig">Detached signature</a> · <a href="/evidence/qualification-status-v1/sequence-5/publisher.pem">Publisher key</a> · <a href="/evidence/qualification-status-v1/sequence-5/operator-procedure.md">Operator procedure and acceptance priorities</a></p>'
+    content+='<p><a href="/.well-known/mfenx-qualification-status-v1.json">Signed status bytes</a> · <a href="/.well-known/mfenx-qualification-status-v1.json.sig">Detached signature</a> · <a href="/evidence/qualification-status-v1/sequence-5/publisher.pem">Publisher key</a> · <a href="/docs/qualification/errata-20261117/operator-procedure.md">Operator procedure and acceptance priorities</a></p>'
+    content+='<p>The approved patched executable and the registry distribution both report version 0.4.1; the executable checksum distinguishes their proof backends. The current procedure corrects the registry-version reference in retained bundles. <a href="/docs/qualification/errata-20261117/erratum.json">Documentation erratum</a> · <a href="/docs/qualification/errata-20261117/SHA256SUMS">Checksums</a> · <a href="/docs/qualification/errata-20261117/SHA256SUMS.sig">Checksum signature</a>. Existing archives, receipts and qualification identities are unchanged.</p>'
     content+='<p>Obtain the publisher SPKI SHA-256 independently: <code style="overflow-wrap:anywhere">'+PIN+'</code>. Snapshot verification requires this pin, signature authentication, expiry checking and protected monotonic operator state. An unauthenticated downloaded key cannot select its own authority.</p>'
     content+='<p><strong>Proof profiles</strong></p>'+table(['Profile','Status','Established scope'],[(p['id'],p['status'],p['scope']) for p in status['profiles']])
     content+='<p><strong>Approved native verifier</strong></p>'+table(['Build','Platform','SHA-256'],[(v['id'],v['platform'],v['sha256']) for v in status['verifiers']])
