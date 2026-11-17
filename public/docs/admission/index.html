@@ -35,7 +35,7 @@
           </div><aside>Engineering observation<br>14 November 2026<br>Receipt v1 unchanged</aside></section>
       <div class="document-grid document-body"><nav class="contents" aria-label="On this page"><a href="#admission">Model admission</a><a href="#proof">Model-specific proof</a><a href="#serving">GPU serving</a><a href="#security">Security migration</a><a href="#qualification">Acceptance record</a><a href="#distribution">Current distributions</a></nav><div class="reading">
       <h2 id="admission">From authenticated bytes to inference</h2>
-          <p>Gate 1.1.1, CKODMK 0.5.3 and organization service 0.4.1 provide the current software interfaces. A receipt, independently configured issuer and approved contract, release authorization and runtime policy must agree before the loader consumes its retained immutable model object. Registration of a receipt does not authorize serving.</p>
+          <p>Gate 1.1.4, CKODMK 0.5.3 and organization service 0.4.4 provide the current software interfaces. A receipt, independently configured issuer and approved contract, release authorization and runtime policy must agree before the loader consumes its retained immutable model object. Registration of a receipt does not authorize serving.</p>
           <p>The CPU profile <code>onnx-cpu-owned-bytes/v1</code> and CUDA profile <code>onnx-cuda12-owned-bytes/v1</code> support self-contained ONNX models up to 64 MiB. They reject external weights, custom operators and unsupported profiles. Runtime library and configuration identities are pinned. The CUDA profile prohibits CPU placement fallback and verifies CUDA-resident outputs. These software profiles trust the operating-system kernel.</p>
           <p>Policy epochs, persistent release floors, short leases, per-call authorization and durable audit govern sessions. In-flight native operations may finish after revocation. Retained bundle inventory and sealed Linux objects are tested separately; inventory verification does not authorize sharded inference.</p>
       <h2 id="proof">A defined model-evaluation relation</h2>
@@ -99,9 +99,9 @@ cargo install --root "$JULIAN_SFCS_ROOT" \
           <p><a href="/docs/admission/measured/">Measured-runtime observations</a>: the self-contained image booted with matching quote references. Model-key release denied the out-of-date platform firmware baseline. <a href="/docs/admission/encrypted/#qualification">Earlier H100 canary and CUDA observations</a> remain separate from confidential model qualification.</p>
           <h2 id="distribution">Current distributions</h2>
           <p>Current packages preserve the existing receipt transcript. Software installation, purchased entitlement and model deployment authorization remain separate checks. Historical hardware profiles retain their measured versions.</p>
-          <ul><li><a href="/gate/downloads/mfenx_gate-1.1.0-py3-none-any.whl" download>Gate 1.1.1 wheel</a> · <a href="/gate/downloads/mfenx_gate-1.1.0-py3-none-any.whl.sha256">SHA-256</a></li>
+          <ul><li><a href="/gate/downloads/mfenx_gate-1.1.4-py3-none-any.whl" download>Gate 1.1.4 wheel</a> · <a href="/gate/downloads/mfenx_gate-1.1.4-py3-none-any.whl.sha256">SHA-256</a></li>
           <li><a href="/ckodmk/downloads/mfenx_ckodmk-0.5.3-py3-none-any.whl" download>CKODMK 0.5.3 wheel</a> · <a href="/ckodmk/downloads/mfenx_ckodmk-0.5.3-py3-none-any.whl.sha256">SHA-256</a></li>
-          <li><a href="/docs/runtime/">Signed organization runtime 0.4.1</a>, including current SDK and customer-authority enrollment instructions</li></ul>
+          <li><a href="/docs/runtime/">Signed organization runtime 0.4.4</a>, including current SDK and customer-authority enrollment instructions</li></ul>
           <p><a href="https://github.com/JROChub/power_house/tree/b94a2e3a4490a3c6ab46d78d418ca62408851790">Power House source</a> · <a href="/docs/admission/proofs/">Committed-input evaluation relations</a> · <a href="/enterprise/runtime-security.md">Runtime security and data flow</a></p>
           </div></div>
     </main>

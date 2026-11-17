@@ -32,16 +32,16 @@
   "components": [
     {
       "id": "gate",
-      "sha256": "sha256:c1f72e093469dde1ba43b2bd0e32507d6d67e5e0ffbd77a4f4e0db76d463d841",
-      "url": "https://mfenx.com/gate/downloads/mfenx_gate-1.1.1-py3-none-any.whl",
-      "version": "1.1.1"
+      "sha256": "sha256:d0bb9bb9936d6ee9adce29402ae02e81d47e6064f03d4fa4b0dff9fb74188970",
+      "url": "https://mfenx.com/gate/downloads/mfenx_gate-1.1.4-py3-none-any.whl",
+      "version": "1.1.4"
     },
     {
-      "delivery_sequence": 3,
-      "gate": "1.1.1",
+      "delivery_sequence": 6,
+      "gate": "1.1.4",
       "id": "organization-runtime",
-      "version": "0.4.1",
-      "wheel_sha256": "sha256:1efea8ff7eec67728c9c8f749fa56d67fdfc5fdac51195ba3f55bc4b25cc9ee3"
+      "version": "0.4.4",
+      "wheel_sha256": "sha256:edc824706b1d2db6f77f5d21c5cda74ed9c33265a0275be86187c13ab9c1db98"
     },
     {
       "id": "ckodmk",
@@ -60,20 +60,20 @@
       "proof_profile": "onnx-fp32-evaluation/v1",
       "python": "3.13",
       "runtime": "onnx-cpu-owned-bytes/v1",
-      "sdk": "1.1.1",
+      "sdk": "1.1.4",
       "status": "project-qualified",
       "threat_model": "Trusted kernel, process, dynamic libraries, operator policy, state and clock."
     },
     {
-      "id": "current-cpu-int8/v1",
+      "id": "current-cpu-int8/v3",
       "onnxruntime": "1.32.0",
       "owner_enrollment": "mfenx/customer-authority-enrollment/v2",
       "platform": "Linux x86_64",
       "policy": "mfenx/admission-policy/v3",
-      "proof_profile": "onnx-int8-evaluation/v2",
+      "proof_profile": "onnx-int8-precise-evaluation/v2",
       "python": "3.13",
-      "runtime": "onnx-cpu-quantized-owned-bytes/v1",
-      "sdk": "1.1.1",
+      "runtime": "onnx-cpu-quantized-owned-bytes/v3",
+      "sdk": "1.1.4",
       "status": "project-qualified",
       "threat_model": "Trusted kernel, process, dynamic libraries, operator policy, state and clock."
     },
@@ -161,17 +161,22 @@
       "sha256": "sha256:63c5378481055d5d99a90d64678506e16323a9bc1a6f8dd91ed02a2446d4f5d6"
     },
     {
+      "bytes": 2361,
+      "path": "runtime-compatibility.json",
+      "sha256": "sha256:acb35210d6ee7e8b4a2587536bab8dd1164f6d033f2b9c17e933730ddac1c0d8"
+    },
+    {
       "bytes": 596,
       "path": "project-tests.json",
-      "sha256": "sha256:c73d4c89e26e38a77feab16fdf8e600a419c0ef4158ac8d713bffe53af9b79b5"
+      "sha256": "sha256:3c62ba6f6d4c3721072865d8b6063dd552a72fc30253fadd000b1eb4c940c8a9"
     }
   ],
-  "expires_at": "2026-11-24T01:40:34Z",
+  "expires_at": "2026-11-24T02:52:57Z",
   "external_validation": {
     "evidence": [],
     "status": "not-performed"
   },
-  "issued_at": "2026-11-17T01:40:34Z",
+  "issued_at": "2026-11-17T02:52:57Z",
   "limitations": [
     "Current proof-profile authorization does not activate serving. Customer release, policy and retained-model loading checks remain mandatory.",
     "The ONNX relations have published size, shape, operation and batch limits. Correct execution is distinct from dataset adequacy or general model safety.",
@@ -220,7 +225,7 @@
     {
       "backend": "risc0-3.1.0-circuits-4.1.0",
       "evidence_authority": "project-authored conformance",
-      "id": "onnx-int8-evaluation/v2",
+      "id": "onnx-int8-precise-evaluation/v2",
       "programs": [
         {
           "image_id": "risc0:901c6e2a98ed366c867bf76deee74d669f5f01797e1c3804b4257d3a50a8acb0",
@@ -254,6 +259,16 @@
       "verifier_sha256": "sha256:313723edba5b31fe2528dc86217f2e743f20ce8abe24d094cbe6d52d9d2e4ecb"
     },
     {
+      "id": "onnx-int8-precise-evaluation/v1",
+      "scope": "The precision-mode option without extended graph transformation does not correct non-VNNI U8S8 saturation. Use the compound runtime v3 configuration.",
+      "status": "retired"
+    },
+    {
+      "id": "onnx-int8-evaluation/v2",
+      "scope": "The mathematical evaluation relation remains verifiable, but quantized runtime v1 has host-dependent U8S8 saturation and is not current serving qualification. Use the precise runtime v2 and its separately approved profile.",
+      "status": "retired"
+    },
+    {
       "id": "groth16-whole-program/v1",
       "scope": "The backend parameter identity is disclosed; MFENX top-level Groth16 admission has no retained positive qualification.",
       "status": "not-qualified"
@@ -271,6 +286,11 @@
   ],
   "retired": [
     {
+      "id": "onnx-cpu-quantized-owned-bytes/v1",
+      "remaining_assurance": "Exact artifact binding and mathematical evaluation proofs remain distinct from this kernel. Non-VNNI x86 U8S8 saturation changed 15 of 1797 reference decisions. Select runtime v3 with explicit precision mode and extended graph transformation and current owner-approved policy.",
+      "status": "retired-for-current-status-serving"
+    },
+    {
       "affected": "Earlier rv32im/recursion circuits and Groth16 key; all earlier receipt formats require regeneration.",
       "fixture": "fixtures/legacy-3.0.6-rejected.pha",
       "id": "risc0-before-3.1.0",
@@ -284,7 +304,7 @@
     }
   ],
   "schema": "mfenx/qualification-status/v1",
-  "sequence": 1,
+  "sequence": 4,
   "verifiers": [
     {
       "backend": "risc0-3.1.0-circuits-4.1.0",

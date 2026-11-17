@@ -40,4 +40,25 @@ class CurrentRuntimeDelivery(unittest.TestCase):
             self.assertIn(prefix+'docs/customer-authority-enrollment.md',{m.name for m in members})
         self.assertNotEqual(PUBLISHER,ISSUER)
 
+class QualifiedRuntimeDelivery(unittest.TestCase):
+    def test_current_packet_authenticates_exact_sdk_and_status(self):
+        packet=ROOT/'gate/downloads/runtime-0.4.4'
+        raw=(packet/'delivery-manifest.json').read_bytes();manifest=json.loads(raw)
+        self.assertEqual((manifest['version'],manifest['sequence']),('0.4.4',6))
+        self.assertEqual(manifest['publisher_key_sha256'],'sha256:'+PUBLISHER)
+        self.assertEqual(manifest['license_issuer']['public_key_sha256'],'sha256:'+ISSUER)
+        der=subprocess.run(['openssl','pkey','-pubin','-in',str(packet/'publisher.pem'),'-outform','DER'],check=True,capture_output=True,timeout=10).stdout
+        self.assertEqual(hashlib.sha256(der).hexdigest(),PUBLISHER)
+        archive=packet/manifest['archive']['name']
+        self.assertEqual('sha256:'+hashlib.sha256(archive.read_bytes()).hexdigest(),manifest['archive']['sha256'])
+        self.assertEqual(archive.stat().st_size,manifest['archive']['bytes'])
+        with tempfile.TemporaryDirectory() as temporary:
+            message=Path(temporary)/'message';message.write_bytes(DOMAIN+raw)
+            result=subprocess.run(['openssl','pkeyutl','-verify','-pubin','-inkey',str(packet/'publisher.pem'),'-rawin','-in',str(message),'-sigfile',str(packet/'delivery-manifest.sig')],capture_output=True,timeout=10)
+            self.assertEqual(result.returncode,0)
+        with tarfile.open(archive) as package:
+            prefix='mfenx-gate-licensed-runtime/'
+            self.assertEqual(hashlib.sha256(package.extractfile(prefix+'wheelhouse/mfenx_gate-1.1.4-py3-none-any.whl').read()).hexdigest(),'d0bb9bb9936d6ee9adce29402ae02e81d47e6064f03d4fa4b0dff9fb74188970')
+            self.assertEqual(package.extractfile(prefix+'qualification/status.json').read(),(ROOT/'.well-known/mfenx-qualification-status-v1.json').read_bytes())
+
 if __name__=='__main__':unittest.main()

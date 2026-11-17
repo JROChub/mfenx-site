@@ -1,0 +1,19 @@
+{
+  "archive_sha256": "sha256:c93d01d12a0555a16696972511bc2c7fcc09d24f6463666642905ecffc736563",
+  "existing_publisher_and_issuer_preserved": true,
+  "issuer_key_sha256": "sha256:2c04b488e5151534ec5cc58d2cbcd66e7924db207a45d3789a0c24ad68088e4d",
+  "license_granted": false,
+  "offline_installer_and_isolated_http_license_lifecycle": {
+    "command": "python -m pytest control_plane/deploy/test_current_runtime_bundle.py -q",
+    "fixture_authority": "isolated test keys; not customer enrollment",
+    "observed": "1 passed in 17.41s"
+  },
+  "publisher_key_sha256": "sha256:c11c70a4a29721aec1df7322a5dfae328ff4a60ebed110570cbd27279bca12a2",
+  "purchased_license_retest": "not-performed-for-0.4.4",
+  "qualification_manifest_sha256": "sha256:ac2530cfb1c30342346594555c98376077d5287cc52d87de3a97533561c4128e",
+  "schema": "mfenx/current-runtime-publication-evidence/v1",
+  "sdk": "1.1.4",
+  "sequence": 6,
+  "signature_verified": true,
+  "version": "0.4.4"
+}
