@@ -58,7 +58,9 @@
   ],
   "deployment_combinations": [
     {
+      "distribution": "mfenx/onnx-external-to-inline/v1",
       "id": "current-cpu-fp32/v1",
+      "maximum_materialized_bytes": 67108864,
       "onnxruntime": "1.32.0",
       "owner_enrollment": "mfenx/customer-authority-enrollment/v2",
       "platform": "Linux x86_64",
@@ -66,6 +68,7 @@
       "proof_profile": "onnx-fp32-evaluation/v1",
       "python": "3.13",
       "runtime": "onnx-cpu-owned-bytes/v1",
+      "scope": "Signed source inventory, sealed ranges, exact Receipt v1 derivative and required model proof. Materialization, not lazy arbitrary checkpoint serving.",
       "sdk": "1.2.0",
       "status": "project-qualified",
       "threat_model": "Trusted kernel, process, dynamic libraries, operator policy, state and clock."
@@ -137,22 +140,6 @@
       "python": "3.13",
       "runtime": "onnx-cpu-quantized-owned-bytes/v3",
       "sdk": "1.1.4",
-      "status": "project-qualified",
-      "threat_model": "Trusted kernel, process, dynamic libraries, operator policy, state and clock."
-    },
-    {
-      "distribution": "mfenx/onnx-external-to-inline/v1",
-      "id": "sealed-external-onnx-materialization/v1",
-      "maximum_materialized_bytes": 67108864,
-      "onnxruntime": "1.32.0",
-      "owner_enrollment": "mfenx/customer-authority-enrollment/v2",
-      "platform": "Linux x86_64",
-      "policy": "mfenx/admission-policy/v3",
-      "proof_profile": "onnx-fp32-evaluation/v1",
-      "python": "3.13",
-      "runtime": "onnx-cpu-owned-bytes/v1",
-      "scope": "Signed source inventory, sealed ranges, exact Receipt v1 derivative and required model proof. Materialization, not lazy arbitrary checkpoint serving.",
-      "sdk": "1.2.0",
       "status": "project-qualified",
       "threat_model": "Trusted kernel, process, dynamic libraries, operator policy, state and clock."
     }
@@ -237,6 +224,16 @@
       "bytes": 694,
       "path": "project-tests.json",
       "sha256": "sha256:1c13ba1f5150f0d40018b80cb8b9c61b423400ab7064bbd70a13a3824c051efe"
+    },
+    {
+      "bytes": 14357,
+      "path": "operator-procedure.md",
+      "sha256": "sha256:4f8115741db38b466dff4aac0cd9fba7a03e946931e377a0584897d980184103"
+    },
+    {
+      "bytes": 8260,
+      "path": "qualify_bundle_composition.py",
+      "sha256": "sha256:adc19df006e68eb0afca5350ea3662038235c7ad9cb9a49f991c787186071660"
     }
   ],
   "expires_at": "2026-11-24T10:06:06Z",
@@ -372,7 +369,7 @@
     }
   ],
   "schema": "mfenx/qualification-status/v1",
-  "sequence": 5,
+  "sequence": 6,
   "verifiers": [
     {
       "backend": "risc0-3.1.0-circuits-4.1.0",

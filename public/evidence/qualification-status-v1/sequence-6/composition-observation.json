@@ -1,0 +1,21 @@
+{
+  "audit_bound_model_proof_bundle_and_current_status": true,
+  "authority": "project-controlled qualification fixture; not independent validation",
+  "bundle_sha256": "sha256:82ef68a6a1e2ba00efb6bc166467803c94459921a713dc4d47d9bdc36f239944",
+  "durable_started_and_completed_inferences": [
+    8,
+    8
+  ],
+  "external_institutional_validation": "NOT_PERFORMED",
+  "http_inferences_after_all_source_paths_deleted": 8,
+  "installed_sdk_files_matched_to_published_wheel": 18,
+  "model_sha256": "sha256:eaba8bb27365e9854c19b8beeed70781b6894846f2dc61e3f4e37533bdfea213",
+  "owner_enrollment_schema": "mfenx/customer-authority-enrollment/v2",
+  "policy_schema": "mfenx/admission-policy/v3",
+  "predictions_match_approved_proof_fixture": true,
+  "proof_sha256": "sha256:71c56c10bad8f31e230e071ebc536924d89b0330f00a93c68e4ef1120d3f2962",
+  "qualification_manifest_sha256": "sha256:51b244fb6b2a5cdb11cb2c8d469f42977858f36139a95cbd11762f7689341688",
+  "revoked_owner_next_http_status": 503,
+  "schema": "mfenx/installed-bundle-composition-observation/v1",
+  "sdk_version": "1.2.0"
+}

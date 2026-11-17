@@ -41,7 +41,7 @@ class CurrentRuntimeDelivery(unittest.TestCase):
         self.assertNotEqual(PUBLISHER,ISSUER)
 
 class QualifiedRuntimeDelivery(unittest.TestCase):
-    def test_current_packet_authenticates_exact_sdk_and_status(self):
+    def test_current_packet_authenticates_exact_sdk_and_frozen_status(self):
         packet=ROOT/'gate/downloads/runtime-0.5.0'
         raw=(packet/'delivery-manifest.json').read_bytes();manifest=json.loads(raw)
         self.assertEqual((manifest['version'],manifest['sequence']),('0.5.0',7))
@@ -59,6 +59,14 @@ class QualifiedRuntimeDelivery(unittest.TestCase):
         with tarfile.open(archive) as package:
             prefix='mfenx-gate-licensed-runtime/'
             self.assertEqual(hashlib.sha256(package.extractfile(prefix+'wheelhouse/mfenx_gate-1.2.0-py3-none-any.whl').read()).hexdigest(),'685d0d3a886e346be5bfec37001392e53e9420279ccfc8841854317ec681d768')
-            self.assertEqual(package.extractfile(prefix+'qualification/status.json').read(),(ROOT/'.well-known/mfenx-qualification-status-v1.json').read_bytes())
+            bundled=package.extractfile(prefix+'qualification/status.json').read()
+            self.assertEqual(hashlib.sha256(bundled).hexdigest(),'f0b9bb9b673b6e17ea882b238ca57976e1f506e739cdee19a66456ee540c4665')
+            self.assertEqual(bundled,(ROOT/'evidence/qualification-status-v1/sequence-5/status.json').read_bytes())
+            current=json.loads((ROOT/'.well-known/mfenx-qualification-status-v1.json').read_bytes())
+            self.assertGreater(current['sequence'],json.loads(bundled)['sequence'])
+            guide=(ROOT/'docs/runtime/index.html').read_text()
+            self.assertIn('Refresh the signed status before activation',guide)
+            self.assertIn('/evidence/qualification-status-v1/sequence-6/operator-procedure.md',guide)
+            self.assertIn('Sequence 7',guide)
 
 if __name__=='__main__':unittest.main()

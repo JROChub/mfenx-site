@@ -1,0 +1,384 @@
+{
+  "backend": {
+    "advisory": "https://github.com/risc0/risc0/security/advisories/GHSA-g6qg-9j8p-7j87",
+    "binfmt": "3.0.6",
+    "dev_mode": false,
+    "groth16": "3.0.6",
+    "id": "risc0-3.1.0-circuits-4.1.0",
+    "parameter_identity_algorithm": "RISC Zero tagged SHA-256 digest; raw source-file checksums are separate.",
+    "parameter_sources": {
+      "risc0-circuit-recursion-4.1.0/src/control_id.rs": "6f107740923acd80b7a2776154806285f8447dfe0270290de9eb7513326233dc",
+      "risc0-groth16-3.0.6/src/verifier.rs": "2f77a2a45b994d8c2cb7dfe26e7dddb013e9dea767dfe81aa30dd384c4688ee9",
+      "risc0-zkvm-3.1.0/src/receipt/composite.rs": "db95f5440923997ec9bc99ac0609196731d6beb111bb3e03cd361094933bb826",
+      "risc0-zkvm-3.1.0/src/receipt/groth16.rs": "c5500e6b27263f01af8a80a44503d2f84aa55959c46d69450cbc84a48537b94e",
+      "risc0-zkvm-3.1.0/src/receipt/segment.rs": "de2d75f84f20107aa5d8cacf606e734229ce7b63bfee8da1aa7d37446244d191",
+      "risc0-zkvm-3.1.0/src/receipt/succinct.rs": "45278a1a4b0298580f88e0dd469fccb0f586885c2b72a317fc1be0fa8e26594e"
+    },
+    "parameters": {
+      "bn254_identity_control_id": "de81d091ba14062acb5023b3b36deee95624e3fd47475cb7ff64aed5f9eac20a",
+      "composite": "845fdbd075885618df947dbd97d955440b1eb3b06cdd7146f1b87deed50a2023",
+      "control_root": "e6feef13db7aed4a731c7b0852de1f5c89b137726073f625d05333184d3a551d",
+      "groth16": "e71e6620a834f4d8dc1998476b865a9a6437a14474f9442cf8664f9ec22a5eee",
+      "groth16_verifying_key": "18301ef2b357cbc41fbfb3ca5ba6bf0dc0711255eab37666f6b3672d44bf553a",
+      "segment": "82a577e4f396729254dab9bec78380025a6b87a454405d09052df25f6f319b22",
+      "succinct": "f57f355f816d73b9c94cf5c63baa6c70a45fff10cfe3f298a9c2508dc4a06ae8"
+    },
+    "recursion": "4.1.0",
+    "rv32im": "4.1.0",
+    "trusted_setup": "2026-10-20.1",
+    "zkp": "3.0.6",
+    "zkvm": "3.1.0"
+  },
+  "components": [
+    {
+      "id": "gate",
+      "sha256": "sha256:685d0d3a886e346be5bfec37001392e53e9420279ccfc8841854317ec681d768",
+      "url": "https://mfenx.com/gate/downloads/mfenx_gate-1.2.0-py3-none-any.whl",
+      "version": "1.2.0"
+    },
+    {
+      "delivery_sequence": 7,
+      "gate": "1.2.0",
+      "id": "organization-runtime",
+      "version": "0.5.0",
+      "wheel_sha256": "sha256:a4e4651060d2bcfe62175fb1ccfab5b0f389682a4db34912bbc30b984b2abec0"
+    },
+    {
+      "id": "ckodmk",
+      "scope": "Existing evaluation and checkpoint inventory profiles; not sharded serving.",
+      "sha256": "sha256:e334bbd8e883a218570581f636494f6c76be060870e8a76ba384d115aa299f44",
+      "version": "0.5.3"
+    },
+    {
+      "id": "gate-supported-1.1.4",
+      "sha256": "sha256:d0bb9bb9936d6ee9adce29402ae02e81d47e6064f03d4fa4b0dff9fb74188970",
+      "url": "https://mfenx.com/gate/downloads/mfenx_gate-1.1.4-py3-none-any.whl",
+      "version": "1.1.4"
+    }
+  ],
+  "deployment_combinations": [
+    {
+      "distribution": "mfenx/onnx-external-to-inline/v1",
+      "id": "current-cpu-fp32/v1",
+      "maximum_materialized_bytes": 67108864,
+      "onnxruntime": "1.32.0",
+      "owner_enrollment": "mfenx/customer-authority-enrollment/v2",
+      "platform": "Linux x86_64",
+      "policy": "mfenx/admission-policy/v3",
+      "proof_profile": "onnx-fp32-evaluation/v1",
+      "python": "3.13",
+      "runtime": "onnx-cpu-owned-bytes/v1",
+      "scope": "Signed source inventory, sealed ranges, exact Receipt v1 derivative and required model proof. Materialization, not lazy arbitrary checkpoint serving.",
+      "sdk": "1.2.0",
+      "status": "project-qualified",
+      "threat_model": "Trusted kernel, process, dynamic libraries, operator policy, state and clock."
+    },
+    {
+      "id": "current-cpu-int8/v3",
+      "onnxruntime": "1.32.0",
+      "owner_enrollment": "mfenx/customer-authority-enrollment/v2",
+      "platform": "Linux x86_64",
+      "policy": "mfenx/admission-policy/v3",
+      "proof_profile": "onnx-int8-precise-evaluation/v2",
+      "python": "3.13",
+      "runtime": "onnx-cpu-quantized-owned-bytes/v3",
+      "sdk": "1.2.0",
+      "status": "project-qualified",
+      "threat_model": "Trusted kernel, process, dynamic libraries, operator policy, state and clock."
+    },
+    {
+      "current_policy_v3_qualified": false,
+      "distribution": "Gate 1.1.0rc4",
+      "evidence": "https://mfenx.com/docs/admission/azure/",
+      "id": "azure-cpu-reference",
+      "scope": "Exact retained measured image and public reference workload; not arbitrary private-model scale.",
+      "status": "qualified-historical-reference"
+    },
+    {
+      "current_policy_v3_qualified": false,
+      "distribution": "Gate 1.1.0rc5",
+      "evidence": "https://mfenx.com/docs/admission/azure/gpu/",
+      "id": "azure-confidential-gpu-reference",
+      "scope": "Exact retained CPU/GPU measurements, workload and key-release boundary; not the current CPU status policy or sustained private-model qualification.",
+      "status": "qualified-historical-reference"
+    },
+    {
+      "id": "single-safetensors-integrity/v1",
+      "scope": "One unsharded Safetensors file; signed integrity is not behavioral approval or serving authorization.",
+      "status": "integrity-only"
+    },
+    {
+      "id": "sharded-checkpoint-serving/v1",
+      "scope": "Checkpoint inventory and streaming hashes do not qualify loading, accelerator transfer or sustained serving.",
+      "status": "not-qualified"
+    },
+    {
+      "id": "external-private-model-deployment/v1",
+      "scope": "Requires another organization, independently controlled authorities, its own useful private model and published attack, performance and recovery observations.",
+      "status": "not-performed"
+    },
+    {
+      "id": "current-cpu-fp32/v1-gate-1.1.4",
+      "onnxruntime": "1.32.0",
+      "owner_enrollment": "mfenx/customer-authority-enrollment/v2",
+      "platform": "Linux x86_64",
+      "policy": "mfenx/admission-policy/v3",
+      "proof_profile": "onnx-fp32-evaluation/v1",
+      "python": "3.13",
+      "runtime": "onnx-cpu-owned-bytes/v1",
+      "sdk": "1.1.4",
+      "status": "project-qualified",
+      "threat_model": "Trusted kernel, process, dynamic libraries, operator policy, state and clock."
+    },
+    {
+      "id": "current-cpu-int8/v3-gate-1.1.4",
+      "onnxruntime": "1.32.0",
+      "owner_enrollment": "mfenx/customer-authority-enrollment/v2",
+      "platform": "Linux x86_64",
+      "policy": "mfenx/admission-policy/v3",
+      "proof_profile": "onnx-int8-precise-evaluation/v2",
+      "python": "3.13",
+      "runtime": "onnx-cpu-quantized-owned-bytes/v3",
+      "sdk": "1.1.4",
+      "status": "project-qualified",
+      "threat_model": "Trusted kernel, process, dynamic libraries, operator policy, state and clock."
+    }
+  ],
+  "evidence": [
+    {
+      "bytes": 487912,
+      "path": "fixtures/corrupted-receipt.pha",
+      "sha256": "sha256:a4823f00bb13c4c84f352df049f437d9c1bb418b3a4d4f64a8d80f34e4922627"
+    },
+    {
+      "bytes": 488383,
+      "path": "fixtures/execution.pha",
+      "sha256": "sha256:22066d11527243bc9c2fac184aee614813b0004820cd870fcaef85dd673e0f07"
+    },
+    {
+      "bytes": 981666,
+      "path": "fixtures/execution.phm",
+      "sha256": "sha256:503b0f43bd9b388be306be325a9420d9692d5a95879037a6ad111b7f6204da7a"
+    },
+    {
+      "bytes": 1258,
+      "path": "fixtures/execution.report.json",
+      "sha256": "sha256:0227e57aa32c30689f798d0682df3f5e1e5ae5371bacee3de6eadb0f768f77a8"
+    },
+    {
+      "bytes": 489152,
+      "path": "fixtures/execution.rootprint.json",
+      "sha256": "sha256:7c320a98bb257aad87dacb0a83e1267c851ef494c3af486795f58fb7b2946c51"
+    },
+    {
+      "bytes": 208528,
+      "path": "fixtures/fake-receipt.pha",
+      "sha256": "sha256:b5e0530de0e97f46554c085150d3e6d51fca2d6f563adfd545ec059be279ea11"
+    },
+    {
+      "bytes": 488318,
+      "path": "fixtures/legacy-3.0.6-rejected.pha",
+      "sha256": "sha256:28bbe07d1f855849c61197b920736612dfdffb791d24b59895514a14a6ec3bbc"
+    },
+    {
+      "bytes": 154384,
+      "path": "fixtures/private-sum-v2.bin",
+      "sha256": "sha256:4ba49219f73b737e8bdf693833d5d6bc596741a892b3aa1bfceffb772e83aacf"
+    },
+    {
+      "bytes": 2801,
+      "path": "verification.json",
+      "sha256": "sha256:003f367b8b15a7890f29c2b338761d89e5aaa93511f860fe2151ef7516e13c38"
+    },
+    {
+      "bytes": 1551,
+      "path": "backend-identities.json",
+      "sha256": "sha256:63c5378481055d5d99a90d64678506e16323a9bc1a6f8dd91ed02a2446d4f5d6"
+    },
+    {
+      "bytes": 2361,
+      "path": "runtime-compatibility.json",
+      "sha256": "sha256:acb35210d6ee7e8b4a2587536bab8dd1164f6d033f2b9c17e933730ddac1c0d8"
+    },
+    {
+      "bytes": 5332,
+      "path": "bundle-performance.json",
+      "sha256": "sha256:fb918aa870c083240c9807e670ec6f2557d0680a272523d6431dcfba75297674"
+    },
+    {
+      "bytes": 346,
+      "path": "bundle-benchmark-environment.json",
+      "sha256": "sha256:f73d716b1fedcb48325c1e292a710b116ea8a344b02efaf275c552a8741affc1"
+    },
+    {
+      "bytes": 37572,
+      "path": "qualified-full-sdk-tests.log",
+      "sha256": "sha256:7ac69082ffc03173ef6a7c0a632e8bd6f3bf460241ef5cdcd36d97233915d7e3"
+    },
+    {
+      "bytes": 8157,
+      "path": "qualified-native-tests.log",
+      "sha256": "sha256:27e8a6c7f7ec84b537a4558786f9d699f4b01da10f2e223e1b0bc0ba3ae82a71"
+    },
+    {
+      "bytes": 694,
+      "path": "project-tests.json",
+      "sha256": "sha256:1c13ba1f5150f0d40018b80cb8b9c61b423400ab7064bbd70a13a3824c051efe"
+    },
+    {
+      "bytes": 14357,
+      "path": "operator-procedure.md",
+      "sha256": "sha256:4f8115741db38b466dff4aac0cd9fba7a03e946931e377a0584897d980184103"
+    },
+    {
+      "bytes": 8260,
+      "path": "qualify_bundle_composition.py",
+      "sha256": "sha256:adc19df006e68eb0afca5350ea3662038235c7ad9cb9a49f991c787186071660"
+    }
+  ],
+  "expires_at": "2026-11-24T10:06:06Z",
+  "external_validation": {
+    "evidence": [],
+    "status": "not-performed"
+  },
+  "issued_at": "2026-11-17T10:06:06Z",
+  "limitations": [
+    "Current proof-profile authorization does not activate serving. Customer release, policy and retained-model loading checks remain mandatory.",
+    "The ONNX relations have published size, shape, operation and batch limits. Correct execution is distinct from dataset adequacy or general model safety.",
+    "Offline global status freshness is bounded by signed expiration and owner-approved maximum age. Publishing a retirement does not instantly update an offline controller.",
+    "Local retirement and protected-state advancement deny subsequent calls; an already-running native operation may finish. Availability and secret destruction are separate contracts.",
+    "Protected software state and time are trusted. This profile does not resist a malicious kernel administrator or whole-state rollback by that administrator.",
+    "Fresh example operands are public reproducibility inputs. The example does not demonstrate secrecy of a commercially significant undisclosed model."
+  ],
+  "profiles": [
+    {
+      "backend": "risc0-3.1.0-circuits-4.1.0",
+      "evidence_authority": "project-authored conformance",
+      "id": "sfcs-private-sum/v2",
+      "programs": [
+        {
+          "image_id": "risc0:6ee369bf9d10bc8c003a9b6ef678ccde2c93047121591d00d7951e3b83d8d1a7",
+          "program_digest": "sha256:ccaf247b401c9232c71fb0a27d66d451409e96eda48eca2135d3cd2e2b9eb418"
+        }
+      ],
+      "receipt_kinds": [
+        "composite",
+        "succinct"
+      ],
+      "scope": "proof-backend conformance; not model admission",
+      "status": "accepted",
+      "verifier_sha256": "sha256:313723edba5b31fe2528dc86217f2e743f20ce8abe24d094cbe6d52d9d2e4ecb"
+    },
+    {
+      "backend": "risc0-3.1.0-circuits-4.1.0",
+      "evidence_authority": "project-authored conformance",
+      "id": "onnx-fp32-evaluation/v1",
+      "programs": [
+        {
+          "image_id": "risc0:d7acdda5565ac892b743f24f9a570ef951c128d63b8f88405c7e30b7f926f181",
+          "program_digest": "sha256:5974cda6eb180b7ee8afe53134ec12df502941ef9075823b17c4288c7a9cb101"
+        }
+      ],
+      "receipt_kinds": [
+        "composite",
+        "succinct"
+      ],
+      "scope": "bounded committed-input FP32 ONNX evaluation",
+      "status": "accepted",
+      "verifier_sha256": "sha256:313723edba5b31fe2528dc86217f2e743f20ce8abe24d094cbe6d52d9d2e4ecb"
+    },
+    {
+      "backend": "risc0-3.1.0-circuits-4.1.0",
+      "evidence_authority": "project-authored conformance",
+      "id": "onnx-int8-precise-evaluation/v2",
+      "programs": [
+        {
+          "image_id": "risc0:901c6e2a98ed366c867bf76deee74d669f5f01797e1c3804b4257d3a50a8acb0",
+          "program_digest": "sha256:e3883cafce4896f7929e27076ef8b3b6881cf4fadbd5ec5a36ebfe6672244068"
+        }
+      ],
+      "receipt_kinds": [
+        "composite",
+        "succinct"
+      ],
+      "scope": "bounded committed-input INT8 ONNX evaluation",
+      "status": "accepted",
+      "verifier_sha256": "sha256:313723edba5b31fe2528dc86217f2e743f20ce8abe24d094cbe6d52d9d2e4ecb"
+    },
+    {
+      "backend": "risc0-3.1.0-circuits-4.1.0",
+      "evidence_authority": "project-authored conformance",
+      "id": "fixed-optdigits-evaluation/v1",
+      "programs": [
+        {
+          "image_id": "risc0:392f246b67cb70cc19d07e4337b48efbf5e04cf026270c5c0e051f21f7900020",
+          "program_digest": "sha256:b1ed482aa92462b48d46324eaa5017bfe6dcb9f9165faebdf65d78ad9dc62120"
+        }
+      ],
+      "receipt_kinds": [
+        "composite",
+        "succinct"
+      ],
+      "scope": "legacy fixed-model, single-row relation; not the reusable ONNX relation",
+      "status": "accepted",
+      "verifier_sha256": "sha256:313723edba5b31fe2528dc86217f2e743f20ce8abe24d094cbe6d52d9d2e4ecb"
+    },
+    {
+      "id": "onnx-int8-precise-evaluation/v1",
+      "scope": "The precision-mode option without extended graph transformation does not correct non-VNNI U8S8 saturation. Use the compound runtime v3 configuration.",
+      "status": "retired"
+    },
+    {
+      "id": "onnx-int8-evaluation/v2",
+      "scope": "The mathematical evaluation relation remains verifiable, but quantized runtime v1 has host-dependent U8S8 saturation and is not current serving qualification. Use the precise runtime v3 and its separately approved profile.",
+      "status": "retired"
+    },
+    {
+      "id": "groth16-whole-program/v1",
+      "scope": "The backend parameter identity is disclosed; MFENX top-level Groth16 admission has no retained positive qualification.",
+      "status": "not-qualified"
+    },
+    {
+      "id": "private-vm-draft/v1",
+      "scope": "Individual scoped relations do not cryptographically compose into one complete hidden execution.",
+      "status": "retired"
+    },
+    {
+      "id": "sparse-polynomial-certificate/v1",
+      "scope": "Deterministic conformance and replay; not a general succinct-delegation or model-execution proof.",
+      "status": "not-qualified"
+    }
+  ],
+  "retired": [
+    {
+      "id": "onnx-cpu-quantized-owned-bytes/v1",
+      "remaining_assurance": "Exact artifact binding and mathematical evaluation proofs remain distinct from this kernel. Non-VNNI x86 U8S8 saturation changed 15 of 1797 reference decisions. Select runtime v3 with explicit precision mode and extended graph transformation and current owner-approved policy.",
+      "status": "retired-for-current-status-serving"
+    },
+    {
+      "affected": "Earlier rv32im/recursion circuits and Groth16 key; all earlier receipt formats require regeneration.",
+      "fixture": "fixtures/legacy-3.0.6-rejected.pha",
+      "id": "risc0-before-3.1.0",
+      "remaining_assurance": "Generic PHA identity and transport integrity may still verify; neither authorizes the retired proof attachment.",
+      "status": "rejected-for-current-proof-authorization"
+    },
+    {
+      "id": "power-house-registry-0.4.1-sfcs-risc0",
+      "remaining_assurance": "Unchanged generic PHA, Rootprint and deterministic replay semantics; use the approved patched native build for current execution evidence.",
+      "status": "superseded-for-proof-authorization"
+    }
+  ],
+  "schema": "mfenx/qualification-status/v1",
+  "sequence": 6,
+  "verifiers": [
+    {
+      "backend": "risc0-3.1.0-circuits-4.1.0",
+      "id": "sfcs-verifier-20261116",
+      "platform": "linux-x86_64-glibc-2.39",
+      "sha256": "sha256:313723edba5b31fe2528dc86217f2e743f20ce8abe24d094cbe6d52d9d2e4ecb",
+      "source_revision": "559d6d044a3a2eb9461c3066ffdf6947221895b3",
+      "status": "accepted",
+      "url": "https://github.com/JROChub/power_house/releases/download/sfcs-verifier-20261116/julian-linux-x86_64"
+    }
+  ]
+}
