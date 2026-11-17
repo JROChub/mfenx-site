@@ -39,6 +39,11 @@ class QualificationPublication(unittest.TestCase):
             source=root/'evidence/qualification-status-v1/sequence-5/benchmark_bundle_admission.py'
             source.write_bytes(source.read_bytes()+b'\n')
             with self.assertRaisesRegex(ValueError,'reproduction source'):authenticate(root)
+            source.write_bytes(source.read_bytes()[:-1])
+            errata=root/'docs/qualification/errata-20261117'
+            shutil.copytree(ROOT/'docs/qualification/errata-20261117',errata)
+            procedure=errata/'operator-procedure.md';procedure.write_bytes(procedure.read_bytes()+b'\n')
+            with self.assertRaisesRegex(ValueError,'erratum digest'):authenticate(root)
 
     def test_kit_inventory_signature_and_snapshot_binding(self):
         packet=ROOT/'gate/downloads/qualification/sequence-5'

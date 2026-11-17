@@ -1,0 +1,17 @@
+{
+  "affected_artifacts": [
+    "sha256:c520b03eb631215f7ba07fabaeffe63be95b6b58018749197c0c54afa419ce7d",
+    "sha256:3a805f0f055d1be9489acb39e77d47613bfb695d83d3f2d36e39ae3bb77e3027",
+    "sha256:3391faa3e665d7dbc32acc694d6cc029d9d7f4fe5b0451c277d707c4b0ec04d2"
+  ],
+  "approved_native_sha256": "sha256:313723edba5b31fe2528dc86217f2e743f20ce8abe24d094cbe6d52d9d2e4ecb",
+  "corrected_procedure_sha256": "sha256:85957a675d62c39ba9e1ee649308be582de1540464f872d8f95df125a1ff52c7",
+  "correction": "The registry version in retained operator procedures is 0.4.1, not 0.4.2. The approved patched executable also reports 0.4.1; its checksum distinguishes it from the registry distribution.",
+  "executable_or_protocol_changes": false,
+  "existing_artifact_bytes_changed": false,
+  "issued_at": "2026-11-17T11:17:03.929875+00:00",
+  "qualification_manifest_sha256": "sha256:f0b9bb9b673b6e17ea882b238ca57976e1f506e739cdee19a66456ee540c4665",
+  "registry_source": "https://crates.io/api/v1/crates/power_house",
+  "registry_version": "0.4.1",
+  "schema": "mfenx/documentation-erratum/v1"
+}
