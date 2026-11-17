@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import sys
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
@@ -56,6 +57,11 @@ def request_bytes(url: str, timeout: float = 30.0) -> tuple[int, bytes, str]:
         with urlopen(request, timeout=timeout) as response:
             return response.status, response.read(), response.geturl()
     except HTTPError as exc:
+        if exc.code == 429 or 500 <= exc.code <= 599:
+            # Only public response diagnostics; no payload or request credentials.
+            fields = {name: str(exc.headers.get(name, ''))[:160]
+                      for name in ('Server', 'Retry-After', 'X-GitHub-Request-Id')}
+            print(f"unavailable response: status={exc.code} url={url!r} headers={fields!r}", file=sys.stderr)
         return exc.code, exc.read(), exc.geturl()
 
 
@@ -175,7 +181,10 @@ def main() -> int:
 
     wait_for_release(root, args.origin, args.attempts, args.interval)
     files = public_files(root)
-    errors: list[str] = []
+    # Observe retired routes before the complete asset download, so boundary
+    # probes do not immediately follow the bulk request burst. Every scope is
+    # still checked and every failure retained.
+    errors: list[str] = verify_blocked(args.origin)
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
         futures = {
             pool.submit(verify_file, root, args.origin, path): path
@@ -185,7 +194,6 @@ def main() -> int:
             error = future.result()
             if error:
                 errors.append(error)
-    errors.extend(verify_blocked(args.origin))
 
     if errors:
         for error in sorted(errors):

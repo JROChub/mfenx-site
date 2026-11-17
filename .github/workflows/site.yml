@@ -266,6 +266,7 @@ jobs:
           --origin https://mfenx.com
           --attempts 12
           --interval 10
+          --workers 2
 
   qualification-reproduction:
     name: Fresh qualification installation and native rejection
