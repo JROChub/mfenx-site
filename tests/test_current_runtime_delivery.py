@@ -42,9 +42,9 @@ class CurrentRuntimeDelivery(unittest.TestCase):
 
 class QualifiedRuntimeDelivery(unittest.TestCase):
     def test_current_packet_authenticates_exact_sdk_and_status(self):
-        packet=ROOT/'gate/downloads/runtime-0.4.4'
+        packet=ROOT/'gate/downloads/runtime-0.5.0'
         raw=(packet/'delivery-manifest.json').read_bytes();manifest=json.loads(raw)
-        self.assertEqual((manifest['version'],manifest['sequence']),('0.4.4',6))
+        self.assertEqual((manifest['version'],manifest['sequence']),('0.5.0',7))
         self.assertEqual(manifest['publisher_key_sha256'],'sha256:'+PUBLISHER)
         self.assertEqual(manifest['license_issuer']['public_key_sha256'],'sha256:'+ISSUER)
         der=subprocess.run(['openssl','pkey','-pubin','-in',str(packet/'publisher.pem'),'-outform','DER'],check=True,capture_output=True,timeout=10).stdout
@@ -58,7 +58,7 @@ class QualifiedRuntimeDelivery(unittest.TestCase):
             self.assertEqual(result.returncode,0)
         with tarfile.open(archive) as package:
             prefix='mfenx-gate-licensed-runtime/'
-            self.assertEqual(hashlib.sha256(package.extractfile(prefix+'wheelhouse/mfenx_gate-1.1.4-py3-none-any.whl').read()).hexdigest(),'d0bb9bb9936d6ee9adce29402ae02e81d47e6064f03d4fa4b0dff9fb74188970')
+            self.assertEqual(hashlib.sha256(package.extractfile(prefix+'wheelhouse/mfenx_gate-1.2.0-py3-none-any.whl').read()).hexdigest(),'685d0d3a886e346be5bfec37001392e53e9420279ccfc8841854317ec681d768')
             self.assertEqual(package.extractfile(prefix+'qualification/status.json').read(),(ROOT/'.well-known/mfenx-qualification-status-v1.json').read_bytes())
 
 if __name__=='__main__':unittest.main()

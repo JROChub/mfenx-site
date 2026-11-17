@@ -1,0 +1,20 @@
+{
+  "capsule_digest": "sha256:9016813861471d6937cdc78ef2e17e71d3bb437e8f7d9ca268eddb307bc5367d",
+  "development_receipts_accepted": false,
+  "phx_fingerprint": "sha256:5958c2d215f66463afef44239776626c2a8da9d4edbc0bbc095a2ee65ce0c1e4",
+  "private_input_embedded": false,
+  "profile": "power-house/sfcs-risc0-private-vm/v1",
+  "proof_digest": "sha256:9dee45de54825c4ea23487e18acb69ebcc531db2e42d32ab4278e60c88168726",
+  "receipt_digest": "sha256:2b0e31089152e4badac88fb4f18e7aafe9ed1d2b242f82038963489b075e3cec",
+  "rootprint_id": "sha256:e2502fca6311a73f8ca86b36b9e7ff34531fc02fe2339659c66b5adbd7aeddd3",
+  "schema": "power-house/sfcs-risc0-private-vm-cli-report/v1",
+  "statement": {
+    "graph_digest": "sha256:af9e25c0d01dd4af030dc47009bdb72ba17d88fce96a5d59896d4b14db997e9e",
+    "image_id": "risc0:6ee369bf9d10bc8c003a9b6ef678ccde2c93047121591d00d7951e3b83d8d1a7",
+    "journal_base64": "KgAAAA==",
+    "journal_digest": "sha256:4aa89f14cf06dda9aec58498a2fa69ad531816234244d1dbd37296bffdab1056",
+    "program_digest": "sha256:ccaf247b401c9232c71fb0a27d66d451409e96eda48eca2135d3cd2e2b9eb418",
+    "receipt_claim_digest": "risc0:6687f4bff46fd3853ce1e0ed1632c0824b47d1412b820a832f203f41c3bfb833",
+    "schema": "power-house/sfcs-risc0-private-vm/v1"
+  }
+}
