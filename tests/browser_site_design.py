@@ -21,7 +21,7 @@ from playwright.sync_api import expect, sync_playwright
 
 
 ROUTES = (
-    "/", "/gate/", "/verify/", "/pricing/", "/docs/", "/docs/runtime/",
+    "/", "/gate/", "/verify/", "/pricing/", "/docs/", "/docs/runtime/", "/docs/qualification/",
     "/enterprise/", "/docs/admission/", "/docs/admission/encrypted/", "/docs/admission/measured/", "/docs/admission/azure/", "/docs/admission/azure/gpu/", "/docs/admission/proofs/", "/evidence/", "/evidence/public-models/", "/evidence/behavioral/", "/compute/", "/company/", "/power-house/",
     "/lightsout/", "/lightsout/commercial-licensing.html",
     "/terms/", "/privacy/", "/refunds/", "/support/",
@@ -296,7 +296,7 @@ def run(root: Path, chromium: str | None, output: Path | None,
                         response = page.goto(origin + route, wait_until="networkidle")
                         assert response and response.status == 200, "Route did not load"
                         prepare_page(page, route)
-                        expect(page).to_have_title("MFENX")
+                        expect(page).to_have_title("Qualification status · MFENX" if route == "/docs/qualification/" else "MFENX")
                         expect(page.locator("h1:visible")).to_have_count(1)
                         expect(page.get_by_role("main")).to_have_count(1)
                         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "Horizontal overflow"

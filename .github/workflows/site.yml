@@ -28,6 +28,11 @@ jobs:
       - name: Validate routes, data, and publication boundary
         run: python3 scripts/validate_site.py --root public
 
+      - name: Authenticate qualification status and derived publication
+        run: |
+          python3 scripts/qualification_status.py --check
+          python3 -m unittest -v tests.test_qualification_status
+
       - name: Check live publication boundary failure handling
         run: python3 -m unittest -v tests.test_live_verification
 
@@ -210,7 +215,7 @@ jobs:
   deploy:
     name: Deploy mfenx.com
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    needs: [validate, proof-evidence]
+    needs: [validate, proof-evidence, qualification-reproduction]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -261,3 +266,25 @@ jobs:
           --origin https://mfenx.com
           --attempts 12
           --interval 10
+
+  qualification-reproduction:
+    name: Fresh qualification installation and native rejection
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: '3.13'
+      - name: Acquire the checksum-pinned current verifier
+        run: |
+          set -euo pipefail
+          curl --fail --location --max-time 120 --output /tmp/julian https://github.com/JROChub/power_house/releases/download/sfcs-verifier-20261116/julian-linux-x86_64
+          echo '313723edba5b31fe2528dc86217f2e743f20ce8abe24d094cbe6d52d9d2e4ecb  /tmp/julian' | sha256sum --check --strict
+          chmod 700 /tmp/julian
+      - name: Install authenticated SDK and exercise current and retired receipts
+        env:
+          MFENX_QUALIFICATION_NATIVE: /tmp/julian
+        run: python -m unittest -v tests.test_qualification_status
