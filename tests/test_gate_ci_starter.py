@@ -13,10 +13,10 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / "public"
 STARTER = PUBLIC / "docs/model-release.yml"
-WHEEL = PUBLIC / "gate/downloads/mfenx_gate-1.1.4-py3-none-any.whl"
+WHEEL = PUBLIC / "gate/downloads/mfenx_gate-1.2.0-py3-none-any.whl"
 FIXTURE = PUBLIC / "verify/example"
-WHEEL_SHA = "d0bb9bb9936d6ee9adce29402ae02e81d47e6064f03d4fa4b0dff9fb74188970"
-ACTION_SHA = "6ca2c3bb2dd59da25cfb010da1b0351a0225cf79"
+WHEEL_SHA = "685d0d3a886e346be5bfec37001392e53e9420279ccfc8841854317ec681d768"
+ACTION_SHA = "4cea4b5dcf44098e7e2e0e267a9fed58ea7a4a34"
 CHECKOUT_SHA = "3d3c42e5aac5ba805825da76410c181273ba90b1"
 
 
