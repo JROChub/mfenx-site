@@ -1,0 +1,142 @@
+{
+  "authority": "project-controlled synthetic fixtures; not independent validation or model-quality evidence",
+  "cases": [
+    {
+      "admission_seconds": 0.2016077389998827,
+      "admitted_with_durable_audit": {
+        "elapsed_seconds": 1.2222359919978771,
+        "max_ms": 58.518032,
+        "p50_ms": 7.1051745,
+        "p95_ms": 28.133849849999997,
+        "p99_ms": 44.442001199999986,
+        "samples": 500,
+        "throughput_requests_per_second": 409.08630025098165
+      },
+      "completed_audited_requests": 500,
+      "concurrency": 4,
+      "dense_input_width": 1024,
+      "dense_output_width": 256,
+      "filesystem_input_blocks": 0,
+      "filesystem_output_blocks": 88,
+      "major_faults": 0,
+      "matmul_products_per_request": 262144,
+      "minor_faults": 16131,
+      "model_bytes": 1048696,
+      "model_sha256": "sha256:eae40d8906f00d623ffc8d67ad12bfa0ce593a56b19b85e00cb55f7e6232624a",
+      "native": {
+        "elapsed_seconds": 0.05354019399965182,
+        "max_ms": 6.101996,
+        "p50_ms": 0.073457,
+        "p95_ms": 1.6129980499999979,
+        "p99_ms": 4.407119239999996,
+        "samples": 500,
+        "throughput_requests_per_second": 9338.77826448017
+      },
+      "native_load_seconds": 0.18649591199937277,
+      "outputs_bit_identical_to_same_config_baseline": true,
+      "peak_process_rss_kib": 126632,
+      "source_paths_deleted_before_serving": true,
+      "transformation": "mfenx/onnx-external-to-inline/v1",
+      "weight_mib": 1
+    },
+    {
+      "admission_seconds": 0.846952997992048,
+      "admitted_with_durable_audit": {
+        "elapsed_seconds": 2.472973936004564,
+        "max_ms": 166.233219,
+        "p50_ms": 13.173746,
+        "p95_ms": 57.08973074999992,
+        "p99_ms": 113.61332587999998,
+        "samples": 500,
+        "throughput_requests_per_second": 202.18571361403835
+      },
+      "completed_audited_requests": 500,
+      "concurrency": 4,
+      "dense_input_width": 1024,
+      "dense_output_width": 2048,
+      "filesystem_input_blocks": 768,
+      "filesystem_output_blocks": 88,
+      "major_faults": 0,
+      "matmul_products_per_request": 2097152,
+      "minor_faults": 43441,
+      "model_bytes": 8388731,
+      "model_sha256": "sha256:a88045f6625d1e4905eae78c44dd5d0ef4cef8453c5b2dae888571961b5d77a3",
+      "native": {
+        "elapsed_seconds": 0.5707123110041721,
+        "max_ms": 27.894547,
+        "p50_ms": 1.216743,
+        "p95_ms": 13.673357099999997,
+        "p99_ms": 22.65246187,
+        "samples": 500,
+        "throughput_requests_per_second": 876.0981502576083
+      },
+      "native_load_seconds": 0.3211303890129784,
+      "outputs_bit_identical_to_same_config_baseline": true,
+      "peak_process_rss_kib": 212252,
+      "source_paths_deleted_before_serving": true,
+      "transformation": "mfenx/onnx-external-to-inline/v1",
+      "weight_mib": 8
+    },
+    {
+      "admission_seconds": 1.4118618000065908,
+      "admitted_with_durable_audit": {
+        "elapsed_seconds": 2.6214668350003194,
+        "max_ms": 215.316038,
+        "p50_ms": 17.808984,
+        "p95_ms": 64.73108694999998,
+        "p99_ms": 101.64130739999989,
+        "samples": 500,
+        "throughput_requests_per_second": 190.73291079798807
+      },
+      "completed_audited_requests": 500,
+      "concurrency": 4,
+      "dense_input_width": 1024,
+      "dense_output_width": 8192,
+      "filesystem_input_blocks": 3040,
+      "filesystem_output_blocks": 88,
+      "major_faults": 5,
+      "matmul_products_per_request": 8388608,
+      "minor_faults": 172851,
+      "model_bytes": 33554555,
+      "model_sha256": "sha256:4a60d52ce95bf23df17503efa1b2553b8043b153f62cc7b0d7bd60c50f4da68c",
+      "native": {
+        "elapsed_seconds": 1.5193920360034099,
+        "max_ms": 35.370381,
+        "p50_ms": 10.391155999999999,
+        "p95_ms": 22.290124549999987,
+        "p99_ms": 29.27913645999999,
+        "samples": 500,
+        "throughput_requests_per_second": 329.07899222322754
+      },
+      "native_load_seconds": 0.22210286099289078,
+      "outputs_bit_identical_to_same_config_baseline": true,
+      "peak_process_rss_kib": 424036,
+      "source_paths_deleted_before_serving": true,
+      "transformation": "mfenx/onnx-external-to-inline/v1",
+      "weight_mib": 32
+    }
+  ],
+  "limits": [
+    "Peak RSS includes model construction, protobuf, baseline and admitted execution in one process.",
+    "Thread concurrency measures the published session serialization and durable audit path.",
+    "Materialization and private staging make complete copies; this is not zero-copy.",
+    "These dense models exceed the evaluation guest dimensions and do not qualify proof-backed deployment."
+  ],
+  "platform": "Linux-7.1.5+kali-amd64-x86_64-with-glibc2.43",
+  "python": "3.13.15",
+  "runtime": {
+    "config_sha256": "sha256:3434d7b3faf5334a97aa9dbee99833559acb54bea104db3457f8c5aa39fdb76b",
+    "native_sha256": "sha256:e9986e4888430fe9e1577f760de32b61c6991ece7a05846c20d2115422b20eb0",
+    "version": "1.32.0"
+  },
+  "runtime_configuration": {
+    "graph_optimization": "disabled",
+    "inter_op_threads": 1,
+    "intra_op_threads": 1,
+    "providers": [
+      "CPUExecutionProvider"
+    ]
+  },
+  "schema": "mfenx/sealed-bundle-performance/v1",
+  "source_sha256": "sha256:a44694ddd0cfa5b567bae5bc4cf6d57e8df950966f5d000136a47fdc8148cec2"
+}
