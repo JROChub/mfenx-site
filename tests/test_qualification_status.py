@@ -45,6 +45,15 @@ class QualificationPublication(unittest.TestCase):
             procedure=errata/'operator-procedure.md';procedure.write_bytes(procedure.read_bytes()+b'\n')
             with self.assertRaisesRegex(ValueError,'erratum digest'):authenticate(root)
 
+    def test_operator_qualification_procedure_has_no_organizational_review_gate(self):
+        page=(ROOT/'docs/qualification/index.html').read_text()
+        procedure=(ROOT/'docs/qualification/operator-procedure.md').read_text()
+        for obsolete in ('Independent institutional validation','Requires another organization','independent institutional review','7. Independent reproduction'):
+            self.assertNotIn(obsolete,page)
+            self.assertNotIn(obsolete,procedure)
+        self.assertIn('7. Operator reproduction',procedure)
+        self.assertIn('operator-run checks',page)
+
     def test_modified_composed_serving_observation_rejected(self):
         with tempfile.TemporaryDirectory() as temporary:
             root=Path(temporary)
