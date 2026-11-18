@@ -66,7 +66,7 @@ class QualifiedRuntimeDelivery(unittest.TestCase):
             self.assertGreater(current['sequence'],json.loads(bundled)['sequence'])
             guide=(ROOT/'docs/runtime/index.html').read_text()
             self.assertIn('Refresh the signed status before activation',guide)
-            self.assertIn('/evidence/qualification-status-v1/sequence-6/operator-procedure.md',guide)
+            self.assertIn('/docs/qualification/operator-procedure.md',guide)
             self.assertIn('Sequence 7',guide)
 
 if __name__=='__main__':unittest.main()
