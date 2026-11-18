@@ -1,15 +1,15 @@
 {
   "artifacts": {
     "chain.json": {
-      "sha256": "4ae846f1f147eef8b6e3e8f872925ee126180440845e88d323d9d214e3c3e3d1",
-      "size_bytes": 26130
+      "sha256": "8799f03bf5523c4a632546e7ddefccf849d4a345891710ac943387744c98842a",
+      "size_bytes": 26129
     },
     "checks.json": {
-      "sha256": "a0c20ea5fdd66db75f68a20d1583a3f797b26592c37ea7478d3493b4f33a9fbb",
-      "size_bytes": 10963
+      "sha256": "6c8820871cc6a34588c411132fda3367d9327d30f7740cb0acc95b2d44d3bc69",
+      "size_bytes": 10945
     },
     "ntt.json": {
-      "sha256": "64f4b607b4d850e858661867a1c53b0a93de0c437fc9d56151a23ab6963583d4",
+      "sha256": "99081557a73c62a9b530dc6bed7964e277e4f192c5119571f0f56933d1559278",
       "size_bytes": 18838
     },
     "optimized.image.json": {
@@ -46,10 +46,22 @@
       }
     },
     "baseline_transform": "Previous direct independent transform checker",
+    "baseline_transform_revision": "d8e9de00ddd6ff6ccb395660651e197bd7f4124f",
     "chain": "1024-dimensional ordered three-matrix I32 chain; five samples after one warm-up per program and lane count; same final dense and exponent commitments",
     "memory": "Resource-certificate managed byte bound; excludes operating-system, driver and process RSS.",
     "timing": "Single-host wall-clock measurements, not hardware-independent bounds; accepted chain timing includes image validation, execution, durable publication and complete replay. Compilation and source relation validation precede timing.",
     "transform": "Three samples per power-of-two length; all requested output elements checked; old and new overlapping output commitments identical"
+  },
+  "measurement_identity": {
+    "captured_at_utc": "2026-11-18T17:07:41.540308+00:00",
+    "sha256": {
+      "target/release/examples/optimized_chain": "15d24e1297d8d00f88062dd6dc162d17154f9e339cc78c882ab2e936b655389e",
+      "target/release/examples/verification_scaling": "efdce57e7e8a6264407c53996a669348e2c48ca9d99eb24b8858a431b8153654",
+      "v019-release-chain.jsonl": "14c256247cdd2aa1e589841e415672f80496a35c14620e47e01a2908de40ebfa",
+      "v019-release-ntt.jsonl": "8d8704d5cdd76c1fa0d0c45814c25d857a4561484f2e37381aedf6838d8a2a1d"
+    },
+    "source_revision": "923fee48b0ea1459082bbd3585a9dd16ac299543",
+    "source_tree": "39650391a38733af0d7644fdb14e4b4017f95a2e"
   },
   "power_house_revision": "32feafbb998d90ee7aead03d14b4f9aabb141ed4",
   "schema": "mfenx.lightsout.engine-release/v1",
@@ -61,8 +73,8 @@
     "crates/rarecomp-mfenx-tensor-store/src/lib.rs": "fd9a635d967b96ed48c5c74b3790914470ccb21553eb683be4dc73f28394d468",
     "tools/lightsout-acceptance.py": "2c0715f67f84e795da5ab9884ebc54953b1907c7df5d1b7c87e50c3df62385f9"
   },
-  "source_revision": "c8f6183b12bbe0d99277dd92ac4ecc7e977ef37a",
-  "source_tree": "d2ba3da11454890c912a07e9f8dfd5340eccea5d",
+  "source_revision": "923fee48b0ea1459082bbd3585a9dd16ac299543",
+  "source_tree": "39650391a38733af0d7644fdb14e4b4017f95a2e",
   "verification": {
     "browser": "Publication authentication, structural ordered-product equivalence over Z/(2^32), sample populations and retained commitment consistency. No native execution or BLAKE3 image digest recomputation.",
     "native": "Complete compiled-program replay and source-binding verification exercised by the retained customer acceptance run; six physical GPU tests executed separately",

@@ -183,484 +183,484 @@
   ],
   "upgrade": [
     {
-      "checker_ns": 50155,
-      "execution_ns": 17535,
+      "checker_ns": 47106,
+      "execution_ns": 20682,
       "length": 32,
       "operation": "ntt",
       "output_digest": "6107e2cf2158d94df8c15f4c393b8910ec89f8654601862265160805a62f4aa7",
       "outputs_checked": 1,
       "sample": 0,
-      "whole_ns": 197956
+      "whole_ns": 181717
     },
     {
-      "checker_ns": 35462,
-      "execution_ns": 13914,
+      "checker_ns": 36191,
+      "execution_ns": 14192,
       "length": 32,
       "operation": "ntt",
       "output_digest": "6107e2cf2158d94df8c15f4c393b8910ec89f8654601862265160805a62f4aa7",
       "outputs_checked": 1,
       "sample": 1,
-      "whole_ns": 100623
+      "whole_ns": 102180
     },
     {
-      "checker_ns": 35453,
-      "execution_ns": 13471,
+      "checker_ns": 39905,
+      "execution_ns": 13609,
       "length": 32,
       "operation": "ntt",
       "output_digest": "6107e2cf2158d94df8c15f4c393b8910ec89f8654601862265160805a62f4aa7",
       "outputs_checked": 1,
       "sample": 2,
-      "whole_ns": 93823
+      "whole_ns": 99021
     },
     {
-      "checker_ns": 42737,
-      "execution_ns": 20572,
+      "checker_ns": 43107,
+      "execution_ns": 20633,
       "length": 64,
       "operation": "ntt",
       "output_digest": "4abd17469591fb95c3b23b6a87374c5fbb99854fee33ea56a452d2ce67ec0288",
       "outputs_checked": 1,
       "sample": 0,
-      "whole_ns": 116576
+      "whole_ns": 117489
     },
     {
-      "checker_ns": 41962,
-      "execution_ns": 20303,
+      "checker_ns": 41393,
+      "execution_ns": 20394,
       "length": 64,
       "operation": "ntt",
       "output_digest": "4abd17469591fb95c3b23b6a87374c5fbb99854fee33ea56a452d2ce67ec0288",
       "outputs_checked": 1,
       "sample": 1,
-      "whole_ns": 111464
+      "whole_ns": 110605
     },
     {
-      "checker_ns": 41075,
-      "execution_ns": 20131,
+      "checker_ns": 41500,
+      "execution_ns": 20093,
       "length": 64,
       "operation": "ntt",
       "output_digest": "4abd17469591fb95c3b23b6a87374c5fbb99854fee33ea56a452d2ce67ec0288",
       "outputs_checked": 1,
       "sample": 2,
-      "whole_ns": 109327
+      "whole_ns": 109793
     },
     {
-      "checker_ns": 60526,
-      "execution_ns": 37614,
+      "checker_ns": 60433,
+      "execution_ns": 35454,
       "length": 128,
       "operation": "ntt",
       "output_digest": "82a4f404485add764305ed1ad51ecbd3795e0f87b200068672f9bc8997c94e1e",
       "outputs_checked": 1,
       "sample": 0,
-      "whole_ns": 154488
+      "whole_ns": 152105
     },
     {
-      "checker_ns": 59678,
-      "execution_ns": 35697,
+      "checker_ns": 59492,
+      "execution_ns": 35264,
       "length": 128,
       "operation": "ntt",
       "output_digest": "82a4f404485add764305ed1ad51ecbd3795e0f87b200068672f9bc8997c94e1e",
       "outputs_checked": 1,
       "sample": 1,
-      "whole_ns": 163898
+      "whole_ns": 148866
     },
     {
-      "checker_ns": 58910,
-      "execution_ns": 31002,
+      "checker_ns": 72913,
+      "execution_ns": 35283,
       "length": 128,
       "operation": "ntt",
       "output_digest": "82a4f404485add764305ed1ad51ecbd3795e0f87b200068672f9bc8997c94e1e",
       "outputs_checked": 1,
       "sample": 2,
-      "whole_ns": 146575
+      "whole_ns": 161843
     },
     {
-      "checker_ns": 95456,
-      "execution_ns": 76112,
+      "checker_ns": 88907,
+      "execution_ns": 62551,
       "length": 256,
       "operation": "ntt",
       "output_digest": "5385f586c19bb3bbb4148dcf67115425cb5f8705abcbea5f70baf8ea298347ef",
       "outputs_checked": 1,
       "sample": 0,
-      "whole_ns": 248890
+      "whole_ns": 218082
     },
     {
-      "checker_ns": 84632,
-      "execution_ns": 59901,
+      "checker_ns": 84389,
+      "execution_ns": 68382,
       "length": 256,
       "operation": "ntt",
       "output_digest": "5385f586c19bb3bbb4148dcf67115425cb5f8705abcbea5f70baf8ea298347ef",
       "outputs_checked": 1,
       "sample": 1,
-      "whole_ns": 201480
+      "whole_ns": 226638
     },
     {
-      "checker_ns": 97075,
-      "execution_ns": 59242,
+      "checker_ns": 84356,
+      "execution_ns": 59697,
       "length": 256,
       "operation": "ntt",
       "output_digest": "5385f586c19bb3bbb4148dcf67115425cb5f8705abcbea5f70baf8ea298347ef",
       "outputs_checked": 1,
       "sample": 2,
-      "whole_ns": 221290
+      "whole_ns": 200266
     },
     {
-      "checker_ns": 183468,
-      "execution_ns": 145954,
+      "checker_ns": 153026,
+      "execution_ns": 125773,
       "length": 512,
       "operation": "ntt",
       "output_digest": "f9b704466f043b6f4db31236de8783886f3033527ccb8c8e9cbbe619c6db590b",
       "outputs_checked": 1,
       "sample": 0,
-      "whole_ns": 456745
+      "whole_ns": 361007
     },
     {
-      "checker_ns": 153700,
-      "execution_ns": 126565,
+      "checker_ns": 153111,
+      "execution_ns": 123019,
       "length": 512,
       "operation": "ntt",
       "output_digest": "f9b704466f043b6f4db31236de8783886f3033527ccb8c8e9cbbe619c6db590b",
       "outputs_checked": 1,
       "sample": 1,
-      "whole_ns": 359532
+      "whole_ns": 351172
     },
     {
-      "checker_ns": 172133,
-      "execution_ns": 139630,
+      "checker_ns": 174549,
+      "execution_ns": 122580,
       "length": 512,
       "operation": "ntt",
       "output_digest": "f9b704466f043b6f4db31236de8783886f3033527ccb8c8e9cbbe619c6db590b",
       "outputs_checked": 1,
       "sample": 2,
-      "whole_ns": 395726
+      "whole_ns": 371960
     },
     {
-      "checker_ns": 381020,
-      "execution_ns": 290214,
+      "checker_ns": 266748,
+      "execution_ns": 237194,
       "length": 1024,
       "operation": "ntt",
       "output_digest": "945ac834ef1cb736b87d43cc2538101be98ffdea8aeada6dfffeb238c54e5669",
       "outputs_checked": 1,
       "sample": 0,
-      "whole_ns": 814946
+      "whole_ns": 613429
     },
     {
-      "checker_ns": 368238,
-      "execution_ns": 315076,
+      "checker_ns": 265812,
+      "execution_ns": 231533,
       "length": 1024,
       "operation": "ntt",
       "output_digest": "945ac834ef1cb736b87d43cc2538101be98ffdea8aeada6dfffeb238c54e5669",
       "outputs_checked": 1,
       "sample": 1,
-      "whole_ns": 856030
+      "whole_ns": 596031
     },
     {
-      "checker_ns": 357156,
-      "execution_ns": 363462,
+      "checker_ns": 265192,
+      "execution_ns": 229994,
       "length": 1024,
       "operation": "ntt",
       "output_digest": "945ac834ef1cb736b87d43cc2538101be98ffdea8aeada6dfffeb238c54e5669",
       "outputs_checked": 1,
       "sample": 2,
-      "whole_ns": 892356
+      "whole_ns": 592562
     },
     {
-      "checker_ns": 715229,
-      "execution_ns": 775945,
+      "checker_ns": 584707,
+      "execution_ns": 519830,
       "length": 2048,
       "operation": "ntt",
       "output_digest": "3ad7f5773c7b409dbe5a4ce5988707ab4040a0678758816ef58821f8d7efc7fa",
       "outputs_checked": 1,
       "sample": 0,
-      "whole_ns": 2004560
+      "whole_ns": 1297964
     },
     {
-      "checker_ns": 613099,
-      "execution_ns": 561136,
+      "checker_ns": 645854,
+      "execution_ns": 498039,
       "length": 2048,
       "operation": "ntt",
       "output_digest": "3ad7f5773c7b409dbe5a4ce5988707ab4040a0678758816ef58821f8d7efc7fa",
       "outputs_checked": 1,
       "sample": 1,
-      "whole_ns": 1361200
+      "whole_ns": 1306361
     },
     {
-      "checker_ns": 609490,
-      "execution_ns": 560345,
+      "checker_ns": 697913,
+      "execution_ns": 560780,
       "length": 2048,
       "operation": "ntt",
       "output_digest": "3ad7f5773c7b409dbe5a4ce5988707ab4040a0678758816ef58821f8d7efc7fa",
       "outputs_checked": 1,
       "sample": 2,
-      "whole_ns": 1354414
+      "whole_ns": 1461821
     },
     {
-      "checker_ns": 1276672,
-      "execution_ns": 1353414,
+      "checker_ns": 1263590,
+      "execution_ns": 1239667,
       "length": 4096,
       "operation": "ntt",
       "output_digest": "238897c3388234329666c410c926243c8305e18124a248991caa15724e5f4b49",
       "outputs_checked": 1,
       "sample": 0,
-      "whole_ns": 2992920
+      "whole_ns": 2856764
     },
     {
-      "checker_ns": 1381968,
-      "execution_ns": 1229621,
+      "checker_ns": 1319845,
+      "execution_ns": 1329214,
       "length": 4096,
       "operation": "ntt",
       "output_digest": "238897c3388234329666c410c926243c8305e18124a248991caa15724e5f4b49",
       "outputs_checked": 1,
       "sample": 1,
-      "whole_ns": 2966933
+      "whole_ns": 3045025
     },
     {
-      "checker_ns": 1616145,
-      "execution_ns": 1291097,
+      "checker_ns": 1391347,
+      "execution_ns": 1227361,
       "length": 4096,
       "operation": "ntt",
       "output_digest": "238897c3388234329666c410c926243c8305e18124a248991caa15724e5f4b49",
       "outputs_checked": 1,
       "sample": 2,
-      "whole_ns": 3380661
+      "whole_ns": 2964668
     },
     {
-      "checker_ns": 3216255,
-      "execution_ns": 3138249,
+      "checker_ns": 2848476,
+      "execution_ns": 2776090,
       "length": 8192,
       "operation": "ntt",
       "output_digest": "98922df5e986daa7aa94e93285bcae58a9b7dac6726d2e8153b915a0bfa6576a",
       "outputs_checked": 1,
       "sample": 0,
-      "whole_ns": 7476140
+      "whole_ns": 6406118
     },
     {
-      "checker_ns": 3638284,
-      "execution_ns": 2967358,
+      "checker_ns": 3167624,
+      "execution_ns": 2984368,
       "length": 8192,
       "operation": "ntt",
       "output_digest": "98922df5e986daa7aa94e93285bcae58a9b7dac6726d2e8153b915a0bfa6576a",
       "outputs_checked": 1,
       "sample": 1,
-      "whole_ns": 7443909
+      "whole_ns": 6900731
     },
     {
-      "checker_ns": 3240042,
-      "execution_ns": 2999430,
+      "checker_ns": 2834625,
+      "execution_ns": 3157699,
       "length": 8192,
       "operation": "ntt",
       "output_digest": "98922df5e986daa7aa94e93285bcae58a9b7dac6726d2e8153b915a0bfa6576a",
       "outputs_checked": 1,
       "sample": 2,
-      "whole_ns": 6935386
+      "whole_ns": 6850738
     },
     {
-      "checker_ns": 7179814,
-      "execution_ns": 7129861,
+      "checker_ns": 6295352,
+      "execution_ns": 5604305,
       "length": 16384,
       "operation": "ntt",
       "output_digest": "d0e2070598974a34fa9eea4003e0ce1fc56c0cffe36bba86f09a4375644f8fdd",
       "outputs_checked": 1,
       "sample": 0,
-      "whole_ns": 16166052
+      "whole_ns": 13432239
     },
     {
-      "checker_ns": 6416971,
-      "execution_ns": 6567761,
+      "checker_ns": 5669489,
+      "execution_ns": 6385904,
       "length": 16384,
       "operation": "ntt",
       "output_digest": "d0e2070598974a34fa9eea4003e0ce1fc56c0cffe36bba86f09a4375644f8fdd",
       "outputs_checked": 1,
       "sample": 1,
-      "whole_ns": 14435743
+      "whole_ns": 13550556
     },
     {
-      "checker_ns": 8747235,
-      "execution_ns": 6307888,
+      "checker_ns": 5154961,
+      "execution_ns": 6273877,
       "length": 16384,
       "operation": "ntt",
       "output_digest": "d0e2070598974a34fa9eea4003e0ce1fc56c0cffe36bba86f09a4375644f8fdd",
       "outputs_checked": 1,
       "sample": 2,
-      "whole_ns": 16770634
+      "whole_ns": 12766120
     },
     {
-      "checker_ns": 13963895,
-      "execution_ns": 13769443,
+      "checker_ns": 12311837,
+      "execution_ns": 11663260,
       "length": 32768,
       "operation": "ntt",
       "output_digest": "bb3abfdd242ebbdd2764733c78e5f35def97b20c6bc7269179ca2cdf480d2d3b",
       "outputs_checked": 1,
       "sample": 0,
-      "whole_ns": 31782411
+      "whole_ns": 26863877
     },
     {
-      "checker_ns": 13219204,
-      "execution_ns": 12447351,
+      "checker_ns": 13156427,
+      "execution_ns": 12251010,
       "length": 32768,
       "operation": "ntt",
       "output_digest": "bb3abfdd242ebbdd2764733c78e5f35def97b20c6bc7269179ca2cdf480d2d3b",
       "outputs_checked": 1,
       "sample": 1,
-      "whole_ns": 29156017
+      "whole_ns": 28431345
     },
     {
-      "checker_ns": 13658438,
-      "execution_ns": 13290521,
+      "checker_ns": 13246646,
+      "execution_ns": 12874514,
       "length": 32768,
       "operation": "ntt",
       "output_digest": "bb3abfdd242ebbdd2764733c78e5f35def97b20c6bc7269179ca2cdf480d2d3b",
       "outputs_checked": 1,
       "sample": 2,
-      "whole_ns": 29795474
+      "whole_ns": 28787292
     },
     {
-      "checker_ns": 28857202,
-      "execution_ns": 29564525,
+      "checker_ns": 26105848,
+      "execution_ns": 27158378,
       "length": 65536,
       "operation": "ntt",
       "output_digest": "d2c5cfddabe219ba03ee6d1e3063f05839d7ac230f3dd91deb8bf7aa138708ed",
       "outputs_checked": 1,
       "sample": 0,
-      "whole_ns": 66027434
+      "whole_ns": 61034683
     },
     {
-      "checker_ns": 28460967,
-      "execution_ns": 28102179,
+      "checker_ns": 26428387,
+      "execution_ns": 27186099,
       "length": 65536,
       "operation": "ntt",
       "output_digest": "d2c5cfddabe219ba03ee6d1e3063f05839d7ac230f3dd91deb8bf7aa138708ed",
       "outputs_checked": 1,
       "sample": 1,
-      "whole_ns": 62524112
+      "whole_ns": 60501774
     },
     {
-      "checker_ns": 25812967,
-      "execution_ns": 28684375,
+      "checker_ns": 29671658,
+      "execution_ns": 25702621,
       "length": 65536,
       "operation": "ntt",
       "output_digest": "d2c5cfddabe219ba03ee6d1e3063f05839d7ac230f3dd91deb8bf7aa138708ed",
       "outputs_checked": 1,
       "sample": 2,
-      "whole_ns": 60035928
+      "whole_ns": 60998044
     },
     {
-      "checker_ns": 57265747,
-      "execution_ns": 58444085,
+      "checker_ns": 61655471,
+      "execution_ns": 68529437,
       "length": 131072,
       "operation": "ntt",
       "output_digest": "f23bf6190d1f75902d4a1001da7998590be97f305c15c8118ac4413db142210d",
       "outputs_checked": 1,
       "sample": 0,
-      "whole_ns": 129404106
+      "whole_ns": 144983372
     },
     {
-      "checker_ns": 57420378,
-      "execution_ns": 60797806,
+      "checker_ns": 55737545,
+      "execution_ns": 63960919,
       "length": 131072,
       "operation": "ntt",
       "output_digest": "f23bf6190d1f75902d4a1001da7998590be97f305c15c8118ac4413db142210d",
       "outputs_checked": 1,
       "sample": 1,
-      "whole_ns": 130082891
+      "whole_ns": 134855093
     },
     {
-      "checker_ns": 57911930,
-      "execution_ns": 60754016,
+      "checker_ns": 75794094,
+      "execution_ns": 58651020,
       "length": 131072,
       "operation": "ntt",
       "output_digest": "f23bf6190d1f75902d4a1001da7998590be97f305c15c8118ac4413db142210d",
       "outputs_checked": 1,
       "sample": 2,
-      "whole_ns": 131817767
+      "whole_ns": 145898616
     },
     {
-      "checker_ns": 121489520,
-      "execution_ns": 130174722,
+      "checker_ns": 169333727,
+      "execution_ns": 166918788,
       "length": 262144,
       "operation": "ntt",
       "output_digest": "77bcbf4140842afcc6d81416d3f380d26b9137277878af5f86e3b17d1d74803e",
       "outputs_checked": 1,
       "sample": 0,
-      "whole_ns": 279268727
+      "whole_ns": 372815391
     },
     {
-      "checker_ns": 125053308,
-      "execution_ns": 126895403,
+      "checker_ns": 163415992,
+      "execution_ns": 226355788,
       "length": 262144,
       "operation": "ntt",
       "output_digest": "77bcbf4140842afcc6d81416d3f380d26b9137277878af5f86e3b17d1d74803e",
       "outputs_checked": 1,
       "sample": 1,
-      "whole_ns": 280578073
+      "whole_ns": 425952511
     },
     {
-      "checker_ns": 124143698,
-      "execution_ns": 129387438,
+      "checker_ns": 123179508,
+      "execution_ns": 141257200,
       "length": 262144,
       "operation": "ntt",
       "output_digest": "77bcbf4140842afcc6d81416d3f380d26b9137277878af5f86e3b17d1d74803e",
       "outputs_checked": 1,
       "sample": 2,
-      "whole_ns": 278257641
+      "whole_ns": 290938373
     },
     {
-      "checker_ns": 261790027,
-      "execution_ns": 269045315,
+      "checker_ns": 250701482,
+      "execution_ns": 248908143,
       "length": 524288,
       "operation": "ntt",
       "output_digest": "4a0871ce0870a4ba833ca540b9061adc688e0cb630243ab5b24e922de9f115b6",
       "outputs_checked": 1,
       "sample": 0,
-      "whole_ns": 581769524
+      "whole_ns": 548884276
     },
     {
-      "checker_ns": 268991043,
-      "execution_ns": 271798752,
+      "checker_ns": 311237918,
+      "execution_ns": 374880470,
       "length": 524288,
       "operation": "ntt",
       "output_digest": "4a0871ce0870a4ba833ca540b9061adc688e0cb630243ab5b24e922de9f115b6",
       "outputs_checked": 1,
       "sample": 1,
-      "whole_ns": 594180386
+      "whole_ns": 746597244
     },
     {
-      "checker_ns": 258726689,
-      "execution_ns": 274224035,
+      "checker_ns": 283306401,
+      "execution_ns": 269165522,
       "length": 524288,
       "operation": "ntt",
       "output_digest": "4a0871ce0870a4ba833ca540b9061adc688e0cb630243ab5b24e922de9f115b6",
       "outputs_checked": 1,
       "sample": 2,
-      "whole_ns": 581771303
+      "whole_ns": 600009943
     },
     {
-      "checker_ns": 557575884,
-      "execution_ns": 571788867,
+      "checker_ns": 562187580,
+      "execution_ns": 557062082,
       "length": 1048576,
       "operation": "ntt",
       "output_digest": "abf845caba6d611aef449c0251a757fa8c985ede15c64f98b87deec1f7aacaa9",
       "outputs_checked": 1,
       "sample": 0,
-      "whole_ns": 1227072478
+      "whole_ns": 1219984736
     },
     {
-      "checker_ns": 582095794,
-      "execution_ns": 570158848,
+      "checker_ns": 539997437,
+      "execution_ns": 552554965,
       "length": 1048576,
       "operation": "ntt",
       "output_digest": "abf845caba6d611aef449c0251a757fa8c985ede15c64f98b87deec1f7aacaa9",
       "outputs_checked": 1,
       "sample": 1,
-      "whole_ns": 1252842575
+      "whole_ns": 1188516387
     },
     {
-      "checker_ns": 561669599,
-      "execution_ns": 580216667,
+      "checker_ns": 523564891,
+      "execution_ns": 797594510,
       "length": 1048576,
       "operation": "ntt",
       "output_digest": "abf845caba6d611aef449c0251a757fa8c985ede15c64f98b87deec1f7aacaa9",
       "outputs_checked": 1,
       "sample": 2,
-      "whole_ns": 1241499946
+      "whole_ns": 1415507561
     }
   ]
 }

@@ -1754,3 +1754,6 @@ footer > time {
 .engine-observations meter::-moz-meter-bar { background: var(--signal); }
 
 .engine-commands { max-width: 100%; overflow: auto; white-space: pre; border: 1px solid var(--rule); padding: 16px; background: var(--panel); font: 12px/1.7 var(--mono); margin: 22px 0; }
+.engine-update button { appearance: none; border: 1px solid var(--rule); padding: 10px 14px; color: var(--ink); background: transparent; font: inherit; cursor: pointer; }
+.engine-update button:hover:not(:disabled) { border-color: var(--signal); }
+.engine-update button:disabled { color: var(--muted); cursor: wait; }

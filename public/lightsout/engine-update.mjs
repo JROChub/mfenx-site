@@ -1,6 +1,6 @@
 /** Source-bound inspection of the versioned Lights Out 0.1.9 publication. */
 const ROOT = "evidence/engine-v0.1.9/";
-const RECORD_SHA256 = "57ae4c21f29901a8f29cd88c75ecdf846dc630a05353c1d96bea73ee9812f257";
+const RECORD_SHA256 = "9acd9e19451050efa7061d64dec1a9633aaeed8219f5a0b335c3bd2c765ff9bd";
 const KEY_SHA256 = "0f7c5f5eacc52b9f5c54eb7a5166e7e8e0a5a5b73d9a23f94dc9e2bdad244426";
 const FILES = ["chain.json", "checks.json", "ntt.json", "optimized.image.json", "original.image.json", "rewrite.json", "source-program.json"];
 const assert = (condition, message) => { if (!condition) throw new Error(message); };
