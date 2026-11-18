@@ -42,9 +42,9 @@ class CurrentRuntimeDelivery(unittest.TestCase):
 
 class QualifiedRuntimeDelivery(unittest.TestCase):
     def test_current_packet_authenticates_exact_sdk_and_frozen_status(self):
-        packet=ROOT/'gate/downloads/runtime-0.5.0'
+        packet=ROOT/'gate/downloads/runtime-0.6.0'
         raw=(packet/'delivery-manifest.json').read_bytes();manifest=json.loads(raw)
-        self.assertEqual((manifest['version'],manifest['sequence']),('0.5.0',7))
+        self.assertEqual((manifest['version'],manifest['sequence']),('0.6.0',8))
         self.assertEqual(manifest['publisher_key_sha256'],'sha256:'+PUBLISHER)
         self.assertEqual(manifest['license_issuer']['public_key_sha256'],'sha256:'+ISSUER)
         der=subprocess.run(['openssl','pkey','-pubin','-in',str(packet/'publisher.pem'),'-outform','DER'],check=True,capture_output=True,timeout=10).stdout
@@ -58,15 +58,15 @@ class QualifiedRuntimeDelivery(unittest.TestCase):
             self.assertEqual(result.returncode,0)
         with tarfile.open(archive) as package:
             prefix='mfenx-gate-licensed-runtime/'
-            self.assertEqual(hashlib.sha256(package.extractfile(prefix+'wheelhouse/mfenx_gate-1.2.0-py3-none-any.whl').read()).hexdigest(),'685d0d3a886e346be5bfec37001392e53e9420279ccfc8841854317ec681d768')
+            self.assertEqual(hashlib.sha256(package.extractfile(prefix+'wheelhouse/mfenx_gate-1.3.1-py3-none-any.whl').read()).hexdigest(),'62e287f10189599535533be8fce506e5c9f2dd6c86d84d882d8e51499c544704')
             bundled=package.extractfile(prefix+'qualification/status.json').read()
-            self.assertEqual(hashlib.sha256(bundled).hexdigest(),'f0b9bb9b673b6e17ea882b238ca57976e1f506e739cdee19a66456ee540c4665')
-            self.assertEqual(bundled,(ROOT/'evidence/qualification-status-v1/sequence-5/status.json').read_bytes())
+            self.assertEqual(hashlib.sha256(bundled).hexdigest(),'ef6c44f140dc9d6778fe65355e8ecbaf66147b1465955d3ca8e2a125d5f430e8')
+            self.assertEqual(bundled,(ROOT/'evidence/qualification-status-v1/sequence-7/status.json').read_bytes())
             current=json.loads((ROOT/'.well-known/mfenx-qualification-status-v1.json').read_bytes())
-            self.assertGreater(current['sequence'],json.loads(bundled)['sequence'])
+            self.assertGreaterEqual(current['sequence'],json.loads(bundled)['sequence'])
             guide=(ROOT/'docs/runtime/index.html').read_text()
             self.assertIn('Refresh the signed status before activation',guide)
             self.assertIn('/docs/qualification/operator-procedure.md',guide)
-            self.assertIn('Sequence 7',guide)
+            self.assertIn('Sequence 8',guide)
 
 if __name__=='__main__':unittest.main()

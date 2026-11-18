@@ -159,8 +159,8 @@ class RuntimeDelivery(unittest.TestCase):
         self.assertTrue(all(b <= a + 1 for a, b in zip(levels, levels[1:])))
 
     def test_downloads_and_local_links_exist(self):
-        self.assertTrue({"/gate/downloads/runtime-0.5.0/" + name for name in
-                         ("mfenx-gate-licensed-runtime-0.5.0-linux-x86_64-py313.tar.gz", "delivery-manifest.json", "delivery-manifest.sig", "delivery_manifest.py", "publisher.pem", "quickstart.md", "release-pins.json")}
+        self.assertTrue({"/gate/downloads/runtime-0.6.0/" + name for name in
+                         ("mfenx-gate-licensed-runtime-0.6.0-linux-x86_64-py313.tar.gz", "delivery-manifest.json", "delivery-manifest.sig", "delivery_manifest.py", "publisher.pem", "quickstart.md", "release-pins.json")}
                         <= set(self.page.links))
         for href in self.page.links:
             target = urlsplit(href)
@@ -203,7 +203,7 @@ class RuntimeDelivery(unittest.TestCase):
                        "gate_control.licensed_app:create_app", "paid_features_available", "Free receipt verification",
                        "holder fingerprint", "not solely from the downloaded license", "does not grant a license"):
             self.assertIn(phrase, prose)
-        for pin in (PUBLISHER, ISSUER, "3a805f0f055d1be9489acb39e77d47613bfb695d83d3f2d36e39ae3bb77e3027", VERIFIER_HASH):
+        for pin in (PUBLISHER, ISSUER, "826619edd6f274bf63035db1febaa3168f67e7cfa378e8a97ab7cc7dad3ca714", VERIFIER_HASH):
             self.assertIn(pin, prose)
         guide = (PACKET / "quickstart.md").read_text()
         self.assertNotIn("INDEPENDENT_LICENSE_HOST", guide)

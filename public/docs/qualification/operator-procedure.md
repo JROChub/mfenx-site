@@ -3,7 +3,7 @@ Signed qualification status
 The authoritative feed is
 `https://mfenx.com/.well-known/mfenx-qualification-status-v1.json`, with its
 detached `.json.sig` signature. Versioned snapshots and reproduction material
-are published under `/evidence/qualification-status-v1/sequence-6/`.
+are published under `/evidence/qualification-status-v1/sequence-7/`.
 The signature authenticates the release authority's qualification statement.
 It does not replace execution-proof verification or operator authorization.
 
@@ -48,7 +48,7 @@ top-level Groth16 model admission remains unqualified until it has its own
 retained positive and negative qualification. A development-mode receipt is
 never an authorization substitute.
 
-Gate 1.2.0 reports separate outcomes:
+Gate 1.3.1 reports separate outcomes:
 
 | Operation | Established result | Not established |
 | --- | --- | --- |
@@ -91,8 +91,8 @@ set -euo pipefail
 umask 077
 mkdir qualification-download
 cd qualification-download
-base=https://mfenx.com/gate/downloads/qualification/sequence-6
-for file in qualification-kit-v1-sequence-6.tar.gz SHA256SUMS SHA256SUMS.sig publisher.pem; do
+base=https://mfenx.com/gate/downloads/qualification/sequence-7
+for file in qualification-kit-v1-sequence-7.tar.gz SHA256SUMS SHA256SUMS.sig publisher.pem; do
   curl --fail --location --proto '=https' --proto-redir '=https' "$base/$file" --output "$file"
 done
 test "$(openssl pkey -pubin -in publisher.pem -outform DER | sha256sum | cut -d' ' -f1)" = c11c70a4a29721aec1df7322a5dfae328ff4a60ebed110570cbd27279bca12a2
@@ -100,7 +100,7 @@ test "$(openssl pkey -pubin -in publisher.pem -outform DER | sha256sum | cut -d'
 openssl pkeyutl -verify -pubin -inkey publisher.pem -rawin -in checksum-message -sigfile SHA256SUMS.sig
 sha256sum --check SHA256SUMS
 mkdir kit
-python3.13 -c 'import tarfile; t=tarfile.open("qualification-kit-v1-sequence-6.tar.gz"); t.extractall("kit", filter="data")'
+python3.13 -c 'import tarfile; t=tarfile.open("qualification-kit-v1-sequence-7.tar.gz"); t.extractall("kit", filter="data")'
 cd kit
 { printf 'MFENX-SFCS-RELEASE-CHECKSUMS-V1\n'; cat SHA256SUMS; } > checksum-message
 openssl pkeyutl -verify -pubin -inkey ../publisher.pem -rawin -in checksum-message -sigfile SHA256SUMS.sig
@@ -112,7 +112,7 @@ On the qualified Linux x86_64, glibc 2.39-or-newer, CPython 3.13 platform:
 ```bash
 python3.13 install.py \
   --expected-publisher-sha256 sha256:c11c70a4a29721aec1df7322a5dfae328ff4a60ebed110570cbd27279bca12a2 \
-  --minimum-sequence 6 \
+  --minimum-sequence 7 \
   --output /protected/new-versioned-qualification-installation \
   --state-directory /protected/persistent-qualification-state
 ```
