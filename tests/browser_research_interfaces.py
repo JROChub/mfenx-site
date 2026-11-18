@@ -74,6 +74,7 @@ def run(root: Path, chromium: str | None, output: Path | None) -> None:
                     page.locator(panel + " > summary").click()
                     assert page.locator(panel).evaluate("node => node.open")
                 packet_ids = set()
+                identities = json.loads((Path(__file__).parent / "fixtures/slbit-packet-identities.json").read_text())["samples"]
                 for sample in ("drone", "agent", "zkml", "finance"):
                     previous_id = page.locator("#packet-id").inner_text()
                     page.locator(f"#sample-{sample}").click()
@@ -83,11 +84,22 @@ def run(root: Path, chromium: str | None, output: Path | None) -> None:
                     packet = json.loads(page.locator("#json-preview").inner_text())
                     expect(page.locator("#packet-id")).to_have_text(packet["packet_id"])
                     expect(page.locator("#packet-digest")).to_have_text(packet["digests"]["packet"])
+                    assert {"packet_id": packet["packet_id"], "digests": packet["digests"]} == identities[sample]
                     packet_ids.add(packet["packet_id"])
+                    page.locator("#view-list").click()
+                    expect(page.locator("#semantic-graph")).to_be_hidden()
+                    outline = page.locator("#semantic-outline button")
+                    expect(outline).to_have_count(len(packet["semantic_graph"]["nodes"]))
+                    last_label = outline.last.get_attribute("aria-label").split(": ", 1)[1]
+                    outline.last.focus()
+                    page.keyboard.press("Enter")
+                    expect(page.locator("#claim-title")).to_have_text(last_label)
+                    page.locator("#view-graph").click()
+                    expect(page.locator("#semantic-outline")).to_be_hidden()
                     expect(page.locator(".graph-node")).to_have_count(len(packet["semantic_graph"]["nodes"]))
                     for index, node_data in enumerate(packet["semantic_graph"]["nodes"]):
                         label = f"{node_data.get('kind') or 'Node'}: {node_data.get('label') or node_data['id']}"
-                        node = page.get_by_role("button", name=label, exact=True)
+                        node = page.locator("#semantic-graph").get_by_role("button", name=label, exact=True)
                         expect(node).to_have_attribute("role", "button")
                         expect(node).to_have_attribute("tabindex", "0")
                         expect(node).to_have_attribute("aria-label", label)
@@ -105,8 +117,39 @@ def run(root: Path, chromium: str | None, output: Path | None) -> None:
                     page.keyboard.press("Home")
                     expect(tabs.first).to_have_attribute("aria-selected", "true")
                 assert len(packet_ids) == 4
+                with page.expect_download() as download_info:
+                    page.locator("#export-markdown").click()
+                report = Path(download_info.value.path()).read_text()
+                assert packet["packet_id"] in report and packet["digests"]["packet"] in report
                 page.locator("#copy-llm").click()
                 page.wait_for_function("typeof window.__copiedText === 'string' && window.__copiedText.length > 0")
+                page.locator("#packet-file").set_input_files({"name": "invalid.json", "mimeType": "application/json", "buffer": b"{invalid"})
+                expect(page.locator("#verify-state")).to_have_text("REJECTED")
+                expect(page.locator("#packet-id")).to_have_text("—")
+                expect(page.locator("#copy-llm")).to_be_disabled()
+                expect(page.locator("#export-markdown")).to_be_disabled()
+                expect(page.locator("#semantic-graph .graph-node")).to_have_count(0)
+                page.locator("#packet-file").set_input_files({"name": "packet.json", "mimeType": "application/json", "buffer": json.dumps(packet).encode()})
+                expect(page.locator("#verify-state")).to_have_text("VERIFIED")
+                altered = json.loads(json.dumps(packet))
+                altered["transcript"][0]["note"] += " altered"
+                page.locator("#packet-file").set_input_files({"name": "altered.json", "mimeType": "application/json", "buffer": json.dumps(altered).encode()})
+                expect(page.locator("#verify-state")).to_have_text("REJECTED")
+                expect(page.locator("#packet-outcome")).to_have_text("Packet integrity rejected")
+                page.evaluate("""packet => {
+                    window.__releaseFile = null;
+                    const file = new File([JSON.stringify(packet)], 'delayed.json');
+                    file.text = () => new Promise(resolve => { window.__releaseFile = () => resolve(JSON.stringify(packet)); });
+                    const transfer = new DataTransfer(); transfer.items.add(file);
+                    window.dispatchEvent(new DragEvent('drop', {dataTransfer: transfer}));
+                }""", packet)
+                expect(page.locator("#verify-state")).to_have_text("CHECKING")
+                page.locator("#sample-agent").click()
+                expect(page.locator("#packet-id")).to_have_text(identities["agent"]["packet_id"])
+                page.evaluate("window.__releaseFile()")
+                page.wait_for_timeout(150)
+                expect(page.locator("#packet-id")).to_have_text(identities["agent"]["packet_id"])
+                print(f"PASS SLBIT import rejection, stale-state clearing and semantic mutation at {width}px", flush=True)
                 print(f"PASS SLBIT four authentic samples, digest display and keyboard audience tabs at {width}px", flush=True)
 
                 page.goto(origin + "/register.html", wait_until="networkidle")

@@ -7,129 +7,136 @@
   <meta name="robots" content="noai, noimageai">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f8fa">
-  <meta name="description" content="SLBIT 3.1 Meaning Observatory for locally verifying semantic packets, transcript digests, anchors, summaries, and proof meaning.">
-  <meta property="og:title" content="SLBIT 3.1 Meaning Observatory">
-  <meta property="og:description" content="Inspect semantic packets, transcript digests and proof bindings locally.">
+  <meta name="description" content="Inspect SLBIT semantic packets, recompute their integrity checks, follow recorded relationships and examine the evidence behind each explanation locally.">
+  <meta property="og:title" content="SLBIT · MFENX">
+  <meta property="og:description" content="A local workspace for semantic packets, recorded relationships and scoped verification results.">
   <meta property="og:image" content="https://mfenx.com/assets/proof-lattice.webp">
+  <meta property="og:url" content="https://mfenx.com/slbit.html">
   <title>MFENX</title>
-  <link rel="icon" type="image/svg+xml" href="assets/powerhouse-logo.svg?v=20260729-transparent">
-  <link rel="icon" type="image/png" sizes="512x512" href="assets/powerhouse-logo.png?v=20260729-transparent">
-  <link rel="stylesheet" href="slbit.css?v=20260926-instrument">
+  <link rel="canonical" href="https://mfenx.com/slbit.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/gate.css?v=20260926-instrument">
+  <link rel="stylesheet" href="/slbit.css?v=20261118-workspace">
 </head>
 <body>
   <a class="skip-link" href="#workspace">Skip to packet inspector</a>
-  <div class="field" aria-hidden="true"></div>
-
-  <header class="topbar">
-    <a class="brand" href="/">
-      <img src="assets/powerhouse-logo.svg?v=20260729-transparent" alt="">
-      <span><b>MFENX</b><small>SLBIT 3.1</small></span>
-    </a>
-    <nav aria-label="Navigation">
-      <a href="/gate/">Gate</a>
-      <a href="/labs/">Research lab</a>
-      <a href="status.html">Network status</a>
-      <a href="campaign.html">Reliability</a>
-      <a href="https://docs.rs/slbit">API</a>
+  <header class="site-header">
+    <a class="wordmark" href="/" aria-label="MFENX home">MFENX</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/gate/">Gate</a><a href="/lightsout/">Lights Out</a>
+      <a href="/labs/" aria-current="page">Technology</a><a href="/docs/">Developers</a>
+      <a href="/company/">Company</a><a href="/pricing/">Pricing</a>
+      <a class="nav-start" href="/verify/">Verify a receipt</a>
     </nav>
   </header>
-
-  <main id="workspace" tabindex="-1">
-    <section class="hero" aria-labelledby="title">
-      <div class="hero-copy">
-        <span>SLBIT 3.1 / LOCAL MEANING INSPECTION</span>
-        <h1 id="title">Semantic packet inspector</h1>
-        <p>Local semantic packet verification, authority inspection, deterministic ask reports, and proof meaning without changing proof identity.</p>
+  <main id="workspace" tabindex="-1" class="slbit-page">
+    <section class="workspace-intro" aria-labelledby="title">
+      <div>
+        <p class="eyebrow"><a href="/labs/">MFENX Labs</a><span>/</span>SLBIT <span>3.1.2</span></p>
+        <h1 id="title">Inspect meaning. Follow its evidence.</h1>
+        <p class="intro-description">Open a semantic packet, follow its recorded relationships, and examine the claims, anchors and transcript behind each explanation.</p>
       </div>
-      <div class="hero-state" aria-label="Verification state">
-        <div><span>CRATE</span><b>slbit 3.1.2</b></div>
-        <div><span>BROWSER</span><b>LOCAL PACKET VERIFIER</b></div>
-        <div><span>BOUNDARY</span><b>SEMANTICS NEVER CHANGE CORE IDENTITY</b></div>
+      <dl class="intro-facts" aria-label="Workspace scope">
+        <div><dt>Processing</dt><dd>Local to this browser</dd></div>
+        <div><dt>Input</dt><dd>SLBIT packet v2 · JSON</dd></div>
+        <div><dt>Verification</dt><dd>Packet integrity and structure</dd></div>
+      </dl>
+    </section>
+
+    <section class="input-workspace" aria-label="Packet input">
+      <div class="input-actions">
+        <button id="open-packet" class="primary" type="button">Open packet</button>
+        <input id="packet-file" type="file" accept=".json,application/json" hidden>
+        <p id="input-label">Loading the included example…</p>
+        <div class="export-actions" aria-label="Export current packet">
+          <button id="export-markdown" type="button" disabled>Export Markdown</button>
+          <button id="copy-llm" type="button" disabled>Copy context</button>
+        </div>
+      </div>
+      <div class="example-bar">
+        <span class="control-label">Published examples</span>
+        <div class="sample-actions" aria-label="Choose a semantic packet example">
+          <button id="sample-drone" type="button" aria-pressed="false">Drone perception</button>
+          <button id="sample-agent" type="button" aria-pressed="false">Agent trace</button>
+          <button id="sample-zkml" type="button" aria-pressed="false">ZKML classification</button>
+          <button id="sample-finance" type="button" aria-pressed="false">Financial audit</button>
+        </div>
       </div>
     </section>
 
-    <section class="command-band" aria-label="Explorer controls">
-      <button id="sample-drone" type="button">DRONE PERCEPTION</button>
-      <button id="sample-agent" type="button">AGENT TRACE</button>
-      <button id="sample-zkml" type="button">ZKML CLASSIFICATION</button>
-      <button id="sample-finance" type="button">FINANCIAL AUDIT</button>
-      <label class="upload">
-        <input id="packet-file" type="file" accept=".json,application/json">
-        LOAD PACKET JSON
-      </label>
-      <button id="export-markdown" type="button">EXPORT MARKDOWN</button>
-      <button id="copy-llm" type="button">COPY LLM CONTEXT</button>
+    <section id="packet-result" class="packet-result" data-state="checking" aria-label="Current packet result" aria-live="polite" aria-atomic="true">
+      <div class="result-title"><span class="result-marker" aria-hidden="true"></span><output id="packet-outcome">Checking included packet</output></div>
+      <p id="packet-result-detail">Recomputing packet commitments and inspecting the semantic graph.</p>
+      <p class="scope-note">These checks establish packet integrity. Core proof validity and the truth of an explanation require their own evidence.</p>
     </section>
 
-    <details class="meaning-console" aria-label="SLBIT 3.1 meaning inspection">
-      <summary>Authority and interpretation</summary>
-      <article class="boundary-card">
-        <span>TRUTH BOUNDARY</span>
-        <h2 id="boundary-state">INSPECTING PACKET</h2>
-        <p id="boundary-detail">Semantic packet data explains bound proof state. It does not alter proof validity, Rootprint lineage, replay fingerprints, or core identity.</p>
-      </article>
-      <div class="authority-strip" id="authority-strip" aria-label="Authority counts"></div>
-      <div class="ask-grid" id="ask-grid" aria-label="Deterministic ask report"></div>
-    </details>
+    <section class="explorer-grid" aria-label="Semantic packet workspace">
+      <section class="graph-panel" aria-labelledby="graph-title">
+        <header class="panel-head">
+          <div><h2 id="graph-title">Semantic relationships</h2><span id="graph-count" class="metadata">0 nodes · 0 relationships</span></div>
+          <div class="view-switch" role="group" aria-label="Relationship view">
+            <button id="view-graph" type="button" aria-pressed="true">Graph</button>
+            <button id="view-list" type="button" aria-pressed="false">List</button>
+          </div>
+        </header>
+        <div class="graph-surface">
+          <svg id="semantic-graph" viewBox="0 0 920 300" role="group" aria-label="Selectable semantic relationships"></svg>
+          <div id="semantic-outline" class="semantic-outline" role="group" aria-label="Selectable semantic relationship list" hidden></div>
+        </div>
+        <p class="graph-note">Select an object to inspect its recorded meaning. Lines describe packet relationships; selection does not change verification.</p>
+      </section>
 
-    <section class="explorer-grid">
+      <section class="inspector-panel" aria-label="Packet inspector">
+        <header class="inspector-head">
+          <div class="selection-label"><span>Selected object</span><span id="claim-kind">Claim</span></div>
+          <h2 id="claim-title">No object selected</h2>
+          <p id="claim-subtitle" class="metadata">Load a packet to inspect its declared context.</p>
+        </header>
+        <div class="node-reference"><span class="control-label">Node identifier</span><code id="node-identity">—</code></div>
+        <div class="summary-section">
+          <p class="control-label">Explanation audience</p>
+          <div class="summary-tabs" id="summary-tabs" role="tablist" aria-label="Summary audiences"></div>
+          <article id="summary-text" class="summary-text" role="tabpanel" tabindex="0"></article>
+        </div>
+        <div class="anchors-section"><p class="control-label">Recorded anchors</p><div class="anchor-list" id="anchor-list"></div></div>
+      </section>
+
+      <section class="timeline-panel" aria-labelledby="timeline-title">
+        <header class="panel-head"><div><h2 id="timeline-title">Transcript stages</h2><span class="metadata">Recorded order and component notes</span></div><span id="round-count" class="metadata">0 rounds</span></header>
+        <div id="timeline" class="timeline"></div>
+      </section>
+
       <details class="verification-panel" aria-label="Packet verification">
-        <summary>
-          <span>Local verification record</span>
-          <b id="verify-state">BUILDING SAMPLE</b>
-        </summary>
+        <summary><span>Local verification record</span><b id="verify-state">CHECKING</b></summary>
         <dl class="digest-list">
-          <div><dt>PACKET ID</dt><dd id="packet-id">--</dd></div>
-          <div><dt>PACKET DIGEST</dt><dd id="packet-digest">--</dd></div>
-          <div><dt>TRANSCRIPT</dt><dd id="transcript-digest">--</dd></div>
-          <div><dt>SEMANTIC GRAPH</dt><dd id="graph-digest">--</dd></div>
+          <div><dt>Packet identity</dt><dd id="packet-id">—</dd></div>
+          <div><dt>Packet digest</dt><dd id="packet-digest">—</dd></div>
+          <div><dt>Transcript digest</dt><dd id="transcript-digest">—</dd></div>
+          <div><dt>Semantic graph digest</dt><dd id="graph-digest">—</dd></div>
         </dl>
         <div class="gate-stack" id="gate-stack"></div>
       </details>
 
-      <section class="graph-panel" aria-label="Semantic graph" tabindex="0">
-        <div class="panel-head">
-          <span>SEMANTIC DAG</span>
-          <b id="graph-count">0 NODES / 0 EDGES</b>
-        </div>
-        <svg id="semantic-graph" viewBox="0 0 820 460" role="img" aria-label="SLBIT semantic graph"></svg>
-      </section>
-
-      <section class="inspector-panel" aria-label="Packet inspector">
-        <div class="inspector-head">
-          <span id="claim-kind">CLAIM</span>
-          <b id="claim-title">--</b>
-          <small id="claim-subtitle">--</small>
-        </div>
-        <div class="summary-tabs" id="summary-tabs" role="tablist" aria-label="Summary audiences"></div>
-        <article id="summary-text" class="summary-text" role="tabpanel" tabindex="0"></article>
-        <div class="anchor-list" id="anchor-list"></div>
-      </section>
-
-      <section class="timeline-panel" aria-label="Transcript timeline">
-        <div class="panel-head">
-          <span>TRANSCRIPT PLAYBACK</span>
-          <b id="round-count">0 ROUNDS</b>
-        </div>
-        <div id="timeline" class="timeline"></div>
-      </section>
-
       <details class="json-panel" aria-label="Packet JSON preview">
-        <summary>Canonical packet JSON</summary>
-        <div class="panel-head">
-          <span>CANONICAL PACKET JSON</span>
-          <b id="json-size">0 B</b>
-        </div>
-        <pre id="json-preview"></pre>
+        <summary><span>Canonical packet JSON</span><span id="json-size" class="metadata">0 B</span></summary>
+        <pre id="json-preview" tabindex="0" aria-label="Canonical packet JSON contents"></pre>
       </details>
     </section>
-  </main>
 
-  <div id="drop-zone" class="drop-zone" aria-hidden="true">
-    <b>DROP SLBIT PACKET</b>
-    <span>LOCAL VERIFICATION ONLY / NO NETWORK UPLOAD</span>
-  </div>
+    <details class="meaning-console" aria-label="SLBIT 3.1 meaning inspection">
+      <summary>Authority and interpretation<span class="metadata">Declared sources, bindings and deterministic explanations</span></summary>
+      <article class="boundary-card">
+        <span class="control-label">Interpretation scope</span><h2 id="boundary-state">Checking packet</h2>
+        <p id="boundary-detail">Semantic explanations remain separate from core proof identity and verification.</p>
+      </article>
+      <div class="authority-strip" id="authority-strip" aria-label="Authority counts"></div>
+      <div class="ask-grid" id="ask-grid" aria-label="Deterministic ask report"></div>
+    </details>
+    <div class="workspace-footnote"><p>Packet processing stays in this browser. Export a report or copy the selected context when you choose.</p><a href="https://docs.rs/slbit">SLBIT API reference ↗</a></div>
+  </main>
+  <footer class="site-footer"><span>mfenx LLC</span><nav aria-label="Footer"><a href="/labs/">Verification workspace</a><a href="/docs/">Documentation</a><a href="/privacy/">Data handling</a><a href="/support/">Support</a></nav><span class="end-note">San Francisco, California</span></footer>
+  <div id="drop-zone" class="drop-zone" aria-hidden="true"><b>Open a semantic packet</b><span>Drop JSON here for local inspection</span></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="slbit.js?v=20260926-instrument" defer></script>
+  <script src="/slbit.js?v=20261118-workspace" defer></script>
 </body>
 </html>

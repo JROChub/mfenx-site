@@ -12,6 +12,14 @@ const domains = {
 const el = Object.fromEntries(
   [
     "verify-state",
+    "packet-result",
+    "packet-outcome",
+    "packet-result-detail",
+    "input-label",
+    "semantic-outline",
+    "node-identity",
+    "view-graph",
+    "view-list",
     "packet-id",
     "packet-digest",
     "transcript-digest",
@@ -236,6 +244,8 @@ let currentPacket = null;
 let currentJson = "";
 let currentAudience = "";
 let selectedNode = "";
+let inputRevision = 0;
+let relationshipView = window.matchMedia("(max-width: 850px)").matches ? "list" : "graph";
 
 function quote(value) {
   return JSON.stringify(String(value));
@@ -706,60 +716,43 @@ function renderGraph(packet) {
   }
   const maxLevel = Math.max(1, ...grouped.keys());
   const positions = new Map();
+  const graphHeight = Math.max(250, ...Array.from(grouped.values(), group => group.length * 86 + 64));
+  svg.setAttribute("viewBox", `0 0 ${Math.max(820, (maxLevel + 1) * 176 + 40)} ${graphHeight}`);
   for (const [level, group] of grouped) {
     group.sort((a, b) => String(a.id).localeCompare(String(b.id)));
     group.forEach((node, index) => {
-      const x = 44 + (level / maxLevel) * 620;
-      const y = 40 + ((index + 1) / (group.length + 1)) * 340;
+      const x = 20 + level * 176;
+      const y = ((index + 1) / (group.length + 1)) * graphHeight - 28;
       positions.set(node.id, { x, y });
     });
   }
   const defs = document.createElementNS("http://www.w3.org/2000/svg", "defs");
-  defs.innerHTML = `
-    <linearGradient id="edge-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#3ee4d5" stop-opacity=".2"/>
-      <stop offset="52%" stop-color="#baff35" stop-opacity=".78"/>
-      <stop offset="100%" stop-color="#3ee4d5" stop-opacity=".2"/>
-    </linearGradient>
-    <radialGradient id="node-halo" cx="50%" cy="50%" r="70%">
-      <stop offset="0%" stop-color="#baff35" stop-opacity=".35"/>
-      <stop offset="100%" stop-color="#baff35" stop-opacity="0"/>
-    </radialGradient>
-    <pattern id="graph-grid" width="42" height="42" patternUnits="userSpaceOnUse">
-      <path d="M 42 0 L 0 0 0 42" fill="none" stroke="#3ee4d5" stroke-opacity=".07" stroke-width="1"/>
-    </pattern>
-    <filter id="graph-glow" x="-40%" y="-80%" width="180%" height="260%">
-      <feGaussianBlur stdDeviation="3.5" result="blur"/>
-      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>`;
-  const background = document.createElementNS("http://www.w3.org/2000/svg", "rect");
-  background.setAttribute("class", "graph-backplane");
-  background.setAttribute("width", "820");
-  background.setAttribute("height", "460");
-  background.setAttribute("fill", "url(#graph-grid)");
-  svg.append(defs, background);
-  edges.forEach((edge, index) => {
+  const marker = document.createElementNS("http://www.w3.org/2000/svg", "marker");
+  marker.setAttribute("id", "slbit-arrow");
+  marker.setAttribute("viewBox", "0 0 10 10");
+  marker.setAttribute("refX", "9"); marker.setAttribute("refY", "5");
+  marker.setAttribute("markerWidth", "5"); marker.setAttribute("markerHeight", "5");
+  marker.setAttribute("orient", "auto-start-reverse");
+  const arrow = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  arrow.setAttribute("d", "M 0 0 L 10 5 L 0 10 z");
+  arrow.setAttribute("fill", "#7c919f"); marker.append(arrow); defs.append(marker); svg.append(defs);
+  edges.forEach((edge) => {
     const from = positions.get(edge.from);
     const to = positions.get(edge.to);
     if (!from || !to) return;
-    const startX = from.x + 150;
+    const startX = from.x + 156;
     const startY = from.y + 26;
     const endX = to.x;
     const endY = to.y + 26;
     const curve = Math.max(44, Math.abs(endX - startX) * 0.42);
     const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-    path.setAttribute("class", "graph-edge");
+    path.setAttribute("class", `graph-edge${edge.from === selectedNode || edge.to === selectedNode ? " related" : ""}`);
+    path.setAttribute("marker-end", "url(#slbit-arrow)");
+    const edgeTitle = document.createElementNS("http://www.w3.org/2000/svg", "title");
+    edgeTitle.textContent = `${edge.from} → ${edge.to}: ${edge.kind || "recorded relationship"}`;
+    path.append(edgeTitle);
     path.setAttribute("d", `M ${startX} ${startY} C ${startX + curve} ${startY}, ${endX - curve} ${endY}, ${endX} ${endY}`);
     svg.append(path);
-    const pulse = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-    pulse.setAttribute("class", "graph-pulse");
-    pulse.setAttribute("r", "3.4");
-    const motion = document.createElementNS("http://www.w3.org/2000/svg", "animateMotion");
-    motion.setAttribute("dur", `${4.5 + (index % 4) * 0.4}s`);
-    motion.setAttribute("repeatCount", "indefinite");
-    motion.setAttribute("path", path.getAttribute("d"));
-    pulse.append(motion);
-    svg.append(pulse);
   });
   for (const node of nodes) {
     const position = positions.get(node.id);
@@ -784,14 +777,8 @@ function renderGraph(packet) {
       event.preventDefault();
       selectNode(true);
     });
-    const halo = document.createElementNS("http://www.w3.org/2000/svg", "ellipse");
-    halo.setAttribute("class", "node-halo");
-    halo.setAttribute("cx", "75");
-    halo.setAttribute("cy", "26");
-    halo.setAttribute("rx", "96");
-    halo.setAttribute("ry", "44");
     const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
-    rect.setAttribute("width", "150");
+    rect.setAttribute("width", "156");
     rect.setAttribute("height", "52");
     const kind = document.createElementNS("http://www.w3.org/2000/svg", "text");
     kind.setAttribute("x", "12");
@@ -802,9 +789,41 @@ function renderGraph(packet) {
     label.setAttribute("x", "12");
     label.setAttribute("y", "37");
     label.textContent = clip(node.label || node.id, 18);
-    group.append(halo, rect, kind, label);
+    const title = document.createElementNS("http://www.w3.org/2000/svg", "title");
+    title.textContent = `${node.kind || "Node"}: ${node.label || node.id}`;
+    group.append(title, rect, kind, label);
     svg.append(group);
   }
+  renderOutline(packet);
+  setRelationshipView(relationshipView);
+}
+
+function setRelationshipView(view) {
+  relationshipView = view;
+  el["semantic-graph"].toggleAttribute("hidden", view !== "graph");
+  el["semantic-outline"].hidden = view !== "list";
+  el["view-graph"].setAttribute("aria-pressed", String(view === "graph"));
+  el["view-list"].setAttribute("aria-pressed", String(view === "list"));
+}
+
+function renderOutline(packet) {
+  const edges = packet.semantic_graph.edges || [];
+  el["semantic-outline"].replaceChildren(...(packet.semantic_graph.nodes || []).map(node => {
+    const button = document.createElement("button"); button.type = "button";
+    button.setAttribute("aria-pressed", String(node.id === selectedNode));
+    button.setAttribute("aria-label", `${node.kind || "Node"}: ${node.label || node.id}`);
+    const kind = document.createElement("span"); kind.className = "node-kind"; kind.textContent = node.kind || "Node";
+    const label = document.createElement("span"); label.className = "node-label"; label.textContent = node.label || node.id;
+    const links = document.createElement("span"); links.className = "node-links";
+    const count = edges.filter(edge => edge.from === node.id || edge.to === node.id).length;
+    links.textContent = `${count} ${count === 1 ? "link" : "links"}`;
+    button.append(kind, label, links);
+    button.addEventListener("click", () => {
+      selectedNode = node.id; renderGraph(packet); renderInspector(packet);
+      el["semantic-outline"].querySelector('[aria-pressed="true"]')?.focus();
+    });
+    return button;
+  }));
 }
 
 function graphLevels(nodes, edges) {
@@ -830,6 +849,7 @@ function clip(value, max) {
 
 function renderInspector(packet) {
   const node = (packet.semantic_graph.nodes || []).find((item) => item.id === selectedNode);
+  setText("node-identity", node?.id || "No node identifier");
   setText("claim-kind", node ? String(node.kind).toUpperCase() : "CLAIM");
   setText("claim-title", node?.label || node?.id || packet.claim.id);
   setText("claim-subtitle", `${packet.claim.id} / ${packet.producer.name} ${packet.producer.version}`);
@@ -845,7 +865,7 @@ function renderInspector(packet) {
     button.setAttribute("aria-controls", "summary-text");
     button.setAttribute("aria-selected", String(selected));
     button.tabIndex = selected ? 0 : -1;
-    button.textContent = audience.toUpperCase();
+    button.textContent = audience === "llm_context" ? "LLM context" : audience.replaceAll("_", " ").replace(/^./, value => value.toUpperCase());
     button.addEventListener("click", () => {
       currentAudience = audience;
       renderInspector(packet);
@@ -890,6 +910,7 @@ function renderTimeline(packet) {
     const button = document.createElement("button");
     button.type = "button";
     button.className = index === 0 ? "active" : "";
+    button.setAttribute("aria-pressed", String(index === 0));
     const label = document.createElement("span");
     const component = document.createElement("b");
     const note = document.createElement("p");
@@ -898,8 +919,9 @@ function renderTimeline(packet) {
     note.textContent = round.note;
     button.append(label, component, note);
     button.addEventListener("click", () => {
-      el.timeline.querySelectorAll("button").forEach((item) => item.classList.remove("active"));
+      el.timeline.querySelectorAll("button").forEach((item) => { item.classList.remove("active"); item.setAttribute("aria-pressed", "false"); });
       button.classList.add("active");
+      button.setAttribute("aria-pressed", "true");
       const match = (packet.semantic_graph.nodes || []).find((node) => node.id === round.component || node.label === round.component);
       if (match) {
         selectedNode = match.id;
@@ -960,6 +982,10 @@ function renderPacket(packet, gates) {
   const ok = gates.every(([, gate]) => gate);
   setText("verify-state", ok ? "VERIFIED" : "REJECTED");
   el["verify-state"].style.color = ok ? "var(--acid)" : "var(--coral)";
+  el["packet-result"].dataset.state = ok ? "verified" : "rejected";
+  setText("packet-outcome", ok ? "Packet integrity verified" : "Packet integrity rejected");
+  setText("packet-result-detail", `${gates.filter(([, passed]) => passed).length} of ${gates.length} internal checks passed · ${packet.semantic_graph.nodes.length} recorded objects`);
+  el["export-markdown"].disabled = false; el["copy-llm"].disabled = false;
   renderGates(gates);
   renderGraph(packet);
   renderInspector(packet);
@@ -968,26 +994,51 @@ function renderPacket(packet, gates) {
   renderJson(packet);
 }
 
-async function loadPacket(packet, message = "Packet loaded") {
-  try {
-    const gates = await verifyPacket(packet);
-    renderPacket(packet, gates);
-    toast(message);
-  } catch (error) {
-    toast(`Packet rejected: ${error.message}`);
-  }
+function beginInput(label, sample = "") {
+  const revision = ++inputRevision;
+  currentPacket = null; currentJson = ""; selectedNode = ""; currentAudience = "";
+  el["export-markdown"].disabled = true; el["copy-llm"].disabled = true;
+  el["packet-result"].dataset.state = "checking";
+  setText("input-label", label); setText("packet-outcome", "Checking packet");
+  setText("packet-result-detail", "Recomputing packet commitments and inspecting structure.");
+  setText("verify-state", "CHECKING"); el["verify-state"].style.color = "var(--muted)";
+  for (const id of ["packet-id", "packet-digest", "transcript-digest", "graph-digest", "node-identity"]) setText(id, "—");
+  for (const id of ["semantic-graph", "semantic-outline", "gate-stack", "summary-tabs", "summary-text", "anchor-list", "timeline", "authority-strip", "ask-grid"]) el[id].replaceChildren();
+  setText("claim-title", "No object selected"); setText("claim-kind", "Claim"); setText("claim-subtitle", "Waiting for the current packet.");
+  setText("graph-count", "No current graph"); setText("round-count", "No current transcript");
+  setText("json-preview", ""); setText("json-size", "0 B");
+  setText("boundary-state", "Checking packet"); setText("boundary-detail", "Core proof identity and verification are separate from semantic interpretation.");
+  for (const name of Object.keys(samples)) document.getElementById(`sample-${name}`).setAttribute("aria-pressed", String(name === sample));
+  return revision;
+}
+
+function rejectInput(error, revision) {
+  if (revision !== inputRevision) return;
+  el["packet-result"].dataset.state = "rejected";
+  setText("packet-outcome", "Packet could not be inspected");
+  setText("packet-result-detail", `Import failed: ${error.message}`);
+  setText("verify-state", "REJECTED"); el["verify-state"].style.color = "var(--coral)";
+  setText("boundary-state", "No verified current packet");
+  toast("Packet import failed. Select a valid JSON packet or a published example.");
+}
+
+async function loadPacket(packet, revision) {
+  const gates = await verifyPacket(packet);
+  if (revision !== inputRevision) return;
+  renderPacket(packet, gates);
 }
 
 async function loadSample(name) {
-  selectedNode = "";
-  currentAudience = "";
-  const packet = await buildSample(name);
-  await loadPacket(packet, `${name.toUpperCase()} packet verified locally`);
+  const labels = { drone: "Drone perception", agent: "Agent trace", zkml: "ZKML classification", finance: "Financial audit" };
+  const revision = beginInput(`Included example · ${labels[name]}`, name);
+  try { await loadPacket(await buildSample(name), revision); }
+  catch (error) { rejectInput(error, revision); }
 }
 
 async function readFile(file) {
-  const text = await file.text();
-  await loadPacket(JSON.parse(text), `${file.name} loaded`);
+  const revision = beginInput(file.name);
+  try { await loadPacket(JSON.parse(await file.text()), revision); }
+  catch (error) { rejectInput(error, revision); }
 }
 
 function download(name, body, type = "text/plain") {
@@ -1001,6 +1052,10 @@ function download(name, body, type = "text/plain") {
 }
 
 function bind() {
+  document.getElementById("open-packet").addEventListener("click", () => el["packet-file"].click());
+  el["view-graph"].addEventListener("click", () => setRelationshipView("graph"));
+  el["view-list"].addEventListener("click", () => setRelationshipView("list"));
+  setRelationshipView(relationshipView);
   document.getElementById("sample-drone").addEventListener("click", () => loadSample("drone"));
   document.getElementById("sample-agent").addEventListener("click", () => loadSample("agent"));
   document.getElementById("sample-zkml").addEventListener("click", () => loadSample("zkml"));
@@ -1017,7 +1072,7 @@ function bind() {
     if (!currentPacket) return;
     const summary = currentPacket.summaries?.llm_context?.text || toMarkdown(currentPacket);
     await navigator.clipboard.writeText(summary);
-    toast("LLM context copied");
+    toast("Context copied");
   });
   window.addEventListener("dragenter", () => document.body.classList.add("dragging"));
   window.addEventListener("dragover", (event) => event.preventDefault());
