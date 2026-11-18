@@ -3,7 +3,7 @@ Signed qualification status
 The authoritative feed is
 `https://mfenx.com/.well-known/mfenx-qualification-status-v1.json`, with its
 detached `.json.sig` signature. Versioned snapshots and reproduction material
-are published under `/evidence/qualification-status-v1/sequence-7/`.
+are published under `/evidence/qualification-status-v1/sequence-8/`.
 The signature authenticates the release authority's qualification statement.
 It does not replace execution-proof verification or operator authorization.
 
@@ -91,8 +91,8 @@ set -euo pipefail
 umask 077
 mkdir qualification-download
 cd qualification-download
-base=https://mfenx.com/gate/downloads/qualification/sequence-7
-for file in qualification-kit-v1-sequence-7.tar.gz SHA256SUMS SHA256SUMS.sig publisher.pem; do
+base=https://mfenx.com/gate/downloads/qualification/sequence-8
+for file in qualification-kit-v1-sequence-8.tar.gz SHA256SUMS SHA256SUMS.sig publisher.pem; do
   curl --fail --location --proto '=https' --proto-redir '=https' "$base/$file" --output "$file"
 done
 test "$(openssl pkey -pubin -in publisher.pem -outform DER | sha256sum | cut -d' ' -f1)" = c11c70a4a29721aec1df7322a5dfae328ff4a60ebed110570cbd27279bca12a2
@@ -100,7 +100,7 @@ test "$(openssl pkey -pubin -in publisher.pem -outform DER | sha256sum | cut -d'
 openssl pkeyutl -verify -pubin -inkey publisher.pem -rawin -in checksum-message -sigfile SHA256SUMS.sig
 sha256sum --check SHA256SUMS
 mkdir kit
-python3.13 -c 'import tarfile; t=tarfile.open("qualification-kit-v1-sequence-7.tar.gz"); t.extractall("kit", filter="data")'
+python3.13 -c 'import tarfile; t=tarfile.open("qualification-kit-v1-sequence-8.tar.gz"); t.extractall("kit", filter="data")'
 cd kit
 { printf 'MFENX-SFCS-RELEASE-CHECKSUMS-V1\n'; cat SHA256SUMS; } > checksum-message
 openssl pkeyutl -verify -pubin -inkey ../publisher.pem -rawin -in checksum-message -sigfile SHA256SUMS.sig
@@ -112,7 +112,7 @@ On the qualified Linux x86_64, glibc 2.39-or-newer, CPython 3.13 platform:
 ```bash
 python3.13 install.py \
   --expected-publisher-sha256 sha256:c11c70a4a29721aec1df7322a5dfae328ff4a60ebed110570cbd27279bca12a2 \
-  --minimum-sequence 7 \
+  --minimum-sequence 8 \
   --output /protected/new-versioned-qualification-installation \
   --state-directory /protected/persistent-qualification-state
 ```
@@ -251,3 +251,12 @@ the implemented parts of the second and third. The remaining conditions are
 not marked complete by a successful installation or project-authored test.
 
 Status sequence 6 preserves the accepted proof and runtime identities while combining the external-ONNX distribution qualification with its CPU runtime entry. Sequence 5 listed two entries with the same deployment selector; SDK 1.2.0 correctly denied that ambiguous selection. Operators must install sequence 6 or later before activating this profile. Existing packages remain byte-identical; refresh their bundled status from the authenticated current feed and retain monotonic state.
+
+Status client compatibility
+
+Sequence 8 marks Gate 1.1.4 and 1.2.0 combinations as historical references.
+Those clients reject the newer status metadata. Upgrade the software to Gate
+1.3.1 before installing the current status into protected monotonic state.
+Receipt v1 verification and the bytes of retained packages and snapshots are
+unchanged. Runtime 0.6.0 embeds snapshot 7; refresh to the current signed
+snapshot before activation. Delivery and qualification counters are separate.

@@ -50,13 +50,15 @@
       "version": "0.5.3"
     },
     {
-      "id": "gate-supported-1.1.4",
+      "id": "gate-retained-1.1.4",
+      "scope": "Historical distribution. Current status-bound activation requires Gate 1.3.1.",
       "sha256": "sha256:d0bb9bb9936d6ee9adce29402ae02e81d47e6064f03d4fa4b0dff9fb74188970",
       "url": "https://mfenx.com/gate/downloads/mfenx_gate-1.1.4-py3-none-any.whl",
       "version": "1.1.4"
     },
     {
-      "id": "gate-supported-1.2.0",
+      "id": "gate-retained-1.2.0",
+      "scope": "Historical distribution. Current status-bound activation requires Gate 1.3.1.",
       "sha256": "sha256:685d0d3a886e346be5bfec37001392e53e9420279ccfc8841854317ec681d768",
       "url": "https://mfenx.com/gate/downloads/mfenx_gate-1.2.0-py3-none-any.whl",
       "version": "1.2.0"
@@ -71,6 +73,7 @@
   ],
   "deployment_combinations": [
     {
+      "current_status_client_supported": false,
       "distribution": "mfenx/onnx-external-to-inline/v1",
       "id": "current-cpu-fp32/v1",
       "maximum_materialized_bytes": 67108864,
@@ -81,12 +84,13 @@
       "proof_profile": "onnx-fp32-evaluation/v1",
       "python": "3.13",
       "runtime": "onnx-cpu-owned-bytes/v1",
-      "scope": "Signed source inventory, sealed ranges, exact Receipt v1 derivative and required model proof. Materialization, not lazy arbitrary checkpoint serving.",
+      "scope": "Signed source inventory, sealed ranges, exact Receipt v1 derivative and required model proof. Materialization, not lazy arbitrary checkpoint serving. Current signed-status metadata requires upgrading to Gate 1.3.1; earlier clients retain their original status and receipt semantics.",
       "sdk": "1.2.0",
-      "status": "project-qualified",
+      "status": "qualified-historical-reference",
       "threat_model": "Trusted kernel, process, dynamic libraries, operator policy, state and clock."
     },
     {
+      "current_status_client_supported": false,
       "id": "current-cpu-int8/v3",
       "onnxruntime": "1.32.0",
       "owner_enrollment": "mfenx/customer-authority-enrollment/v2",
@@ -95,8 +99,9 @@
       "proof_profile": "onnx-int8-precise-evaluation/v2",
       "python": "3.13",
       "runtime": "onnx-cpu-quantized-owned-bytes/v3",
+      "scope": "Retained CPU runtime qualification. Current signed-status metadata requires upgrading to Gate 1.3.1; earlier clients retain their original status and receipt semantics.",
       "sdk": "1.2.0",
-      "status": "project-qualified",
+      "status": "qualified-historical-reference",
       "threat_model": "Trusted kernel, process, dynamic libraries, operator policy, state and clock."
     },
     {
@@ -126,6 +131,7 @@
       "status": "not-qualified"
     },
     {
+      "current_status_client_supported": false,
       "id": "current-cpu-fp32/v1-gate-1.1.4",
       "onnxruntime": "1.32.0",
       "owner_enrollment": "mfenx/customer-authority-enrollment/v2",
@@ -134,11 +140,13 @@
       "proof_profile": "onnx-fp32-evaluation/v1",
       "python": "3.13",
       "runtime": "onnx-cpu-owned-bytes/v1",
+      "scope": "Retained CPU runtime qualification. Current signed-status metadata requires upgrading to Gate 1.3.1; earlier clients retain their original status and receipt semantics.",
       "sdk": "1.1.4",
-      "status": "project-qualified",
+      "status": "qualified-historical-reference",
       "threat_model": "Trusted kernel, process, dynamic libraries, operator policy, state and clock."
     },
     {
+      "current_status_client_supported": false,
       "id": "current-cpu-int8/v3-gate-1.1.4",
       "onnxruntime": "1.32.0",
       "owner_enrollment": "mfenx/customer-authority-enrollment/v2",
@@ -147,8 +155,9 @@
       "proof_profile": "onnx-int8-precise-evaluation/v2",
       "python": "3.13",
       "runtime": "onnx-cpu-quantized-owned-bytes/v3",
+      "scope": "Retained CPU runtime qualification. Current signed-status metadata requires upgrading to Gate 1.3.1; earlier clients retain their original status and receipt semantics.",
       "sdk": "1.1.4",
-      "status": "project-qualified",
+      "status": "qualified-historical-reference",
       "threat_model": "Trusted kernel, process, dynamic libraries, operator policy, state and clock."
     },
     {
@@ -280,11 +289,6 @@
       "sha256": "sha256:27e8a6c7f7ec84b537a4558786f9d699f4b01da10f2e223e1b0bc0ba3ae82a71"
     },
     {
-      "bytes": 694,
-      "path": "project-tests.json",
-      "sha256": "sha256:1c13ba1f5150f0d40018b80cb8b9c61b423400ab7064bbd70a13a3824c051efe"
-    },
-    {
       "bytes": 8260,
       "path": "qualify_bundle_composition.py",
       "sha256": "sha256:adc19df006e68eb0afca5350ea3662038235c7ad9cb9a49f991c787186071660"
@@ -325,27 +329,32 @@
       "sha256": "sha256:8eb33ad8c1db56f22da75e1f6b999bfcd155f524e02c557d53a6a5fcbef8f792"
     },
     {
-      "bytes": 14462,
+      "bytes": 193,
+      "path": "private-workload/azure-cleanup-verified.json",
+      "sha256": "sha256:9c50d78ee0704f6e9b128ce8bc3c1a4b4cc1e91f582434b82706e8fe0c05cbbc"
+    },
+    {
+      "bytes": 14950,
       "path": "operator-procedure.md",
-      "sha256": "sha256:876a8449898edae49d0c97b25e9f868ac1cfa84fa97b11629a00b2115210e0a3"
+      "sha256": "sha256:4cebafbccaf35233f3c48da78fdf43bb97160e389d3ea3ef97c849d132c8f3fb"
     },
     {
       "bytes": 64,
       "path": "operator-procedure.md.sig",
-      "sha256": "sha256:4351b098bba0fcb6f1788cacee9ba2faf2ceddb4790b382096997a969dc6af03"
+      "sha256": "sha256:2dbe0af7c9058127cebaff22f50ea516436b7d5cf140f83983a3ef8e1d824685"
     },
     {
-      "bytes": 193,
-      "path": "private-workload/azure-cleanup-verified.json",
-      "sha256": "sha256:9c50d78ee0704f6e9b128ce8bc3c1a4b4cc1e91f582434b82706e8fe0c05cbbc"
+      "bytes": 764,
+      "path": "project-tests.json",
+      "sha256": "sha256:ab11c6e10c767cc6f917f6d917911ec9cb475f4597851ebaa03553b7f06feacd"
     }
   ],
-  "expires_at": "2026-11-25T03:39:27Z",
+  "expires_at": "2026-11-25T03:56:17Z",
   "external_validation": {
     "evidence": [],
     "status": "not-required"
   },
-  "issued_at": "2026-11-18T03:39:27Z",
+  "issued_at": "2026-11-18T03:56:17Z",
   "limitations": [
     "Current proof-profile authorization does not activate serving. Customer release, policy and retained-model loading checks remain mandatory.",
     "The ONNX relations have published size, shape, operation and batch limits. Correct execution is distinct from dataset adequacy or general model safety.",
@@ -472,10 +481,15 @@
       "id": "power-house-registry-0.4.1-sfcs-risc0",
       "remaining_assurance": "Unchanged generic PHA, Rootprint and deterministic replay semantics; use the approved patched native build for current execution evidence.",
       "status": "superseded-for-proof-authorization"
+    },
+    {
+      "id": "gate-status-clients-1.1.4-and-1.2.0",
+      "remaining_assurance": "Receipt v1, generic identities and previously qualified runtime evidence retain their original meaning. These clients reject newer status metadata and must be upgraded before consuming the current status. Retained packages and snapshots are unchanged.",
+      "status": "upgrade-required-for-current-status-authorization"
     }
   ],
   "schema": "mfenx/qualification-status/v1",
-  "sequence": 7,
+  "sequence": 8,
   "verifiers": [
     {
       "backend": "risc0-3.1.0-circuits-4.1.0",

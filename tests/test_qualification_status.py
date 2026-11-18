@@ -30,13 +30,13 @@ class QualificationPublication(unittest.TestCase):
             root=Path(temporary)
             shutil.copytree(ROOT/'evidence/qualification-status-v1',root/'evidence/qualification-status-v1')
             shutil.copytree(ROOT/'.well-known',root/'.well-known')
-            manifest=root/'evidence/qualification-status-v1/sequence-7/status.json';raw=manifest.read_bytes()
+            manifest=root/'evidence/qualification-status-v1/sequence-8/status.json';raw=manifest.read_bytes()
             manifest.write_bytes(raw+b' ')
             with self.assertRaises(subprocess.CalledProcessError):authenticate(root)
             manifest.write_bytes(raw);(root/'.well-known/mfenx-qualification-status-v1.json').write_bytes(raw+b' ')
             with self.assertRaises(ValueError):authenticate(root)
             (root/'.well-known/mfenx-qualification-status-v1.json').write_bytes(raw)
-            source=root/'evidence/qualification-status-v1/sequence-7/benchmark_bundle_admission.py'
+            source=root/'evidence/qualification-status-v1/sequence-8/benchmark_bundle_admission.py'
             source.write_bytes(source.read_bytes()+b'\n')
             with self.assertRaisesRegex(ValueError,'reproduction source'):authenticate(root)
             source.write_bytes(source.read_bytes()[:-1])
@@ -59,12 +59,12 @@ class QualificationPublication(unittest.TestCase):
             root=Path(temporary)
             for source in ['evidence/qualification-status-v1','.well-known','docs/qualification/errata-20261117']:
                 shutil.copytree(ROOT/source,root/source)
-            report=root/'evidence/qualification-status-v1/sequence-7/composition-observation.json'
+            report=root/'evidence/qualification-status-v1/sequence-8/composition-observation.json'
             report.write_bytes(report.read_bytes()+b' ')
             with self.assertRaises(subprocess.CalledProcessError):authenticate(root)
 
     def test_kit_inventory_signature_and_snapshot_binding(self):
-        packet=ROOT/'gate/downloads/qualification/sequence-7'
+        packet=ROOT/'gate/downloads/qualification/sequence-8'
         sums=(packet/'SHA256SUMS').read_bytes();expected,name=sums.decode().strip().split('  ',1)
         self.assertEqual(hashlib.sha256((packet/name).read_bytes()).hexdigest(),expected)
         with tempfile.TemporaryDirectory() as temporary:
@@ -76,15 +76,15 @@ class QualificationPublication(unittest.TestCase):
             for line in inventory.decode().splitlines():
                 expected,name=line.split('  ',1);self.assertEqual(hashlib.sha256((kit/name).read_bytes()).hexdigest(),expected)
             for name in ['status.json','status.sig','publisher.pem']:
-                self.assertEqual((kit/'qualification'/name).read_bytes(),(ROOT/'evidence/qualification-status-v1/sequence-7'/name).read_bytes())
+                self.assertEqual((kit/'qualification'/name).read_bytes(),(ROOT/'evidence/qualification-status-v1/sequence-8'/name).read_bytes())
 
     @unittest.skipUnless(os.environ.get('MFENX_QUALIFICATION_NATIVE'),'requires pinned native executable and CPython 3.13')
     def test_actual_fresh_install_acceptance_and_rejection(self):
         import sys
         with tempfile.TemporaryDirectory(prefix='mfenx-qualification-') as temporary:
             root=Path(temporary);kit=root/'kit';kit.mkdir()
-            with tarfile.open(ROOT/'gate/downloads/qualification/sequence-7/qualification-kit-v1-sequence-7.tar.gz') as archive:archive.extractall(kit,filter='data')
-            args=[sys.executable,str(kit/'install.py'),'--expected-publisher-sha256','sha256:'+PIN,'--minimum-sequence','7','--output',str(root/'installed'),'--state-directory',str(root/'state'),'--verifier',os.environ['MFENX_QUALIFICATION_NATIVE']]
+            with tarfile.open(ROOT/'gate/downloads/qualification/sequence-8/qualification-kit-v1-sequence-8.tar.gz') as archive:archive.extractall(kit,filter='data')
+            args=[sys.executable,str(kit/'install.py'),'--expected-publisher-sha256','sha256:'+PIN,'--minimum-sequence','8','--output',str(root/'installed'),'--state-directory',str(root/'state'),'--verifier',os.environ['MFENX_QUALIFICATION_NATIVE']]
             result=subprocess.run(args,capture_output=True,text=True,timeout=240)
             self.assertEqual(result.returncode,0,result.stdout+result.stderr)
             observed=json.loads(result.stdout)
