@@ -37,3 +37,4 @@ https://mfenx.com/tweek/verify/
 https://mfenx.com/verify/
 https://mfenx.com/docs/admission/azure/
 https://mfenx.com/docs/admission/proofs/
+https://mfenx.com/lightsout/engine-notes.html

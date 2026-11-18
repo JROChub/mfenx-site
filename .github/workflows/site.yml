@@ -45,6 +45,9 @@ jobs:
           --bundle-root public/lightsout/current-release
           --javascript public/lightsout/lightsout.js
 
+      - name: Authenticate the current Lights Out engine and reject inconsistent records
+        run: node --test tests/test_lightsout_engine.mjs
+
       - name: Test deterministic QQfenx performance validation
         run: python3 -m unittest -v tests.test_qqfenx_performance
 
@@ -121,6 +124,9 @@ jobs:
 
       - name: Exercise the production payload in Chromium
         run: .site-test-venv/bin/python tests/browser_smoke.py --root public
+
+      - name: Exercise Lights Out engine evidence and measurement controls
+        run: .site-test-venv/bin/python tests/browser_lightsout_engine.py --root public
 
       - name: Exercise Tweek timestamp CSP, retries, and proof downloads
         run: .site-test-venv/bin/python tests/browser_tweek_timestamps.py --root public

@@ -1,0 +1,61 @@
+{
+  "artifacts": {
+    "chain.json": {
+      "sha256": "4ae846f1f147eef8b6e3e8f872925ee126180440845e88d323d9d214e3c3e3d1",
+      "size_bytes": 26130
+    },
+    "checks.json": {
+      "sha256": "a685336848d8046b10de96ed799b91f86d7127d8fe82d67bda31e136a97d65c1",
+      "size_bytes": 10840
+    },
+    "ntt.json": {
+      "sha256": "64f4b607b4d850e858661867a1c53b0a93de0c437fc9d56151a23ab6963583d4",
+      "size_bytes": 18838
+    },
+    "optimized.image.json": {
+      "sha256": "f9e8c7ce5794fdba652889b056cf18db4040c4aa4379b952264705295aa3bd01",
+      "size_bytes": 2954
+    },
+    "original.image.json": {
+      "sha256": "1e591b4fb94b1c9975d08a7047a32b04a59557ba956bc496fad0f976306d48a0",
+      "size_bytes": 3001
+    },
+    "rewrite.json": {
+      "sha256": "93029a04838fed1deb6204594ba7ceb029d198c96d56bd6840626b07f7c5139f",
+      "size_bytes": 1421
+    },
+    "source-program.json": {
+      "sha256": "945b8d33b67841b96999a8fb1a4da5298a3c15fdb7595ebf2b80e4415e4de084",
+      "size_bytes": 531
+    }
+  },
+  "host": {
+    "cpu": "Intel Core i5-2500S, 2.70 GHz",
+    "gpu_scope": "Separate physical OpenGL correctness and customer CLI checks; chain and transform timings are CPU measurements",
+    "physical_gpu": "AMD Radeon Whistler/TURKS; 512 MiB; OpenGL 4.6 Mesa"
+  },
+  "measurement": {
+    "baseline_chain": "Retained previous replay and storage implementations, with the same program images; optimized graph already available for a controlled comparison",
+    "baseline_transform": "Previous direct independent transform checker",
+    "chain": "1024-dimensional ordered three-matrix I32 chain; five samples after one warm-up per program and lane count; same final dense and exponent commitments",
+    "memory": "Resource-certificate managed byte bound; excludes operating-system, driver and process RSS.",
+    "timing": "Single-host wall-clock measurements, not hardware-independent bounds; accepted chain timing includes image validation, execution, durable publication and complete replay. Compilation and source relation validation precede timing.",
+    "transform": "Three samples per power-of-two length; all requested output elements checked; old and new overlapping output commitments identical"
+  },
+  "power_house_revision": "32feafbb998d90ee7aead03d14b4f9aabb141ed4",
+  "schema": "mfenx.lightsout.engine-release/v1",
+  "software_version": "0.1.9",
+  "source_file_sha256": {
+    "crates/rarecomp-mfenx-check/src/lib.rs": "2a3c3819f04a27bfc8e986abf5fb4cb0d91556f93b6117241fa3ab60267b913c",
+    "crates/rarecomp-mfenx-qqfenx-local/src/execution.rs": "53c1e2f2486f49f6d9dea361cce49368172795fdec95aead0ba246b840f6727b",
+    "crates/rarecomp-mfenx-qqfenx-local/src/optimization.rs": "a01f67948013757ce42427cfddcfdc1ad3f059db7834beb84173abaf729a181f",
+    "tools/lightsout-acceptance.py": "2c0715f67f84e795da5ab9884ebc54953b1907c7df5d1b7c87e50c3df62385f9"
+  },
+  "source_revision": "c8f6183b12bbe0d99277dd92ac4ecc7e977ef37a",
+  "source_tree": "d2ba3da11454890c912a07e9f8dfd5340eccea5d",
+  "verification": {
+    "browser": "Publication authentication, structural ordered-product equivalence over Z/(2^32), sample populations and retained commitment consistency. No native execution or BLAKE3 image digest recomputation.",
+    "native": "Complete compiled-program replay and source-binding verification exercised by the retained customer acceptance run; six physical GPU tests executed separately",
+    "publication": "OpenSSH Ed25519 publisher signature, namespace mfenx-release; SHA-256 attachment closure"
+  }
+}

@@ -23,7 +23,7 @@ from playwright.sync_api import expect, sync_playwright
 ROUTES = (
     "/", "/gate/", "/verify/", "/pricing/", "/docs/", "/docs/runtime/", "/docs/qualification/",
     "/enterprise/", "/docs/admission/", "/docs/admission/encrypted/", "/docs/admission/measured/", "/docs/admission/azure/", "/docs/admission/azure/gpu/", "/docs/admission/azure/gpu/workload/", "/docs/admission/proofs/", "/evidence/", "/evidence/public-models/", "/evidence/behavioral/", "/compute/", "/company/", "/power-house/",
-    "/lightsout/", "/lightsout/commercial-licensing.html",
+    "/lightsout/", "/lightsout/commercial-licensing.html", "/lightsout/engine-notes.html",
     "/terms/", "/privacy/", "/refunds/", "/support/",
     "/gate/account/", "/gate/checkout/", "/gate/license/",
     "/gate/payment/", "/gate/payment/billing/",

@@ -1,8 +1,12 @@
 # Lights Out technical releases
 
-## Forthcoming private product release v0.1.7
+## Lights Out software v0.1.9
 
-The next Lights Out product release extends the native scientific engine with dependency-free C11 plans for batched, power-of-two complex FP64 transforms. Immutable plans retain canonical bit-reversal and twiddle tables; forward and inverse execution supports padded batches, exact in-place operation, and allocation-free submission through the persistent worker pool.
+Lights Out 0.1.9 adds source-bound exact I32 matrix-chain compilation, contiguous full-ring replay and Linux reuse of identical durable content objects. Retained rewrite records identify both programs and their work/storage counts. Existing Local and QQfenx image/result schemas and arithmetic policies remain unchanged.
+
+The scalar independent checker uses a separately written DIF transform and validates artifacts before direct-call replay. Matrix/tensor placement estimates derive the contracted extent from the producer type. The engineering publication retains source identity, complete native timing populations, source-substitution rejection and physical-GPU checks under `evidence/engine-v0.1.9/`.
+
+The scientific runtime retains dependency-free C11 plans for batched, power-of-two complex FP64 transforms. Immutable plans retain canonical bit-reversal and twiddle tables; forward and inverse execution supports padded batches, exact in-place operation, and allocation-free submission through the persistent worker pool.
 
 Fast execution dispatches scalar, SSE2, AVX, or AVX2 + FMA butterfly kernels according to the resolved host backend. The reproducible policy retains one fixed non-contracting arithmetic order and canonical floating-point environment across supported backends and lane counts.
 

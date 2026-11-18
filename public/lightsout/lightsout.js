@@ -251,14 +251,40 @@ async function verifySshSignature(message, armoredSignature, publicKeyBytes, nam
   assert(await crypto.subtle.verify({ name: "Ed25519" }, key, parsed.signature, signedData), "scientific evidence SSH signature rejected");
 }
 
-async function fetchBytes(path, maxBytes = 4 * 1024 * 1024) {
-  const response = await fetch(path, { cache: "no-store", credentials: "same-origin" });
-  assert(response.ok, path + " returned HTTP " + response.status);
-  const length = Number(response.headers.get("content-length"));
-  assert(!Number.isFinite(length) || length <= maxBytes, path + " exceeds the selected byte limit");
-  const bytes = new Uint8Array(await response.arrayBuffer());
-  assert(bytes.byteLength <= maxBytes, path + " exceeds the selected byte limit");
-  return bytes;
+async function fetchBytes(path, maxBytes = 4 * 1024 * 1024, timeoutMs = 15000) {
+  assert(Number.isSafeInteger(maxBytes) && maxBytes >= 0 && maxBytes <= 16 * 1024 * 1024, "invalid evidence byte limit");
+  assert(Number.isSafeInteger(timeoutMs) && timeoutMs > 0 && timeoutMs <= 60000, "invalid evidence timeout");
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const response = await fetch(path, { cache: "no-store", credentials: "same-origin", signal: controller.signal });
+    assert(response.ok, path + " returned HTTP " + response.status);
+    const declaredLength = response.headers.get("content-length");
+    assert(declaredLength === null || (/^[0-9]+$/.test(declaredLength) && Number(declaredLength) <= maxBytes), path + " exceeds the selected byte limit");
+    assert(response.body, path + " has no readable body");
+    const reader = response.body.getReader();
+    let buffer = new Uint8Array(Math.min(maxBytes, 65536));
+    let length = 0;
+    try {
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        const nextLength = length + value.byteLength;
+        assert(nextLength <= maxBytes, path + " exceeds the selected byte limit");
+        if (nextLength > buffer.byteLength) {
+          const grown = new Uint8Array(Math.min(maxBytes, Math.max(nextLength, buffer.byteLength * 2)));
+          grown.set(buffer.subarray(0, length));
+          buffer = grown;
+        }
+        buffer.set(value, length);
+        length = nextLength;
+      }
+    } finally { reader.releaseLock(); }
+    return buffer.slice(0, length);
+  } catch (error) {
+    controller.abort();
+    throw error;
+  } finally { clearTimeout(timer); }
 }
 
 function parseManifest(bytes, label, expectedEntries) {
