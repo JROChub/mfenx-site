@@ -1,0 +1,344 @@
+{
+  "acceptance_tool_sha256": "2c0715f67f84e795da5ab9884ebc54953b1907c7df5d1b7c87e50c3df62385f9",
+  "acceptance_tool_tests": 35,
+  "binary_sha256": {
+    "julian": "c400b49d52a4b4247fd27d379e16d4948d36b17a685e0b12fb9ce88b729c9cb3",
+    "mfenx-contract-v1-verifier": "742e9bf9039acf6ad81ab47b63214dbc02b548045d60f65541cdfbacab83c127",
+    "mfenx-hpc-bench": "598c20456b463eda247fe5dd3138ad90b7b914bb5e7d0fe862924c66da782f45",
+    "mfenx-local": "835f23abda4e803d37be4d206106a175fc9b08786890e8ecfe5df92427a64696",
+    "mfenx-opengl-graph-test": "246ed39cf6df8072698110441a83383fe15a86ee587c9c41cd72f64d56e5ba65",
+    "mfenx-opengl-test": "9c891c6b0b0ea7d038435450c7d3cb9ab7c1e904030dff97c2bde7bb524bddc5",
+    "mfenx-qqfenx-local": "58a539db7079ff9819f19e8e10225cdfa89c955b7b82d7f926b81e0e234402f6",
+    "mfenx-qqfenx-verifier": "b9f2d64d3b942d5cc0b64101539a1cf557882c9ddb01d335a1f5e15de3411df1"
+  },
+  "customer_binary_build": "Assembled Linux release package; optimized Rust and native OpenGL binaries",
+  "customer_cli": [
+    {
+      "exit_code": 0,
+      "expected": "success",
+      "log_sha256": "56b2479866f61088f256447802a26aa995a86c871b7ccc3ee0bd5ffef0f6204d",
+      "name": "mfenx-local-help",
+      "status": "PASS"
+    },
+    {
+      "exit_code": 0,
+      "expected": "success",
+      "log_sha256": "d139475dc167a475c4ad5e272c2fbcb9e49339fedeb1685aeae6a8b88fba8208",
+      "name": "mfenx-contract-v1-verifier-help",
+      "status": "PASS"
+    },
+    {
+      "exit_code": 0,
+      "expected": "success",
+      "log_sha256": "b099dedca6b5a82fe8c1ae2ff20cdbd1ccb9798a92c628b488dd739d3e036cdb",
+      "name": "mfenx-qqfenx-local-help",
+      "status": "PASS"
+    },
+    {
+      "exit_code": 0,
+      "expected": "success",
+      "log_sha256": "4fa597d57c0ade8b87dc85625470f5d8e15e02ac3a31edc5f08320ea45dd2150",
+      "name": "mfenx-qqfenx-verifier-help",
+      "status": "PASS"
+    },
+    {
+      "exit_code": 0,
+      "expected": "success",
+      "log_sha256": "f5663f35643650103c0bb338fb735780afcfca6cffde24c383c7251372a18f7c",
+      "name": "local-create-left",
+      "status": "PASS"
+    },
+    {
+      "exit_code": 0,
+      "expected": "success",
+      "log_sha256": "e0c62ab8eca2c8d13887534ef4a4fbdb51eaf701439ebc6443de4bf8dddf895e",
+      "name": "local-create-right",
+      "status": "PASS"
+    },
+    {
+      "exit_code": 0,
+      "expected": "success",
+      "log_sha256": "10c6aa5158fc09d1aa88a277b43fa86612c16585901885265025e9ffa3c284b4",
+      "name": "local-compile",
+      "status": "PASS"
+    },
+    {
+      "exit_code": 0,
+      "expected": "success",
+      "log_sha256": "2b314b4667a94afc4d52c167408e83e62ec86104fd960bc61357e73edb0bf215",
+      "name": "local-execute",
+      "status": "PASS"
+    },
+    {
+      "exit_code": 0,
+      "expected": "success",
+      "log_sha256": "1de99d0a673c5cd7c674c990d5dba1316c0dbaa6b81ef5e39a44d6f4bfca2429",
+      "name": "local-replay",
+      "status": "PASS"
+    },
+    {
+      "exit_code": 0,
+      "expected": "success",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "local-independent-replay",
+      "status": "PASS"
+    },
+    {
+      "exit_code": 1,
+      "expected": "rejection",
+      "log_sha256": "0b21109dabdcb4865a0af4a347451a88b7313d7b2d4e0955e3472687c22fe94c",
+      "name": "local-refuse-clobber",
+      "status": "PASS"
+    },
+    {
+      "exit_code": 0,
+      "expected": "success",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "qqfenx-execute",
+      "status": "PASS"
+    },
+    {
+      "exit_code": 0,
+      "expected": "success",
+      "log_sha256": "87fd1febc83e9f2c3e84cefd7bec682e4d468796d1be07e131db9bbad2e2936a",
+      "name": "qqfenx-replay",
+      "status": "PASS"
+    },
+    {
+      "exit_code": 0,
+      "expected": "success",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "qqfenx-independent-replay",
+      "status": "PASS"
+    },
+    {
+      "exit_code": 1,
+      "expected": "rejection",
+      "log_sha256": "fca877a49c14085b5b2d130811e75bef9fb1349f426f7a31fd6df225cc6e7984",
+      "name": "qqfenx-refuse-clobber",
+      "status": "PASS"
+    },
+    {
+      "exit_code": 1,
+      "expected": "rejection",
+      "log_sha256": "5d9db2a7eec7880d44bb71fe8b969804f784aa1bfb7c19169f59d5c651e7c8cb",
+      "name": "qqfenx-reject-image-tamper",
+      "status": "PASS"
+    },
+    {
+      "exit_code": 1,
+      "expected": "rejection",
+      "log_sha256": "b9e8e4cde68554b698503e856a011c05e1070704603973fb031ec91954176160",
+      "name": "qqfenx-reject-result-tamper",
+      "status": "PASS"
+    },
+    {
+      "exit_code": 0,
+      "expected": "success",
+      "log_sha256": "d032168c9721414a6e243093603e0d2c1e5d8008f464f9048888396d2158693b",
+      "name": "scientific-help",
+      "status": "PASS"
+    },
+    {
+      "exit_code": 0,
+      "expected": "success",
+      "log_sha256": "3f64a0b28c76005ccf9ac881c0781f6de9f0fb91534cc2a57328830440bfa9cb",
+      "name": "scientific-fast",
+      "status": "PASS"
+    },
+    {
+      "exit_code": 0,
+      "expected": "success",
+      "log_sha256": "7a936c49b936e9635adca21a069c951342acfcc68536bb9267cb7a92c641be8e",
+      "name": "scientific-reproducible",
+      "status": "PASS"
+    },
+    {
+      "exit_code": 0,
+      "expected": "success",
+      "log_sha256": "0b1fb889eb953a1c7b535deed8268fb20f527f76bba46a9870d6f561b2d0208b",
+      "name": "opengl-cli-help",
+      "status": "PASS"
+    },
+    {
+      "exit_code": 0,
+      "expected": "success",
+      "log_sha256": "f333d898e9d3334e7d41e8038e81866b944f8cb19dfa6ea5e04a0a793b3093ef",
+      "name": "opengl-native-rejection",
+      "status": "PASS"
+    },
+    {
+      "exit_code": 0,
+      "expected": "success",
+      "log_sha256": "759b43158a96b8e7495ba931cdcd3b8a33602a0220e972dbeb6a30b6ce80e24d",
+      "name": "opengl-graph-rejection",
+      "status": "PASS"
+    },
+    {
+      "exit_code": 0,
+      "expected": "success",
+      "log_sha256": "2552f349a1280723026ca0214b5da13102bbfbcf2e0b3870ac7c7aa221e9d3c9",
+      "name": "opengl-canary",
+      "status": "PASS"
+    },
+    {
+      "exit_code": 0,
+      "expected": "success",
+      "log_sha256": "14f918d16b494e5e8ab3501252b11f0701cb0908d422760497b65fff99ae067b",
+      "name": "opengl-graph-canary",
+      "status": "PASS"
+    },
+    {
+      "exit_code": 0,
+      "expected": "success",
+      "log_sha256": "d89aa620c5b9a13c1f891bab1bd81b91301b2304b695b4244515cb8d56bc416d",
+      "name": "opengl-graph-corpus",
+      "status": "PASS"
+    },
+    {
+      "exit_code": 0,
+      "expected": "success",
+      "log_sha256": "1f0eacddd0b8d24846c15fe8e1ef94433ac255627c242e16b41928ba02014a50",
+      "name": "opengl-compile",
+      "status": "PASS"
+    },
+    {
+      "exit_code": 0,
+      "expected": "success",
+      "log_sha256": "c8ecc8b42ac76036fc19b429c44862ad13a197aae9b76ed3d182e9dc16d1b685",
+      "name": "opengl-resident-chain",
+      "status": "PASS"
+    },
+    {
+      "exit_code": 0,
+      "expected": "success",
+      "log_sha256": "f9f5f481fd18e869fee76ca75fd0be799a816b211dcb54a32136fc008f7c481f",
+      "name": "opengl-independent-replay",
+      "status": "PASS"
+    },
+    {
+      "exit_code": 1,
+      "expected": "rejection",
+      "log_sha256": "a237173ed440e474148c5d16c7b4a1c0bb62d7ba92c0931f0891924defd0c415",
+      "name": "opengl-refuse-clobber",
+      "status": "PASS"
+    },
+    {
+      "exit_code": 1,
+      "expected": "rejection",
+      "log_sha256": "bcffef331065d51d0b609d8c3d26b2419513f04cd4d9339eb58090ffa0699cc8",
+      "name": "opengl-reject-tamper",
+      "status": "PASS"
+    },
+    {
+      "exit_code": 0,
+      "expected": "success",
+      "log_sha256": "2c075292c7822e316e000c13185e2639f1a3cca60397236dd65dba211ba6d488",
+      "name": "optimization-create-a",
+      "status": "PASS"
+    },
+    {
+      "exit_code": 0,
+      "expected": "success",
+      "log_sha256": "cb75e326c0eeef5bf86921d6d9206d17a4fb19f40fd2f45cca077fb79d1dc2a1",
+      "name": "optimization-create-b",
+      "status": "PASS"
+    },
+    {
+      "exit_code": 0,
+      "expected": "success",
+      "log_sha256": "2c075292c7822e316e000c13185e2639f1a3cca60397236dd65dba211ba6d488",
+      "name": "optimization-create-c",
+      "status": "PASS"
+    },
+    {
+      "exit_code": 0,
+      "expected": "success",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "optimization-record",
+      "status": "PASS"
+    },
+    {
+      "exit_code": 1,
+      "expected": "rejection",
+      "log_sha256": "9d2b4df5b1e1ee575a7edb7137a95d7a853366bd6dafdafca3ebecc75d44b581",
+      "name": "optimization-refuse-record-clobber",
+      "status": "PASS"
+    },
+    {
+      "exit_code": 0,
+      "expected": "success",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "optimization-compile-original",
+      "status": "PASS"
+    },
+    {
+      "exit_code": 0,
+      "expected": "success",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "optimization-run-original",
+      "status": "PASS"
+    },
+    {
+      "exit_code": 0,
+      "expected": "success",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "optimization-compile-rewrite",
+      "status": "PASS"
+    },
+    {
+      "exit_code": 0,
+      "expected": "success",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "optimization-run-source-bound",
+      "status": "PASS"
+    },
+    {
+      "exit_code": 0,
+      "expected": "success",
+      "log_sha256": "24c6b86bc71df0de6ba85cca1cb821e3377355a95a099d91433f514dc974e4e3",
+      "name": "optimization-verify-source-bound",
+      "status": "PASS"
+    },
+    {
+      "exit_code": 0,
+      "expected": "success",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "optimization-independent-replay",
+      "status": "PASS"
+    },
+    {
+      "exit_code": 1,
+      "expected": "rejection",
+      "log_sha256": "232229f7b3755407c860826b05cc51d2436b3dd93a353391ea71a936d0e72c64",
+      "name": "optimization-refuse-result-clobber",
+      "status": "PASS"
+    },
+    {
+      "exit_code": 1,
+      "expected": "rejection",
+      "log_sha256": "1134cfb4f4008ea9e37c02df669b98e11a025a1a24a97fed72693b3b267b36be",
+      "name": "optimization-reject-source-substitution",
+      "status": "PASS"
+    },
+    {
+      "exit_code": 1,
+      "expected": "rejection",
+      "log_sha256": "8c3e6603d93228a4427159f424d9eb25e70a5bb104f156d13066f9c67280c775",
+      "name": "optimization-reject-rewrite-mutation",
+      "status": "PASS"
+    }
+  ],
+  "physical_gpu": {
+    "failed": 0,
+    "ignored": 0,
+    "passed": 6
+  },
+  "release_material_tests": 37,
+  "strict_lint": "PASS",
+  "workspace": {
+    "failed": 0,
+    "ignored": 6,
+    "passed": 467
+  }
+}

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="tdm-reservation" content="1"><meta name="tdm-policy" content="https://mfenx.com/tweek/policy/no-ai/"><meta name="robots" content="noai, noimageai">
+<meta name="theme-color" content="#f7f8fa"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Lights Out 0.1.9 exact-chain compilation, complete-path measurement methods, independent replay and reproduction commands.">
+<link rel="canonical" href="https://mfenx.com/lightsout/engine-notes.html"><link rel="icon" type="image/svg+xml" href="lightsout-mark.svg"><link rel="stylesheet" href="lightsout.css?v=019-20261118">
+<title>MFENX</title>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a><div class="grid-field" aria-hidden="true"></div>
+<header class="mast"><a href="/" class="wordmark" aria-label="MFENX home"><span>MFENX</span><i></i><small>Lights Out</small></a><a href="index.html#engine-update">0.1.9 engineering record</a></header>
+<nav class="product-nav" aria-label="Lights Out navigation"><a href="index.html#software-delivery">Software</a><a href="index.html#qqfenx">QQfenx</a><a href="index.html#resident-gpu">GPU execution</a><a href="index.html#scientific-hpc">Scientific computing</a><a href="index.html#verify">Published evidence</a><a href="commercial-licensing.html">Contact MFENX</a></nav>
+<main id="main-content" tabindex="-1">
+<section class="hero instrument-opening"><div class="hero-copy"><p class="eyebrow">LIGHTS OUT 0.1.9</p><h1>Methods and reproduction</h1><p class="lede">Exact source transformations, accepted native execution and the observations retained with this engineering update.</p><a class="text-link" href="index.html#engine-update">Inspect the measurements</a></div></section>
+<section class="software-section"><header class="section-head"><p>COMPILATION</p><h2>Ordered matrix products in the wrapping-I32 ring</h2><span>mfenx.qqfenx.exact-chain-rewrite/v1</span></header>
+<div class="software-grid"><article><span>SOURCE RELATION</span><h3>Choose a different parenthesization</h3><p>For A [1,1024], B [1024,1] and C [1,1024], A(BC) creates a large product before producing one row. (AB)C computes the same final matrix with fewer logical MACs. Matrix order and input declarations remain unchanged.</p></article><article><span>BOUNDED SEARCH</span><h3>Minimize logical work</h3><p>Dynamic programming searches ordered I32 product trees with at most 64 matrix occurrences. Ties prefer less retained dense product storage. Normal compilation derives the complete resource certificate from the selected program.</p></article><article><span>RETAINED EQUIVALENCE</span><h3>Bind execution to the selected source</h3><p>The record retains both programs, their separate identities and exact work/storage counts. A structural check validates the ordered ring-product relation independently of the search. The source-bound commands check the record before native execution and verification.</p></article></div>
+<p class="software-note">The source program is selected independently by the operator. A rewrite record establishes an algebraic relation; publisher authority and deployment policy retain their own roles. Existing images and result formats keep their original meaning.</p>
+</section>
+<section class="software-section"><header class="section-head"><p>EXECUTION</p><h2>Use the source-bound workflow</h2><span>Commands in the licensed 0.1.9 delivery</span></header>
+<p>Prepare authenticated handles for inputs a, b and c with the dimensions above, and retain the <a href="evidence/engine-v0.1.9/source-program.json" download>source program</a>. The following commands create new files and preserve existing outputs.</p>
+<pre class="engine-commands" tabindex="0" role="region" aria-label="Source-bound QQfenx execution commands">mfenx-qqfenx-local optimize --program source-program.json --output rewrite.json
+mfenx-qqfenx-local compile --store store --program source-program.json --optimization rewrite.json --input a=a.json --input b=b.json --input c=c.json --output optimized.image.json
+mfenx-qqfenx-local run --store store --image optimized.image.json --optimization rewrite.json --source-program source-program.json --output optimized.result.json
+mfenx-qqfenx-local verify --store store --image optimized.image.json --result optimized.result.json --optimization rewrite.json --source-program source-program.json
+mfenx-qqfenx-verifier --store store --image optimized.image.json --result optimized.result.json</pre>
+<p class="software-note">The source-bound check connects the compiled program to the original. The standalone verifier independently replays the compiled image in the full ring. Changed source, altered rewrite counts, a different compiled program or an unsupported profile causes rejection in the selected workflow.</p>
+</section>
+<section class="software-section"><header class="section-head"><p>MEASUREMENT</p><h2>Separate complete acceptance from kernel timing</h2><span>Retained populations and explicit timing intervals</span></header>
+<div class="software-grid"><article><span>QQFENX CHAIN</span><h3>Five samples per lane configuration</h3><p>The harness warms an already populated content-addressed store once, then retains five samples for each original/rewritten program with one and four maximum worker lanes. Accepted execution includes image validation, authenticated input acquisition, native execution, output publication and full replay. Compilation and source-rewrite validation precede timing.</p></article><article><span>FULL-RING REPLAY</span><h3>Evaluate every compiled logical MAC</h3><p>The in-process checker traverses contiguous RHS rows while retaining contraction order for each output. The separate verifier retains its own contraction-major implementation. Reassociation changes the explicitly identified compiled program, reducing work in execution and replay together.</p></article><article><span>DURABLE PUBLICATION</span><h3>Reuse verified content on Linux</h3><p>An existing regular object is compared with every proposed byte through a retained descriptor. That descriptor and the containing directory are synchronized before reuse. New objects retain synchronized temporary-file and create-only publication. Other platforms retain the earlier path.</p></article></div>
+<p class="software-note">The observations were collected on Intel Core i5-2500S with concurrent compilation. A logical-MAC reduction is a different quantity from an elapsed-time ratio. The managed-memory certificate describes declared algorithm-owned storage, rather than total process RSS.</p>
+</section>
+<section class="software-section"><header class="section-head"><p>INDEPENDENT CHECKING</p><h2>Replay transforms without the quadratic verification cost</h2><span>independent_scalar_checker_v2</span></header>
+<p>The scalar checker uses decimation in frequency with descending stages and a final output permutation. The executor uses decimation in time with an initial input permutation. Direct field DFT remains a test oracle. The checker compares all requested output bytes and validates direct-call artifacts and result schemas.</p>
+<p>The transform population retains three samples per length. The in-memory interval includes compilation, CPU execution and complete independent checking. Its records are separate from storage-backed QQfenx, GPU and scientific FP64 measurements.</p>
+</section>
+<section class="software-section"><header class="section-head"><p>REPRODUCE</p><h2>Retain source, environment and every sample</h2><span>Use a new evidence directory for each run</span></header>
+<pre class="engine-commands" tabindex="0" role="region" aria-label="Lights Out qualification and measurement commands">cargo test --workspace --all-targets --locked
+cargo test --workspace --lib --tests --locked -- --ignored --nocapture --test-threads=1
+cargo run --release --locked -p rarecomp-mfenx-qqfenx-local --example optimized_chain -- ./new-chain-evidence 1024
+cargo run --release --locked -p rarecomp-mfenx-check --example verification_scaling -- 1048576
+python3 tools/lightsout-acceptance.py --bin-dir ./licensed/bin --fixture-dir ./licensed/conformance/qqfenx-v1/fixture --with-hpc --with-opengl --with-optimization --output ./new-acceptance</pre>
+<p>The opt-in physical tests require the selected supported device. The recorded GPU run used AMD Radeon Whistler / TURKS, 512 MiB VRAM and OpenGL 4.6 Mesa on Linux. Scientific throughput/reproducible policies and the retained v0.1.6 scientific performance archive keep their own numerical and measurement scopes.</p>
+<p class="software-note">The publication signature authenticates its publisher and file closure. Browser inspection checks the structural relation and retained record consistency; native computation is reproduced with the software and environment identified by the record.</p>
+<nav class="engine-record-links" aria-label="Engineering evidence downloads"><a href="evidence/engine-v0.1.9/record.json">Signed record</a><a href="evidence/engine-v0.1.9/record.json.sig">Detached signature</a><a href="evidence/engine-v0.1.9/rewrite.json">Retained programs</a><a href="evidence/engine-v0.1.9/chain.json">Chain samples</a><a href="evidence/engine-v0.1.9/ntt.json">Transform samples</a><a href="evidence/engine-v0.1.9/checks.json">Native checks</a></nav>
+</section>
+</main><footer><a href="/">MFENX.COM</a><span>LIGHTS OUT / METHODS AND REPRODUCTION</span><a href="mailto:licensing@mfenx.com">licensing@mfenx.com</a></footer>
+</body></html>

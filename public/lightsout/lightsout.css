@@ -1711,3 +1711,49 @@ footer > time {
     scroll-behavior: auto;
   }
 }
+
+/* Versioned engine observations share the product's type, rules and palette. */
+.engine-update { border: 1px solid var(--rule-strong); padding: clamp(16px, 3vw, 30px); margin: 4px 0 32px; background: var(--paper); }
+.engine-update-head { display: flex; justify-content: space-between; align-items: start; gap: 20px; }
+.engine-update-head h3 { margin: 0 0 14px; }
+.engine-state { padding: 12px 0; border-block: 1px solid var(--rule); color: var(--signal); overflow-wrap: anywhere; }
+.engine-update[data-state="rejected"] .engine-state { color: var(--danger); }
+.engine-reading-note, .engine-source { color: var(--muted); font-size: 14px; }
+.engine-controls, .engine-control-pair { display: flex; flex-wrap: wrap; gap: 16px; align-items: end; }
+.engine-controls { margin: 22px 0; }
+.engine-controls label { display: grid; gap: 8px; min-width: 0; }
+.engine-controls select { font: inherit; padding: 9px; color: var(--ink); background: var(--paper); border: 1px solid var(--rule-strong); max-width: 100%; }
+.engine-observations, .engine-relation { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
+.engine-observations article, .engine-relation article { border-top: 1px solid var(--rule); padding: 16px 0; min-width: 0; }
+.engine-observations span, .engine-relation article > span { display: block; color: var(--muted); }
+.engine-observations strong { display: block; font: 16px/1.5 var(--mono); margin: 12px 0; }
+.engine-observations meter { width: 100%; height: 6px; display: block; accent-color: var(--signal); }
+.engine-relation code { display: block; margin: 14px 0; }
+.engine-relation dl { margin: 0; }
+.engine-relation dl div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--rule); }
+.engine-relation dt { color: var(--muted); }
+.engine-relation dd { margin: 0; font-family: var(--mono); }
+.engine-relation > p { grid-column: 1/-1; color: var(--muted); }
+.engine-checks { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); border-block: 1px solid var(--rule); margin: 16px 0; }
+.engine-checks article { display: grid; gap: 8px; padding: 16px 10px 16px 0; }
+.engine-checks strong { font-family: var(--mono); }
+.engine-checks span { color: var(--muted); }
+.engine-record-links { display: flex; flex-wrap: wrap; gap: 12px 20px; padding-top: 16px; border-top: 1px solid var(--rule); }
+.engine-source code { word-break: break-all; }
+.engine-control-pair[hidden], .engine-observations meter[hidden] { display: none; }
+@media (max-width: 680px) {
+  .engine-update-head { display: block; }
+  .engine-update-head button { margin-bottom: 16px; }
+  .engine-observations, .engine-relation, .engine-checks { grid-template-columns: minmax(0,1fr); gap: 0; }
+  .engine-controls, .engine-control-pair { display: grid; grid-template-columns: minmax(0,1fr); width: 100%; }
+  .engine-checks article { border-bottom: 1px solid var(--rule); }
+}
+
+.engine-observations meter::-webkit-meter-bar { background: var(--rule); border: 0; }
+.engine-observations meter::-webkit-meter-optimum-value { background: var(--signal); }
+.engine-observations meter::-moz-meter-bar { background: var(--signal); }
+
+.engine-commands { max-width: 100%; overflow: auto; white-space: pre; border: 1px solid var(--rule); padding: 16px; background: var(--panel); font: 12px/1.7 var(--mono); margin: 22px 0; }
+.engine-update button { appearance: none; border: 1px solid var(--rule); padding: 10px 14px; color: var(--ink); background: transparent; font: inherit; cursor: pointer; }
+.engine-update button:hover:not(:disabled) { border-color: var(--signal); }
+.engine-update button:disabled { color: var(--muted); cursor: wait; }

@@ -28,7 +28,7 @@
     <title>MFENX</title>
     <link rel="canonical" href="https://mfenx.com/lightsout/" />
     <link rel="icon" type="image/svg+xml" href="lightsout-mark.svg" />
-    <link rel="stylesheet" href="lightsout.css?v=28" />
+    <link rel="stylesheet" href="lightsout.css?v=019-20261118" />
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -73,23 +73,25 @@
           <p class="eyebrow">Verifiable computing</p>
           <h1>Lights Out</h1>
           <p class="lede">
-            C11 QQfenx executes exact tensor workloads on Linux. Adaptive
-            arithmetic reduces work when the data permits, and independent
-            replay checks the result. Native FP64 kernels and an optional
-            qualified GPU path support additional workloads.
+            C11 QQfenx executes exact tensor workloads on Linux. Lights Out
+            0.1.9 adds source-bound matrix-chain compilation and reduces repeated
+            storage and verification work. Content-derived arithmetic and full
+            independent replay preserve the result. Native FP64, resident GPU
+            graphs and recoverable training support additional execution paths.
           </p>
           <div class="hero-actions">
             <a class="primary" href="commercial-licensing.html"
               >Evaluate your workload</a
             >
             <button class="secondary" id="verify-release" type="button">
-              Verify published evidence
+              Verify scientific archive
             </button>
-            <a class="text-link" href="#software-delivery"
-              >Software reference
+            <a class="text-link" href="#engine-update"
+              >Inspect 0.1.9 records
             </a>
           </div>
           <ul class="identity-strip" aria-label="Lights Out system properties">
+            <li><b>SOFTWARE ENGINE</b><span>0.1.9</span></li>
             <li><b>PLATFORM</b><span>Linux x86_64</span></li>
             <li>
               <b>EXECUTION</b><span>native CPU · optional qualified GPU</span>
@@ -104,28 +106,14 @@
           </ul>
         </div>
 
-        <aside class="seal" aria-label="Scientific evidence identity">
-          <div class="seal-head">
-            <span>SCIENTIFIC EVIDENCE ARCHIVE / 0.1.6</span>
-            <b id="release-verdict">LOADING</b>
-          </div>
+        <aside class="seal" aria-label="Lights Out 0.1.9 software engine">
+          <div class="seal-head"><span>SOFTWARE ENGINE / 0.1.9</span><a href="#engine-update">inspect record</a></div>
           <dl>
-            <div>
-              <dt>generated</dt>
-              <dd id="evidence-capture">,</dd>
-            </div>
-            <div>
-              <dt>verified builds</dt>
-              <dd id="evidence-builds">,</dd>
-            </div>
-            <div>
-              <dt>measured runs</dt>
-              <dd id="evidence-suite">,</dd>
-            </div>
-            <div>
-              <dt>source lock</dt>
-              <dd><code id="evidence-source-lock">, </code></dd>
-            </div>
+            <div><dt>compiler</dt><dd>source-bound product trees</dd></div>
+            <div><dt>arithmetic</dt><dd>Q8 · Q16 · Q24 · Q32</dd></div>
+            <div><dt>acceptance</dt><dd>full independent replay</dd></div>
+            <div><dt>interfaces</dt><dd>C11 · Rust · CBLAS · MPI</dd></div>
+            <div><dt>GPU execution</dt><dd>device-bound resident graphs</dd></div>
           </dl>
         </aside>
       </section>
@@ -148,12 +136,12 @@
           <div class="software-grid">
             <article>
               <span>C11 QQFENX</span>
-              <h3>Exact arithmetic that adapts to the data</h3>
+              <h3>Compile the exact product before selecting the quotient</h3>
               <p>
-                Q8, Q16, Q24, and Q32 kernels preserve the full wrapping-i32
-                answer. Shared trailing zeros allow smaller quotients.
-                Contributions proven to be zero skip payload arithmetic
-                entirely.
+                A source-bound compiler chooses an equivalent matrix-product
+                order. Q8, Q16, Q24 and Q32 kernels then adapt to the actual
+                tensor content. Every transformation preserves wrapping-i32
+                semantics; zero-ideal contributions omit payload arithmetic.
               </p>
               <a href="#qqfenx">Explore the execution law</a>
             </article>
@@ -161,10 +149,11 @@
               <span>INDEPENDENT REPLAY</span>
               <h3>Check the answer through a separate implementation</h3>
               <p>
-                QQfenx outputs are accepted through standalone replay in the
-                full arithmetic ring. Artifact and result identities,
-                authenticated storage, and resource accounting connect the
-                accepted answer to the job that produced it.
+                Full-ring replay, source and result identities, authenticated
+                storage and resource certificates connect an accepted answer to
+                its compiled program. Independent transform checking now uses
+                scalar DIF; direct API validation rejects malformed artifacts
+                before replay.
               </p>
               <a href="#commercial-access">Explore the execution workflow</a>
             </article>
@@ -178,12 +167,59 @@
                 explicit memory budget.
               </p>
               <p>
-                Physical qualification used an AMD Radeon Whistler on Linux with
-                OpenGL 4.3-capable Mesa. Device selection is bound to the render
+                The 0.1.9 physical checks used an AMD Radeon Whistler / TURKS
+                with 512 MiB VRAM and OpenGL 4.6 Mesa on Linux. Device selection is bound to the render
                 node and PCI identity; a software renderer is rejected.
                 Availability on another system is established during evaluation.
               </p>
             </article>
+          </div>
+          <section class="engine-update" id="engine-update" aria-labelledby="v019-title" data-state="checking">
+            <header class="engine-update-head">
+              <div><p class="eyebrow">LIGHTS OUT 0.1.9 / ENGINEERING RECORD</p><h3 id="v019-title">Reduce the work. Retain the exact result.</h3></div>
+              <button class="secondary" id="v019-retry" type="button">Recheck publication</button>
+            </header>
+            <p id="v019-state" class="engine-state" role="status">Authenticating engineering publication…</p>
+            <p class="engine-reading-note">The browser authenticates the publication and checks the retained ring-product relation. Native execution and replay run in the recorded Linux environment.</p>
+            <div id="v019-content" hidden>
+              <div class="engine-controls">
+                <label for="v019-view">Recorded workload<select id="v019-view"><option value="chain">QQfenx exact matrix chain</option><option value="ntt">Independent transform verification</option></select></label>
+                <div id="v019-chain-controls" class="engine-control-pair">
+                  <label for="v019-lanes">Maximum CPU lanes<select id="v019-lanes"><option value="1">1 lane</option><option value="4">4 lanes</option></select></label>
+                  <label for="v019-chain-metric">Timing scope<select id="v019-chain-metric"><option value="accepted_ns">Complete accepted execution</option><option value="replay_ns">Independent full-ring replay</option></select></label>
+                </div>
+                <div id="v019-ntt-controls" class="engine-control-pair" hidden>
+                  <label for="v019-ntt-length">Transform length<select id="v019-ntt-length"><option value="1024">1,024 elements</option><option value="1048576">1,048,576 elements</option></select></label>
+                  <label for="v019-ntt-metric">Timing scope<select id="v019-ntt-metric"><option value="whole_ns">Compile, execute and check</option><option value="checker_ns">Independent checker</option></select></label>
+                </div>
+              </div>
+              <div class="engine-observations" aria-label="Native duration observations">
+                <article><span id="v019-before-caption">Original program · previous runtime</span><strong id="v019-before">—</strong><meter id="v019-before-meter" min="0" max="1" value="0" aria-label="Baseline duration"></meter></article>
+                <article><span id="v019-after-caption">Reassociated program · 0.1.9 runtime</span><strong id="v019-after">—</strong><meter id="v019-after-meter" min="0" max="1" value="0" aria-label="Updated duration"></meter></article>
+              </div>
+              <p id="v019-measurement-scope" class="engine-reading-note"></p>
+              <p class="engine-reading-note">Local observations on Intel Core i5-2500S with concurrent compilation. All retained samples are published. Workload shape, arithmetic, storage state and verification scope determine the result.</p>
+              <div id="v019-chain-relation" class="engine-relation">
+                <article><span>ORIGINAL ORDER / SAME INPUTS</span><code id="v019-original-expression">—</code><dl><div><dt>logical MACs</dt><dd id="v019-original-macs">—</dd></div><div><dt>certified managed peak, bytes</dt><dd id="v019-original-memory">—</dd></div></dl></article>
+                <article><span>SOURCE-BOUND REASSOCIATION</span><code id="v019-optimized-expression">—</code><dl><div><dt>logical MACs</dt><dd id="v019-optimized-macs">—</dd></div><div><dt>certified managed peak, bytes</dt><dd id="v019-optimized-memory">—</dd></div></dl></article>
+                <p>Inputs: A [1,1024], B [1024,1], C [1,1024]. Both programs retain identical final tensor and content-exponent identities. The managed certificate covers declared algorithm-owned storage; it is distinct from process RSS.</p>
+              </div>
+              <div class="engine-checks" aria-label="Recorded functional validation">
+                <article><strong id="v019-workspace">—</strong><span>workspace tests passed</span></article>
+                <article><strong id="v019-gpu">—</strong><span>physical-GPU tests passed</span></article>
+                <article><strong id="v019-customer">—</strong><span>customer CLI checks passed</span></article>
+              </div>
+              <p class="engine-source">Source revision <code id="v019-source">—</code></p>
+            </div>
+            <nav class="engine-record-links" aria-label="Lights Out 0.1.9 publication files">
+              <a href="evidence/engine-v0.1.9/record.json">Signed record</a><a href="evidence/engine-v0.1.9/record.json.sig">Signature</a><a href="evidence/engine-v0.1.9/chain.json">All chain samples</a><a href="evidence/engine-v0.1.9/ntt.json">All transform samples</a><a href="evidence/engine-v0.1.9/checks.json">Native checks</a><a href="evidence/engine-v0.1.9/rewrite.json">Source and rewrite</a><a href="engine-notes.html">Methods and reproduction</a>
+            </nav>
+          </section>
+
+          <div class="software-grid execution-coverage">
+            <article><span>TYPED EXECUTION</span><h3>Place work using the actual contraction geometry</h3><p>The compiler derives GEMM and tensor-contraction work from producer types, retaining explicit device affinity and allocation legality. General execution covers arithmetic, contractions, transposes, transition powers, NTT, BFS and reductions.</p></article>
+            <article><span>RECOVERABLE TRAINING</span><h3>Retain parameters, optimizer state and accepted steps</h3><p>The training layer composes differentiation, replica execution, SGD or AdamW, FP32 master state and recovery checkpoints. F16/BF16 storage lanes have declared FP32 accumulation. The physical GPU regression includes training and checkpoint recovery.</p></article>
+            <article><span>EXISTING INTERFACES</span><h3>Keep the job, result and verification connected</h3><p>Local v2, QQfenx ISA 7, C11 and Rust APIs, CBLAS and MPI retain their respective contracts. The 0.1.9 delivery adds rewrite records and source-bound commands without silently changing existing images or arithmetic policies.</p></article>
           </div>
           <p class="software-note">
             Choose the execution path for the workload: QQfenx supplies exact
@@ -274,6 +310,11 @@
             </article>
           </div>
 
+          <div class="software-grid qqfenx-update">
+            <article><span>EXACT CHAIN COMPILER</span><h3>Remove unnecessary matrix products and intermediates</h3><p>Dynamic programming minimizes logical MACs over a bounded ordered product tree. A separate structural check preserves input order, declarations and the final matrix type. The retained source and rewritten program have distinct identities.</p><a href="#engine-update">Inspect both programs and their measurements</a></article>
+            <article><span>OPERATOR LIBRARY</span><h3>Carry exact content through more than one GEMM</h3><p>Safe and packed-native APIs cover batched GEMM, arbitrary-rank tensor contraction, bounded-panel convolution, stencil and row/column reductions. The local ISA 7 image profile admits connected matrix-product graphs; exact reassociation is an explicit optional tree profile.</p></article>
+            <article><span>COMPLETE ACCEPTANCE PATH</span><h3>Reduce repeated storage work and replay cost</h3><p>Full-ring replay traverses RHS rows contiguously. Linux publication reuses an identical retained object only after complete byte comparison and file/directory synchronization. Every new object retains create-only durable publication.</p></article>
+          </div>
           <div class="qqfenx-proof">
             <article class="proof-lead">
               <span>EXECUTABLE TWO-STAGE CONFORMANCE RECORD</span>
@@ -335,6 +376,7 @@
           </div>
         </section>
       </details>
+      <details class="instrument-section"><summary>Historical QQfenx performance / v0.1.4</summary>
       <section
         class="qqfenx-performance-release"
         id="qqfenx-performance-v014"
@@ -470,6 +512,7 @@
         </div>
       </section>
 
+      </details>
       <details class="instrument-section">
         <summary>Scientific kernels, qualification and measurements</summary>
         <section
@@ -495,7 +538,7 @@
           >
             <header class="hpc-release-update-head">
               <div>
-                <span>NATIVE SCIENTIFIC RUNTIME</span>
+                <span>0.1.9 / NATIVE SCIENTIFIC RUNTIME</span>
                 <h3 id="runtime-v017-title">
                   Explicit geometry. Predictable execution.
                 </h3>
@@ -799,6 +842,31 @@
                 captured topology, and rechecked evidence suite.
               </p>
             </header>
+
+        <aside class="seal" aria-label="Scientific evidence identity">
+          <div class="seal-head">
+            <span>SCIENTIFIC EVIDENCE ARCHIVE / 0.1.6</span>
+            <b id="release-verdict">LOADING</b>
+          </div>
+          <dl>
+            <div>
+              <dt>generated</dt>
+              <dd id="evidence-capture">,</dd>
+            </div>
+            <div>
+              <dt>verified builds</dt>
+              <dd id="evidence-builds">,</dd>
+            </div>
+            <div>
+              <dt>measured runs</dt>
+              <dd id="evidence-suite">,</dd>
+            </div>
+            <div>
+              <dt>source lock</dt>
+              <dd><code id="evidence-source-lock">, </code></dd>
+            </div>
+          </dl>
+        </aside>
 
             <div
               class="evidence-totals"
@@ -1502,7 +1570,9 @@
             </p>
             <h3>Trace a measurement to its source</h3>
             <p>
-              The scientific publication preserves release v0.1.6 results, build
+              The 0.1.9 engineering record binds the new compiler, replay and
+              publication measurements to their source and native checks. The
+              scientific publication preserves release v0.1.6 results, build
               identities, and topology. The local-execution archive preserves
               the v0.1.3 foundation, matched Local v1/v2 results, exact replay,
               and recovery records.
@@ -1605,6 +1675,7 @@ chmod +x ./mfenx-local
       <time id="capture-footer">release evidence pending</time>
     </footer>
 
-    <script src="lightsout.js?v=22" defer></script>
+    <script src="lightsout.js?v=019-20261118" defer></script>
+    <script type="module" src="engine-update.mjs?v=019-20261118"></script>
   </body>
 </html>

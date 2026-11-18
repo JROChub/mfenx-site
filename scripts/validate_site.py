@@ -331,6 +331,9 @@ def validate(root: Path) -> list[str]:
             "qqfenx-performance-certificate.canonical.json",
             "how it works",
             "commercial-licensing.html",
+            "engine-update.mjs",
+            "engine-v0.1.9/record.json",
+            "engine-notes.html",
         ):
             if required not in product_lower:
                 errors.append(f"Lights Out product page is missing required current-release content {required!r}")

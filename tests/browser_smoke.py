@@ -89,6 +89,7 @@ def main() -> int:
                     assert "32 → 8 → 0" in page.locator(".qqfenx-proof").inner_text()
                     assert "0 / 8" in page.locator(".qqfenx-proof .signal").inner_text()
                     assert "Q8 · Q16 · Q24 · Q32" in page.locator(".quotient-route").inner_text()
+                    page.locator("details.instrument-section").filter(has=page.locator("#hero-current-release")).locator(":scope > summary").click()
                     assert page.locator("#hero-current-release").inner_text() == "v0.1.3 · signed · verified"
                     overflow = page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
                     assert overflow == 0, f"{width}px viewport has {overflow}px global overflow"
@@ -169,9 +170,9 @@ def main() -> int:
             try:
                 rejected.wait_for_selector("#release-state.fail", timeout=20_000)
                 assert rejected.locator("#verification-status").get_attribute("data-state") == "fail"
+                rejected.locator("details.instrument-section").filter(has=rejected.locator("#scientific-hpc")).locator(":scope > summary").click()
                 assert rejected.locator("#release-verdict").inner_text() == "REJECTED"
                 assert rejected.locator("#release-speedup").text_content() == "—"
-                rejected.locator("details.instrument-section").filter(has=rejected.locator("#scientific-hpc")).locator(":scope > summary").click()
                 assert rejected.locator("[data-scientific-values]:visible").count() == 0
                 assert rejected.locator(".hero a[href='commercial-licensing.html']").is_visible()
                 rejected.unroute(rejection_route)
