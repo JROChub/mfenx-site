@@ -5,8 +5,8 @@
       "size_bytes": 26130
     },
     "checks.json": {
-      "sha256": "a685336848d8046b10de96ed799b91f86d7127d8fe82d67bda31e136a97d65c1",
-      "size_bytes": 10840
+      "sha256": "a0c20ea5fdd66db75f68a20d1583a3f797b26592c37ea7478d3493b4f33a9fbb",
+      "size_bytes": 10963
     },
     "ntt.json": {
       "sha256": "64f4b607b4d850e858661867a1c53b0a93de0c437fc9d56151a23ab6963583d4",
@@ -36,6 +36,15 @@
   },
   "measurement": {
     "baseline_chain": "Retained previous replay and storage implementations, with the same program images; optimized graph already available for a controlled comparison",
+    "baseline_chain_identity": {
+      "base_revision": "53fa2f8376d06f6d85c13040f21d2889b484f7f2",
+      "binary_sha256": "09ba6b28ad8aac1247c7b4a0e910fe81d46e724eccb3bbb6b913adca1d4e62ca",
+      "source_sha256": {
+        "crates/rarecomp-mfenx-qqfenx-local/src/execution.rs": "5cd9f7c09b35e2c3d593cda77db23df5cc5fcf2bafb7caae5e0b9df8e3823246",
+        "crates/rarecomp-mfenx-qqfenx-local/src/optimization.rs": "d445ff91e34ffc35f2d8138f28c1c80f8180394feef17eddbb085ae6b31c7941",
+        "native/qqfenx/qqfenx.c": "bc0eebf668e3b67b636f3cf89975046dbf6a5a31458a5e63b74c323f17669897"
+      }
+    },
     "baseline_transform": "Previous direct independent transform checker",
     "chain": "1024-dimensional ordered three-matrix I32 chain; five samples after one warm-up per program and lane count; same final dense and exponent commitments",
     "memory": "Resource-certificate managed byte bound; excludes operating-system, driver and process RSS.",
@@ -49,6 +58,7 @@
     "crates/rarecomp-mfenx-check/src/lib.rs": "2a3c3819f04a27bfc8e986abf5fb4cb0d91556f93b6117241fa3ab60267b913c",
     "crates/rarecomp-mfenx-qqfenx-local/src/execution.rs": "53c1e2f2486f49f6d9dea361cce49368172795fdec95aead0ba246b840f6727b",
     "crates/rarecomp-mfenx-qqfenx-local/src/optimization.rs": "a01f67948013757ce42427cfddcfdc1ad3f059db7834beb84173abaf729a181f",
+    "crates/rarecomp-mfenx-tensor-store/src/lib.rs": "fd9a635d967b96ed48c5c74b3790914470ccb21553eb683be4dc73f28394d468",
     "tools/lightsout-acceptance.py": "2c0715f67f84e795da5ab9884ebc54953b1907c7df5d1b7c87e50c3df62385f9"
   },
   "source_revision": "c8f6183b12bbe0d99277dd92ac4ecc7e977ef37a",

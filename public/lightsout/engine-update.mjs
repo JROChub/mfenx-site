@@ -1,6 +1,6 @@
 /** Source-bound inspection of the versioned Lights Out 0.1.9 publication. */
 const ROOT = "evidence/engine-v0.1.9/";
-const RECORD_SHA256 = "b5b97b974392b04ce17e8c4962cfac565ba18a4444c2ec9471017f358e09a4a0";
+const RECORD_SHA256 = "57ae4c21f29901a8f29cd88c75ecdf846dc630a05353c1d96bea73ee9812f257";
 const KEY_SHA256 = "0f7c5f5eacc52b9f5c54eb7a5166e7e8e0a5a5b73d9a23f94dc9e2bdad244426";
 const FILES = ["chain.json", "checks.json", "ntt.json", "optimized.image.json", "original.image.json", "rewrite.json", "source-program.json"];
 const assert = (condition, message) => { if (!condition) throw new Error(message); };
@@ -52,7 +52,7 @@ export function inspectRewrite(record) {
   assert(digest(record.original_digest) && digest(record.optimized_digest), "Invalid declared IR identity");
   assert(record.original_macs === original.macs && record.optimized_macs === optimized.macs
     && record.original_intermediate_bytes === original.bytes && record.optimized_intermediate_bytes === optimized.bytes
-    && optimized.macs <= original.macs, "Rewrite accounting mismatch");
+    && (optimized.macs < original.macs || (optimized.macs === original.macs && optimized.bytes <= original.bytes)), "Rewrite accounting mismatch");
   return {original,optimized};
 }
 

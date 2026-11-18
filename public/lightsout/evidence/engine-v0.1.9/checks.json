@@ -11,6 +11,7 @@
     "mfenx-qqfenx-local": "679972361d4bdee7c6126895b001b42277be6583d6748bdd924260f88957b147",
     "mfenx-qqfenx-verifier": "eca8502f41e9d8525a5c3d3bdf9c7594b8170c7c34ab6dcc724713605b033477"
   },
+  "customer_binary_build": "Rust debug binaries and optimized native OpenGL binaries; separate release-mode package gate",
   "customer_cli": [
     {
       "exit_code": 0,
