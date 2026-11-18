@@ -329,8 +329,14 @@ await test("e2e pdf/wav/mp4/webp: protect embeds and verify passes", async () =>
 });
 
 await test("unsigned + unsupported types degrade gracefully", async () => {
-  const r = await protect({ bytes: randomBytes(64), name: "blob.bin", creator: { name: "Ada" }, policyId: "no-ai", key: null, options: { timestamp: false } });
-  assert.equal(r.manifest.creator.identity, "tweek:unsigned"); assert.ok(r.notes.length >= 2); assert.equal(r.outputBytes.length, 64);
+  // A random byte string can satisfy the text heuristic; this case requires binary input.
+  const bytes = new Uint8Array(64).fill(0xa5); bytes[0] = 0;
+  const r = await protect({ bytes, name: "blob.bin", creator: { name: "Ada" }, policyId: "no-ai", key: null, options: { timestamp: false } });
+  assert.equal(r.type.kind, "binary");
+  assert.equal(r.manifest.creator.identity, "tweek:unsigned");
+  assert.ok(r.notes.some(note => note.startsWith("No signing key:")));
+  assert.ok(r.notes.includes(r.type.unsupported));
+  assert.deepEqual(r.outputBytes, bytes);
 });
 
 console.log(`\n${passed} passed, ${failures.length} failed${failures.length ? ": " + failures.join(", ") : ""}`);
