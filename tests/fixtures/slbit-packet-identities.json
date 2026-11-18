@@ -1,0 +1,42 @@
+{
+  "source_revision": "88ec2a9ac99ed2bb7fffa926d32ed066524a9e0a",
+  "source_sha256": "6506c715cc001cd09dd6c5a9128475235763e72c0fc585fbebd42dae54500091",
+  "samples": {
+    "drone": {
+      "packet_id": "sha256:73f9de331a37fa0e39e81d9c5ad92dfa371b3244c2fde03933a87f2fe045b72f",
+      "digests": {
+        "seed_commitment": "sha256:3c88b918d3026ddff00f92501818c48669950970b860900ee7118822bf16fed0",
+        "transcript": "sha256:72a8cb0e5fa276cab37d5ed75a73d16d7c8bde39fd39da5a1b5a253afb1e8ec7",
+        "semantic_graph": "sha256:c672e299c6925a088119b063193a05df00e13e57929853ed283d8104a113b59a",
+        "packet": "sha256:51f1ed79340f0935049f8aec730a9c1eec666f7380e6edaf8caac7eb96d6adc4"
+      }
+    },
+    "agent": {
+      "packet_id": "sha256:aa0283f57ef544457d19b37fa1dbc5d40e53b10aeb6417362d9dbf3893585361",
+      "digests": {
+        "seed_commitment": "sha256:f00f543cbee9a4eb808f1faf590df3e486204738bad8c0424e05c5cabd5729b0",
+        "transcript": "sha256:79ec847066497e95e0801d5019c79c054bf142e69d0f93efa92ad5aa443d86b4",
+        "semantic_graph": "sha256:0bbefbed553a7d99fdfff25e59965eeacf4f5495bfff2abe7bf0ffe344a2ec47",
+        "packet": "sha256:3dd47aa862a53f6fd9b023254e1bbbe94b2cc75dbd7636610db5f07d9ce0f68b"
+      }
+    },
+    "zkml": {
+      "packet_id": "sha256:962ecb09b4c64c5c7da7d59f2398cf803c2892344363ec70541fadb54fd2cbe4",
+      "digests": {
+        "seed_commitment": "sha256:719b082a90e6eb7ddca8d97221453fe17c133a5d5152084029890a2138b81c90",
+        "transcript": "sha256:55a0dcb6831719473d3a26f2d6516a31bcee7a6f7f0cf842658bfb758031fdb0",
+        "semantic_graph": "sha256:73d1ba1183482ae5e62ee74aafb2f0e50598274c4a7c120feb15e4f624d66332",
+        "packet": "sha256:47fd225f88e38694de3107b6cf13986a0405473f69e6a2b7df7e6ccca2a0e43f"
+      }
+    },
+    "finance": {
+      "packet_id": "sha256:01732a9096f63397b58cc9c01b2059bf5abe8519e6215f43a2b6fc850fb5ea9f",
+      "digests": {
+        "seed_commitment": "sha256:400b0ea5a53f9eeda864fe690d613fbdf9afbc73d1110c293e7946168d4781bd",
+        "transcript": "sha256:f55f0221ee0253d4f0bf6bc79e98cccd20b45dbca579f792642bbb617268072a",
+        "semantic_graph": "sha256:12276db36eae7a216c6235a0ea377656e13c51c63cc89008b80bcb637bcce2bc",
+        "packet": "sha256:26d24bc6737392c7bffa65d9f8110eb7a93eb88456c5c62747b3d3a6abfa0548"
+      }
+    }
+  }
+}
