@@ -1,0 +1,12 @@
+{
+  "license_environment": "live",
+  "license_issuer_spki_sha256": "sha256:2c04b488e5151534ec5cc58d2cbcd66e7924db207a45d3789a0c24ad68088e4d",
+  "license_key_id": "mfenx-license-live-20260924",
+  "license_origin": "https://license.mfenx.com",
+  "minimum_sequence": 8,
+  "product": "mfenx-gate-licensed-runtime",
+  "publisher_spki_sha256": "sha256:c11c70a4a29721aec1df7322a5dfae328ff4a60ebed110570cbd27279bca12a2",
+  "schema": "mfenx.gate.public-release-pins.v1",
+  "trust_note": "Public enrollment reference, not an independent signature or entitlement. Confirm publisher fingerprint through an already trusted channel and retain the accepted sequence floor in administrator-controlled configuration.",
+  "version": "0.6.0"
+}
