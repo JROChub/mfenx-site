@@ -54,6 +54,26 @@ class QualificationPublication(unittest.TestCase):
         self.assertIn('7. Operator reproduction',procedure)
         self.assertIn('operator-run checks',page)
 
+    def test_changed_reference_source_is_rejected(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root=Path(temporary)
+            for source in ['evidence/qualification-status-v1','.well-known','docs/qualification','gate/downloads/confidential-reference-20261118']:
+                shutil.copytree(ROOT/source,root/source)
+            authenticate(root)
+            source=root/'evidence/qualification-status-v1/sequence-8/private-workload/activation-issuer.py'
+            source.write_bytes(source.read_bytes()+b'\n')
+            with self.assertRaisesRegex(ValueError,'reference source'):authenticate(root)
+
+    def test_changed_publication_observation_is_rejected(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root=Path(temporary)
+            for source in ['evidence/qualification-status-v1','.well-known','docs/qualification','gate/downloads/confidential-reference-20261118']:
+                shutil.copytree(ROOT/source,root/source)
+            authenticate(root)
+            report=root/'evidence/qualification-status-v1/sequence-8/protected-publication.json'
+            report.write_bytes(report.read_bytes()+b'\n')
+            with self.assertRaises(subprocess.CalledProcessError):authenticate(root)
+
     def test_modified_composed_serving_observation_rejected(self):
         with tempfile.TemporaryDirectory() as temporary:
             root=Path(temporary)
