@@ -714,3 +714,10 @@ body[data-embedded="true"] .map-brand .divider,
 body[data-embedded="true"] .map-footer > a {
   display: none;
 }
+
+.geographic-brand-mark { display: block; width: 32px; height: 32px; }
+.map-brand { min-width: 0; gap: 12px; }
+.map-brand h1 { white-space: normal; }
+body[data-embedded="true"] .map-brand { display: none; }
+body[data-embedded="true"] .map-header { padding: 12px 0 14px; justify-content: flex-end; }
+@media (max-width: 650px) { .map-brand h1 { max-width: 210px; } }

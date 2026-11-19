@@ -1,4 +1,4 @@
-"""Exercise MFENX Map selection, projections, time, exports and local handling."""
+"""Exercise MFENX Geographic Context selection, projections, time, exports and local handling."""
 
 import argparse
 import functools
@@ -44,7 +44,7 @@ def run(root, output):
             page.goto(origin + "/labs/map/")
             page.wait_for_selector("body[data-map-ready=true]")
             assert page.evaluate("mfenxMap.snapshot().features") == 242
-            expect(page.locator("h1")).to_have_text("MFENX Map")
+            expect(page.locator("h1")).to_have_text("MFENX Geographic Context")
             assert "earlier instrument" not in page.locator("body").inner_text().lower()
             assert not page.locator(
                 "#portal-drawer,.proof-mode,#sfcs-orbit-panel,#verify-button"
@@ -178,7 +178,7 @@ def run(root, output):
             page.goto(origin + "/labs/observatory/?reference=1")
             page.wait_for_selector("body[data-map-ready=true]")
             expect(page).to_have_url(origin + "/labs/map/")
-            expect(page.locator("h1")).to_have_text("MFENX Map")
+            expect(page.locator("h1")).to_have_text("MFENX Geographic Context")
             assert not page.locator("#portal-drawer,.proof-mode").count()
             # A failed geography request leaves city/time inspection available and no stale map success.
             page.route(
@@ -291,7 +291,7 @@ def run(root, output):
                 + "\n"
             )
             print(
-                "PASS: MFENX Map geography, projections, selection, time, polar cases, exports, keyboard/drag, local network boundary, four widths and unavailable-data behavior"
+                "PASS: MFENX Geographic Context geography, projections, selection, time, polar cases, exports, keyboard/drag, local network boundary, four widths and unavailable-data behavior"
             )
     finally:
         server.shutdown()

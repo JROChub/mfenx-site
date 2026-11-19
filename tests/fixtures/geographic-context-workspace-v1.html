@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f7f8fa" />
+    <meta name="tdm-reservation" content="1" />
+    <meta name="tdm-policy" content="https://mfenx.com/tweek/policy/no-ai/" />
+    <meta name="robots" content="noai, noimageai" />
+    <title>MFENX</title>
+    <meta
+      name="description"
+      content="Inspect computational identity, follow Rootprint lineage, localize verification failures and reproduce scoped results."
+    />
+    <link rel="canonical" href="https://mfenx.com/labs/" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="stylesheet" href="/gate.css?v=20260926-instrument" />
+    <link rel="stylesheet" href="/labs/workspace.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#research-workspace"
+      >Skip to verification workspace</a
+    >
+    <header class="site-header">
+      <a class="wordmark" href="/" aria-label="MFENX home">MFENX</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/gate/">Gate</a><a href="/lightsout/">Lights Out</a
+        ><a href="/labs/" aria-current="page">Technology</a
+        ><a href="/docs/">Developers</a><a href="/company/">Company</a
+        ><a href="/pricing/">Pricing</a
+        ><a class="nav-start" href="/verify/">Verify a receipt</a>
+      </nav>
+    </header>
+    <main id="research-workspace" tabindex="-1" class="workspace-page">
+      <section class="workspace-intro">
+        <div>
+          <p class="eyebrow">MFENX LABS <span>VERIFICATION WORKSPACE</span></p>
+          <h1>Inspect identity. Follow the evidence.</h1>
+          <p>
+            Open an artifact, inspect its recorded relationships, and see
+            exactly which checks establish its identity.
+          </p>
+        </div>
+        <div class="intro-note">
+          <span class="local-dot"></span>Local artifact processing<button
+            type="button"
+            id="world-open"
+          >
+            MFENX Map ↗
+          </button>
+        </div>
+      </section>
+      <div class="instrument-bar">
+        <nav id="instruments" aria-label="Verification instrument">
+          <button data-mode="rootprint" aria-pressed="true">Rootprint</button
+          ><button data-mode="pha" aria-pressed="false">Artifact</button
+          ><button data-mode="sfcs" aria-pressed="false">SFCS</button
+          ><button data-mode="constant" aria-pressed="false">Sextillion</button
+          ><button data-mode="affine" aria-pressed="false">Hyperscale</button
+          ><button data-mode="sparse" aria-pressed="false">PHSP file</button
+          ><button data-mode="committed" aria-pressed="false">
+            PHSM + PHCP
+          </button>
+        </nav>
+        <a
+          href="https://github.com/JROChub/power_house/blob/main/docs/verification_guide.md"
+          >Protocol reference ↗</a
+        >
+      </div>
+      <section class="input-bar" aria-label="Selected input and checks">
+        <div class="input-actions">
+          <button id="open-artifact" class="primary">Open artifact</button
+          ><input id="artifact-input" type="file" multiple hidden /><button
+            id="run-example"
+          >
+            Run example</button
+          ><button id="observation-open">Create input observation</button
+          ><button id="clear-workspace">Clear</button>
+        </div>
+        <p class="support-line" id="format-help">
+          Rootprint v1 · PHA v1 · Observatory sidecar v1. JSON ≤ 2 MiB; 256
+          branches. Files stay in this browser.
+        </p>
+        <div id="selected-input" class="selected-input">
+          No input loaded. Run the published example or open a local artifact.
+        </div>
+        <div id="sfcs-input-control" hidden>
+          <label for="sfcs-inputs"
+            >Public SFCS input values (integer JSON)</label
+          ><textarea id="sfcs-inputs" rows="2" maxlength="16384">
+{"sensor":13}</textarea
+          >
+        </div>
+        <div class="policy-controls">
+          <label
+            ><input id="require-meaning" type="checkbox" /> Require meaning
+            binding</label
+          ><label
+            ><input id="require-receipt" type="checkbox" /> Require native
+            execution receipt</label
+          ><label class="expectation"
+            >Expected identity
+            <input
+              id="expected-identity"
+              spellcheck="false"
+              placeholder="Optional independently supplied sha256:…" /></label
+          ><button id="verify-button" class="primary">
+            Run selected checks</button
+          ><button id="cancel-run" disabled>Cancel</button>
+        </div>
+      </section>
+      <section class="outcome-bar" aria-live="polite" aria-atomic="true">
+        <div>
+          <span id="outcome-state" class="state" data-state="idle"
+            >Not checked</span
+          >
+          <h2 id="outcome-title">Choose an input to begin.</h2>
+          <p id="outcome-detail">
+            A fingerprint identifies content. It does not establish real-world
+            truth or verify an unrelated execution receipt.
+          </p>
+        </div>
+        <div class="outcome-count">
+          <span id="check-count">0 checks</span
+          ><span id="revision-label">Input 0</span>
+        </div>
+      </section>
+      <div class="workspace-grid">
+        <section class="evidence-surface" aria-labelledby="evidence-heading">
+          <header class="surface-heading">
+            <div>
+              <span class="eyebrow">EVIDENCE VIEW</span>
+              <h2 id="evidence-heading">Identity map</h2>
+            </div>
+            <div class="view-controls">
+              <label class="search-label"
+                >Find
+                <input
+                  id="find-object"
+                  type="search"
+                  placeholder="Label or identifier" /></label
+              ><button id="map-view" aria-pressed="true">Map</button
+              ><button id="list-view" aria-pressed="false">List</button>
+            </div>
+          </header>
+          <div class="map-meta">
+            <span id="map-summary"
+              >Ancestry appears when a Rootprint is loaded.</span
+            ><span>Lines record parent → child</span>
+          </div>
+          <div id="identity-map" class="identity-map">
+            <div class="empty-map">
+              <svg viewBox="0 0 440 200" aria-hidden="true">
+                <path d="M80 100 L220 45 L360 100 M80 100 L220 155 L360 100" />
+                <rect x="58" y="78" width="44" height="44" />
+                <rect x="198" y="23" width="44" height="44" />
+                <rect x="198" y="133" width="44" height="44" />
+                <rect x="338" y="78" width="44" height="44" />
+              </svg>
+              <p>A recorded relationship, ready to inspect.</p>
+              <span
+                >Run the four-branch example to follow a fork and merge.</span
+              >
+            </div>
+          </div>
+          <div id="object-list" class="object-list" hidden></div>
+          <div class="view-legend">
+            <span><i class="legend-selection"></i>Selected object</span
+            ><span
+              ><i class="legend-check"></i>Checks are reported separately</span
+            ><span id="graph-count">No branches loaded</span>
+          </div>
+        </section>
+        <aside
+          id="inspector"
+          class="inspector"
+          aria-labelledby="inspector-title"
+        >
+          <div class="inspector-heading">
+            <span class="eyebrow">INSPECTOR</span
+            ><span id="inspector-kind">Input</span>
+          </div>
+          <h2 id="inspector-title">Select an object or check.</h2>
+          <div id="inspector-content">
+            <p>
+              Inspect a branch, artifact commitment, check result, or semantic
+              explanation. Selection does not confer verification status.
+            </p>
+            <dl>
+              <dt>Verifier</dt>
+              <dd>Power House v1 compatible browser checks</dd>
+              <dt>Native execution</dt>
+              <dd>Not performed in this browser</dd>
+            </dl>
+          </div>
+        </aside>
+      </div>
+      <section class="checks-section" aria-labelledby="checks-heading">
+        <header class="surface-heading">
+          <div>
+            <span class="eyebrow">FINDINGS</span>
+            <h2 id="checks-heading">Checks and boundaries</h2>
+          </div>
+          <span id="profile-label">No profile executed</span>
+        </header>
+        <div id="checks-list" class="checks-list">
+          <p class="empty-note">
+            Required and optional checks are recorded individually. An
+            unavailable check never inherits a pass.
+          </p>
+        </div>
+      </section>
+      <section class="exploration-row">
+        <div class="mutation-lab">
+          <span class="eyebrow">CONTROLLED COMPARISON</span>
+          <h2>Change a copy. Inspect the difference.</h2>
+          <p>
+            Keep original commitments to localize an alteration, then rebuild
+            the changed core to observe a different internally consistent
+            identity.
+          </p>
+          <div class="mutation-actions">
+            <button id="mutate-core" disabled>Alter core field</button
+            ><button id="mutate-meaning" disabled>Alter meaning</button
+            ><button id="rebuild-core" disabled>Rebuild changed core</button
+            ><button id="restore-example" disabled>Restore original</button>
+          </div>
+          <p id="mutation-detail" class="support-line">
+            Available for the published Rootprint example. Original fixture
+            bytes remain unchanged.
+          </p>
+        </div>
+        <div class="report-tools">
+          <span class="eyebrow">REPRODUCE</span>
+          <h2>Keep the inputs and the reasoning.</h2>
+          <p>
+            A downloaded report records this run. A rerun package retains small
+            inputs and records the digests of larger files for reselection.
+            Reopening always requires fresh checks.
+          </p>
+          <div>
+            <button id="export-report" disabled>Export report</button
+            ><button id="export-package" disabled>Export rerun package</button
+            ><button id="share-view">Copy instrument link</button>
+          </div>
+          <p class="support-line">
+            Exports are explicit local downloads. Instrument links contain no
+            artifact labels, contents or identifiers.
+          </p>
+        </div>
+      </section>
+      <details class="run-log">
+        <summary>Run history <span id="history-count">0 events</span></summary>
+        <ol id="history-list"></ol>
+      </details>
+      <footer class="workspace-footer">
+        <p id="build-identity">Loading verifier identity…</p>
+        <p>
+          MFENX Map and semantic explanations do not control verification
+          results.
+        </p>
+        <a href="/docs/admission/">Model admission and proof boundaries ↗</a
+        ><a href="/slbit.html">Meaning Observatory ↗</a>
+      </footer>
+    </main>
+    <dialog id="observation-dialog">
+      <form method="dialog">
+        <div class="dialog-heading">
+          <h2>Create input observation</h2>
+          <button value="close" aria-label="Close observation">×</button>
+        </div>
+      </form>
+      <p>
+        Record a normalized observation of supplied text or a URL string. This
+        does not fetch the URL, authenticate a publisher, or establish that a
+        claim is true.
+      </p>
+      <label for="observation-input">Text, URL or identity seed</label
+      ><textarea id="observation-input" rows="6" maxlength="131072"></textarea
+      ><button id="record-observation" class="primary">Record locally</button>
+      <div id="observation-result" aria-live="polite"></div>
+    </dialog>
+    <dialog id="world-dialog" aria-labelledby="map-dialog-title">
+      <form method="dialog">
+        <div class="dialog-heading">
+          <h2 id="map-dialog-title">MFENX Map</h2>
+          <button value="close" aria-label="Close MFENX Map">×</button>
+        </div>
+      </form>
+      <p>
+        Explore geography, daylight and local time. Map selection does not
+        locate this verification run.
+      </p>
+      <div id="world-content"></div>
+    </dialog>
+    <div
+      id="workspace-message"
+      role="status"
+      class="workspace-message"
+      hidden
+    ></div>
+    <noscript
+      ><p class="empty-note">
+        Local verification requires JavaScript. Download published artifacts and
+        use the protocol-specific native tools from the
+        <a
+          href="https://github.com/JROChub/power_house/blob/main/docs/verification_guide.md"
+          >Power House reference</a
+        >.
+      </p></noscript
+    >
+    <script type="module" src="/labs/workspace.mjs"></script>
+  </body>
+</html>

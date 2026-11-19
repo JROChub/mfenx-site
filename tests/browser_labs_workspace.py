@@ -260,13 +260,13 @@ def run(root, output):
             assert not page.locator("#world-content iframe").count()
             page.locator("#world-open").click()
             expect(page.locator("#world-content iframe")).to_have_attribute(
-                "src", "/labs/map/"
+                "src", "/labs/map/?instrument=geographic-context-v1"
             )
             frame = page.frame_locator("#world-content iframe")
             expect(frame.locator("body")).to_have_attribute(
                 "data-map-ready", "true", timeout=30000
             )
-            expect(frame.locator("h1")).to_have_text("MFENX Map")
+            expect(frame.locator("h1")).to_have_text("MFENX Geographic Context")
             expect(frame.locator('.map-footer a[href="/labs/"]')).not_to_be_visible()
             frame.locator("#map-search").fill("Tokyo")
             frame.locator("#search-results button").first.click()
@@ -290,7 +290,7 @@ def run(root, output):
             full_map.on("pageerror", lambda e: errors.append(str(e)))
             full_map.wait_for_selector("body[data-map-ready=true]")
             expect(full_map).to_have_url(origin + "/labs/map/")
-            expect(full_map.locator("h1")).to_have_text("MFENX Map")
+            expect(full_map.locator("h1")).to_have_text("MFENX Geographic Context")
             expect(full_map.locator('.map-footer a[href="/labs/"]')).to_be_visible()
             assert full_map.evaluate("window.opener===null")
             full_map.close()

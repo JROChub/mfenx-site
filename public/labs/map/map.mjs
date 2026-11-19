@@ -12,6 +12,24 @@ import {
   clamp,
 } from "./math.mjs";
 if (window.self !== window.top) document.body.dataset.embedded = "true";
+const contextProtocol = window.self !== window.top &&
+  new URL(location.href).searchParams.get("instrument") === "geographic-context-v1";
+function notifyContext(status) {
+  if (contextProtocol)
+    window.parent.postMessage({type: "mfenx.geographic-context/state", status}, location.origin);
+}
+window.addEventListener("keydown", event => {
+  if (!contextProtocol || event.key !== "Escape") return;
+  event.preventDefault();
+  event.stopPropagation();
+  const results = document.getElementById("search-results");
+  if (!results.hidden) {
+    results.hidden = true;
+    document.getElementById("map-search").focus();
+    return;
+  }
+  window.parent.postMessage({type: "mfenx.geographic-context/close"}, location.origin);
+}, true);
 const d3 = globalThis.d3,
   $ = (id) => document.getElementById(id),
   node = (tag, value = "", cls = "") => {
@@ -1134,6 +1152,7 @@ async function load() {
     renderInspector();
     schedule();
     document.body.dataset.mapReady = "true";
+    notifyContext("ready");
   } catch (error) {
     state.error = error.message;
     const box = node("div", "", "map-error");
@@ -1150,6 +1169,7 @@ async function load() {
     $("map-canvas").parentElement.append(box);
     $("render-status").textContent = "Geographic layer unavailable";
     document.body.dataset.mapReady = "limited";
+    notifyContext("limited");
   }
 }
 if (!ctx) {

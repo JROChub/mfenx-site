@@ -140,7 +140,10 @@ jobs:
       - name: Exercise Labs input freshness, scoped results and reproducible exports
         run: .site-test-venv/bin/python tests/browser_labs_workspace.py --root public
 
-      - name: Exercise MFENX Map geography, time, exports and rendering boundaries
+      - name: Exercise geographic instrument entry, focus, readiness and recovery
+        run: .site-test-venv/bin/python tests/browser_geographic_context.py --root public
+
+      - name: Exercise geographic context projections, time, exports and rendering boundaries
         run: .site-test-venv/bin/python tests/browser_mfenx_map.py --root public
 
       - name: Exercise research instruments and unavailable service states

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke="#365d7e" stroke-width="1.25" stroke-linecap="round">
+  <title>Geographic meridian</title>
+  <path d="M25.9 4.5A16.5 16.5 0 1 1 23.5 3.87"/>
+  <ellipse cx="20" cy="20" rx="7" ry="16.5" transform="rotate(-18 20 20)" opacity=".7"/>
+  <path d="M4.2 15.3C11 22 27 25 35.8 24.7" opacity=".55"/>
+  <path d="M14.9 4.3C28 8 30 30 25.1 35.7" stroke="#187f96"/>
+  <circle cx="25" cy="4.3" r="1.5" fill="#187f96" stroke="none"/>
+</svg>
