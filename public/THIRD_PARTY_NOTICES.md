@@ -43,7 +43,7 @@ the ISC license; the bundled GeographicLib MIT notice is also retained in
 https://github.com/d3/d3-geo and https://github.com/d3/d3-array. Exact local
 digests and package sources are recorded in `labs/map/sources.json`.
 
-MFENX Map cartography
+MFENX Geographic Context cartography
 
 Country geometry is derived from Natural Earth’s public-domain 1:50m Admin 0
 dataset. The source revision, upstream digest, selected display properties,

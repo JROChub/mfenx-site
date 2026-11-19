@@ -1485,20 +1485,21 @@ $("observation-input").addEventListener("input", () => {
   state.observationRevision++;
   $("observation-result").replaceChildren();
 });
-$("world-open").addEventListener("click", () => {
-  if (!$("world-content").children.length) {
-    const frame = document.createElement("iframe");
-    frame.src = "/labs/map/";
-    frame.title = "MFENX Map";
-    frame.referrerPolicy = "no-referrer";
-    frame.setAttribute(
-      "sandbox",
-      "allow-scripts allow-same-origin allow-downloads allow-popups allow-popups-to-escape-sandbox",
-    );
-    $("world-content").append(frame);
-  }
-  $("world-dialog").showModal();
-});
+
+// Keep already-cached workspace documents functional during the entry migration.
+if (!document.getElementById("context-loading")) {
+  $("world-open").addEventListener("click", () => {
+    if (!$("world-content").children.length) {
+      const frame = document.createElement("iframe");
+      frame.src = "/labs/map/";
+      frame.title = "MFENX Geographic Context";
+      frame.referrerPolicy = "no-referrer";
+      frame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-downloads allow-popups allow-popups-to-escape-sandbox");
+      $("world-content").append(frame);
+    }
+    $("world-dialog").showModal();
+  });
+}
 for (const dialog of document.querySelectorAll("dialog"))
   dialog.addEventListener("click", (e) => {
     if (e.target === dialog) {

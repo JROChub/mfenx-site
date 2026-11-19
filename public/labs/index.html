@@ -16,6 +16,7 @@
     <link rel="icon" href="/favicon.ico" />
     <link rel="stylesheet" href="/gate.css?v=20260926-instrument" />
     <link rel="stylesheet" href="/labs/workspace.css" />
+    <link rel="stylesheet" href="/labs/geographic-context.css" />
   </head>
   <body>
     <a class="skip-link" href="#research-workspace"
@@ -42,11 +43,11 @@
           </p>
         </div>
         <div class="intro-note">
-          <span class="local-dot"></span>Local artifact processing<button
-            type="button"
-            id="world-open"
-          >
-            MFENX Map ↗
+          <span class="local-processing"><span class="local-dot" aria-hidden="true"></span>Local artifact processing</span>
+          <button type="button" id="world-open" class="context-launcher" aria-haspopup="dialog" aria-controls="world-dialog" aria-expanded="false" aria-label="MFENX Geographic Context">
+            <span class="context-mark" aria-hidden="true"><img src="/labs/geographic-context-mark.svg" width="40" height="40" alt="" /></span>
+            <span class="context-label"><span class="context-brand">MFENX</span><span>Geographic Context</span></span>
+            <svg class="context-enter" viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5" /></svg>
           </button>
         </div>
       </section>
@@ -256,7 +257,7 @@
       <footer class="workspace-footer">
         <p id="build-identity">Loading verifier identity…</p>
         <p>
-          MFENX Map and semantic explanations do not control verification
+          Geographic context and semantic explanations do not control verification
           results.
         </p>
         <a href="/docs/admission/">Model admission and proof boundaries ↗</a
@@ -280,18 +281,17 @@
       ><button id="record-observation" class="primary">Record locally</button>
       <div id="observation-result" aria-live="polite"></div>
     </dialog>
-    <dialog id="world-dialog" aria-labelledby="map-dialog-title">
-      <form method="dialog">
-        <div class="dialog-heading">
-          <h2 id="map-dialog-title">MFENX Map</h2>
-          <button value="close" aria-label="Close MFENX Map">×</button>
+    <dialog id="world-dialog" aria-labelledby="map-dialog-title" aria-describedby="context-description">
+      <div class="context-shell">
+        <header class="context-heading">
+          <div class="context-heading-title"><img src="/labs/geographic-context-mark.svg" width="36" height="36" alt="" /><div><h2 id="map-dialog-title">MFENX Geographic Context</h2><p id="context-description">Explore geography, daylight and local time. Selection does not locate this verification run.</p></div></div>
+          <form method="dialog"><button id="context-close" value="close" aria-label="Close MFENX Geographic Context" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg></button></form>
+        </header>
+        <div class="context-surface">
+          <div id="context-loading" class="context-loading" role="status"><img src="/labs/geographic-context-mark.svg" width="64" height="64" alt="" /><p id="context-load-message">Opening geographic context…</p><button id="context-retry" hidden>Retry instrument</button><a href="/labs/map/" target="_blank" rel="noopener">Open separately</a></div>
+          <div id="world-content"></div>
         </div>
-      </form>
-      <p>
-        Explore geography, daylight and local time. Map selection does not
-        locate this verification run.
-      </p>
-      <div id="world-content"></div>
+      </div>
     </dialog>
     <div
       id="workspace-message"
@@ -309,6 +309,7 @@
         >.
       </p></noscript
     >
-    <script type="module" src="/labs/workspace.mjs"></script>
+    <script type="module" src="/labs/workspace.mjs?v=geographic-context-20261118"></script>
+    <script type="module" src="/labs/geographic-context.mjs?v=geographic-context-20261118"></script>
   </body>
 </html>

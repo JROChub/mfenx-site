@@ -10,26 +10,26 @@
     <title>MFENX</title>
     <meta
       name="description"
-      content="MFENX Map: inspect geography, compare local time and explore the changing boundary between day and night."
+      content="MFENX Geographic Context: inspect geography, compare local time and explore the changing boundary between day and night."
     />
     <link rel="canonical" href="https://mfenx.com/labs/map/" />
     <link rel="icon" href="/favicon.ico" />
-    <link rel="stylesheet" href="/labs/map/map.css" />
+    <link rel="stylesheet" href="/labs/map/map.css?v=geographic-context-20261118" />
   </head>
   <body>
-    <a class="skip-link" href="#map-workspace">Skip to MFENX Map</a>
+    <a class="skip-link" href="#map-workspace">Skip to MFENX Geographic Context</a>
     <main id="map-workspace" tabindex="-1">
       <header class="map-header">
         <div class="map-brand">
           <a href="/labs/" aria-label="Return to verification workspace"
-            >MFENX</a
+            ><img class="geographic-brand-mark" src="/labs/geographic-context-mark.svg" width="32" height="32" alt="" /></a
           ><span class="divider"></span>
-          <h1>MFENX Map</h1>
+          <h1>MFENX Geographic Context</h1>
         </div>
         <div class="header-links">
           <span>Geography · light · local time</span
           ><a href="/labs/map/" target="_blank" rel="noopener" id="full-map"
-            >Open full map ↗</a
+            >Open full view ↗</a
           >
         </div>
       </header>
@@ -232,7 +232,7 @@
     </main>
     <noscript
       ><p>
-        MFENX Map requires JavaScript for local geographic inspection and
+        MFENX Geographic Context requires JavaScript for local geographic inspection and
         calculations.
         <a href="/labs/map/sources.json"
           >Inspect the geographic source inventory.</a
@@ -241,6 +241,6 @@
     >
     <script src="/vendor/d3/d3-array.min.js"></script>
     <script src="/vendor/d3/d3-geo.min.js"></script>
-    <script type="module" src="/labs/map/map.mjs"></script>
+    <script type="module" src="/labs/map/map.mjs?v=geographic-context-20261118"></script>
   </body>
 </html>
