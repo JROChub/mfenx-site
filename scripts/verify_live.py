@@ -65,6 +65,19 @@ def request_bytes(url: str, timeout: float = 30.0) -> tuple[int, bytes, str]:
         return exc.code, exc.read(), exc.geturl()
 
 
+def request_object_digest(url: str, timeout: float = 30.0) -> tuple[int, str, str]:
+    request = Request(
+        url,
+        method="HEAD",
+        headers={"Cache-Control": "no-cache", "User-Agent": "mfenx-production-verifier/1"},
+    )
+    try:
+        with urlopen(request, timeout=timeout) as response:
+            return response.status, response.headers.get("X-MFENX-Object", ""), response.geturl()
+    except HTTPError as exc:
+        return exc.code, "", exc.geturl()
+
+
 def public_files(root: Path) -> list[Path]:
     return sorted(
         path
@@ -85,6 +98,30 @@ def live_url(origin: str, relative: str) -> str:
 def same_origin(origin: str, final_url: str) -> bool:
     expected, actual = urlsplit(origin), urlsplit(final_url)
     return (actual.scheme, actual.netloc) == (expected.scheme, expected.netloc)
+
+
+def verify_object(root: Path, origin: str, path: Path) -> str | None:
+    """Compare the digest the publication service computed for the served object."""
+    relative = path.relative_to(root).as_posix()
+    expected = "sha256:" + hashlib.sha256(path.read_bytes()).hexdigest()
+    url = live_url(origin, relative)
+    last = "no response"
+    for delay in (0.0, 1.0, 2.0, 4.0):
+        if delay:
+            time.sleep(delay)
+        try:
+            status, observed, final_url = request_object_digest(url)
+        except (TimeoutError, URLError) as exc:
+            last = f"request failed: {exc}"
+            continue
+        if not same_origin(origin, final_url):
+            return f"{relative}: redirected outside canonical origin to {final_url}"
+        if status == 200 and observed == expected:
+            return None
+        last = f"HTTP {status}, object digest {observed or 'absent'} (expected {expected})"
+        if status != 429 and not 500 <= status <= 599:
+            break
+    return f"{relative}: {last}"
 
 
 def verify_file(root: Path, origin: str, path: Path) -> str | None:
@@ -170,6 +207,11 @@ def main() -> int:
     parser.add_argument("--attempts", type=int, default=12)
     parser.add_argument("--interval", type=float, default=10.0)
     parser.add_argument("--workers", type=int, default=8)
+    parser.add_argument(
+        "--download-limit",
+        type=int,
+        help="download and hash files up to this many bytes; compare the served object digest for larger files",
+    )
     args = parser.parse_args()
 
     root = args.root.resolve()
@@ -187,7 +229,12 @@ def main() -> int:
     errors: list[str] = verify_blocked(args.origin)
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
         futures = {
-            pool.submit(verify_file, root, args.origin, path): path
+            pool.submit(
+                verify_object
+                if args.download_limit is not None and path.stat().st_size > args.download_limit
+                else verify_file,
+                root, args.origin, path,
+            ): path
             for path in files
         }
         for future in as_completed(futures):
