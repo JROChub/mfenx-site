@@ -280,6 +280,7 @@ jobs:
           --attempts 12
           --interval 10
           --workers 2
+          --download-limit 131072
 
   qualification-reproduction:
     name: Fresh qualification installation and native rejection
