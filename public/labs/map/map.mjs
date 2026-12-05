@@ -14,10 +14,16 @@ import {
 if (window.self !== window.top) document.body.dataset.embedded = "true";
 const contextProtocol = window.self !== window.top &&
   new URL(location.href).searchParams.get("instrument") === "geographic-context-v1";
-function notifyContext(status) {
+let contextStatus = "loading";
+function notifyContext(status, received = 0) {
+  contextStatus = status;
   if (contextProtocol)
-    window.parent.postMessage({type: "mfenx.geographic-context/state", status}, location.origin);
+    window.parent.postMessage({type: "mfenx.geographic-context/state", status, received}, location.origin);
 }
+window.addEventListener("message", event => {
+  if (contextProtocol && event.origin === location.origin && event.source === window.parent &&
+      event.data?.type === "mfenx.geographic-context/ping") notifyContext(contextStatus);
+});
 window.addEventListener("keydown", event => {
   if (!contextProtocol || event.key !== "Escape") return;
   event.preventDefault();
@@ -1062,7 +1068,7 @@ setInterval(() => {
     schedule();
   }
 }, 1000);
-async function boundedBody(response, max) {
+async function boundedBody(response, max, progress) {
   if (Number(response.headers.get("Content-Length")) > max)
     throw Error("Geographic source exceeds its size limit.");
   const reader = response.body?.getReader();
@@ -1076,6 +1082,7 @@ async function boundedBody(response, max) {
       size += part.value.length;
       if (size > max) throw Error("Geographic source exceeds its size limit.");
       chunks.push(part.value);
+      progress?.(part.value.length);
     }
   } catch (e) {
     await reader.cancel().catch(() => {});
@@ -1089,19 +1096,34 @@ async function boundedBody(response, max) {
   }
   return bytes;
 }
+let loadSequence = 0, loadController = null;
 async function load() {
+  const sequence = ++loadSequence;
+  loadController?.abort();
+  const controller = new AbortController();
+  loadController = controller;
+  let received = 0, lastProgress = 0;
+  const progress = size => {
+    if (sequence !== loadSequence) return;
+    received += size;
+    if (performance.now() - lastProgress > 100) {
+      lastProgress = performance.now();
+      notifyContext("loading", received);
+    }
+  };
+  notifyContext("loading");
   try {
     const [response, manifestResponse, displayResponse] = await Promise.all([
-      fetch("/labs/map/countries.geojson"),
-      fetch("/labs/map/sources.json"),
-      fetch("/labs/map/countries-display.geojson"),
+      fetch("/labs/map/countries.geojson", {signal: controller.signal}),
+      fetch("/labs/map/sources.json", {signal: controller.signal}),
+      fetch("/labs/map/countries-display.geojson", {signal: controller.signal}),
     ]);
     if (!response.ok || !manifestResponse.ok || !displayResponse.ok)
       throw Error("Geographic source unavailable.");
     const [bytes, displayBytes, manifestBytes] = await Promise.all([
-      boundedBody(response, 4000000),
-      boundedBody(displayResponse, 2000000),
-      boundedBody(manifestResponse, 64000),
+      boundedBody(response, 4000000, progress),
+      boundedBody(displayResponse, 2000000, progress),
+      boundedBody(manifestResponse, 64000, progress),
     ]);
     const manifest = JSON.parse(
         new TextDecoder("utf-8", { fatal: true }).decode(manifestBytes),
@@ -1132,6 +1154,7 @@ async function load() {
       ).sha256
     )
       throw Error("Display geography differs from its recorded digest.");
+    if (sequence !== loadSequence) return;
     state.display = JSON.parse(new TextDecoder().decode(displayBytes)).features;
     state.features = geo.features;
     const byId = new Map();
@@ -1154,6 +1177,8 @@ async function load() {
     document.body.dataset.mapReady = "true";
     notifyContext("ready");
   } catch (error) {
+    if (sequence !== loadSequence || error.name === "AbortError") return;
+    controller.abort();
     state.error = error.message;
     const box = node("div", "", "map-error");
     box.append(

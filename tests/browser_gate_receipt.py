@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import functools
 import http.server
+import hashlib
 import json
 from pathlib import Path
 import threading
@@ -15,6 +16,61 @@ from playwright.sync_api import sync_playwright, expect
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *_args):
         pass
+
+
+def check_local_bindings(page, fixture: Path, approved_contract: str):
+    """Exercise and retain the visible decisions for one local ONNX release."""
+    model = (fixture / "model.onnx").read_bytes()
+    altered = model[:-1] + bytes([model[-1] ^ 1])
+    wrong_contract = "sha256:" + ("0" if approved_contract != "sha256:" + "0" * 64 else "1") * 64
+    page.locator("#receipt").set_input_files(fixture / "release-receipt.json")
+    page.locator("#trust-key").set_input_files(fixture / "issuer-public.der")
+    page.locator("summary").filter(has_text="Check an approved contract").click()
+    results = {}
+    accepted = "Signature verified."
+    rejected = "Not verified."
+    for name, data, policy, title, artifact, contract in (
+        ("approved", model, approved_contract, accepted, "Exact artifact match", "Approved digest match"),
+        ("other-contract", model, wrong_contract, rejected, "Exact artifact match", "Contract mismatch"),
+        ("other-length", model[:-1], approved_contract, rejected, "Model mismatch", "Approved digest match"),
+        ("other-digest", altered, approved_contract, rejected, "Model mismatch", "Approved digest match"),
+        ("both-differ", altered, wrong_contract, rejected, "Model mismatch", "Contract mismatch"),
+        ("missing-model", None, wrong_contract, rejected, "Model not supplied", "Contract mismatch"),
+        ("restored", model, approved_contract, accepted, "Exact artifact match", "Approved digest match"),
+    ):
+        file = [] if data is None else {"name": "candidate.onnx", "mimeType": "application/octet-stream", "buffer": data}
+        page.locator("#model").set_input_files(file)
+        page.locator("#contract-digest").fill(policy)
+        expect(page.locator("#result-root")).to_be_hidden()
+        page.get_by_role("button", name="Verify locally").click()
+        expect(page.locator("#result-title")).to_have_text(title)
+        expect(page.locator("#check-signature")).to_have_text("Trusted-key match")
+        expect(page.locator("#check-artifact")).to_have_text(artifact)
+        expect(page.locator("#check-contract")).to_have_text(contract)
+        expect(page.locator("#check-replay")).to_have_text("Not performed")
+        panel = page.locator("#result-root").inner_text()
+        if data == altered:
+            for label, raw in (("Signed", model), ("Supplied", altered)):
+                assert f"{label} model digest: sha256:{hashlib.sha256(raw).hexdigest()}" in panel
+        if name == "other-length":
+            assert f"Signed model length: {len(model)} bytes" in panel
+            assert f"Supplied model length: {len(model) - 1} bytes" in panel
+        if policy == wrong_contract:
+            assert f"Signed contract: {approved_contract}" in panel and f"Approved contract: {wrong_contract}" in panel
+        if title == rejected:
+            expect(page.locator("#result-state")).to_have_text("CHECK REJECTED")
+            expect(page.locator("#receipt-details")).to_be_hidden()
+        results[name] = page.locator("#result").inner_text()
+
+    other_key = fixture.parents[1] / "evidence/public-models/proof-issuer-public.der"
+    page.locator("#trust-key").set_input_files(other_key)
+    page.get_by_role("button", name="Verify locally").click()
+    expect(page.locator("#result-title")).to_have_text(rejected)
+    for field in ("signature", "artifact", "contract", "behavior"):
+        expect(page.locator("#check-" + field)).to_have_text("Not checked")
+    expect(page.locator("#result-root")).to_be_hidden()
+    results["other-issuer"] = page.locator("#result").inner_text()
+    return results
 
 
 def run(root: Path, chromium: str | None, output: Path | None) -> None:
@@ -50,6 +106,8 @@ def run(root: Path, chromium: str | None, output: Path | None) -> None:
                         page.screenshot(path=str(output / f"{route.strip('/') or 'home'}-{width}.png"), full_page=True)
 
             page.goto(origin + "/verify/")
+            check_local_bindings(page, fixture, "sha256:31587e9fc67667b1640703b97aa7fdaa452d35e3a8a845c3ddc7375c0f1f5ff2")
+            page.goto(origin + "/verify/")
             page.get_by_role("button", name="Load the measured example").click()
             expect(page.locator("#result-title")).to_have_text("Signature verified.")
             expect(page.locator("#check-artifact")).to_have_text("Exact artifact match")
@@ -58,6 +116,13 @@ def run(root: Path, chromium: str | None, output: Path | None) -> None:
             expect(page.locator("#result-state")).to_contain_text("DEMONSTRATION KEY")
             if output:
                 page.screenshot(path=str(output / "verified-example-1440.png"), full_page=True)
+            page.locator("summary").filter(has_text="Check an approved contract").click()
+            page.locator("#contract-digest").fill("sha256:" + "0" * 64)
+            expect(page.locator("#input-note")).to_contain_text("demonstration key")
+            page.get_by_role("button", name="Verify locally").click()
+            expect(page.locator("#result-state")).to_have_text("CHECK REJECTED · DEMONSTRATION KEY")
+            expect(page.locator("#check-contract")).to_have_text("Contract mismatch")
+            page.locator("summary").filter(has_text="Check an approved contract").click()
             page.get_by_role("button", name="Clear inputs").click()
             expect(page.locator("#result-title")).to_have_text("Awaiting a receipt.")
             expect(page.locator("#receipt-details")).to_be_hidden()
@@ -85,7 +150,8 @@ def run(root: Path, chromium: str | None, output: Path | None) -> None:
             expect(page.locator("#result-title")).to_have_text("Not verified.")
             expect(page.locator("#result-summary")).to_contain_text("Artifact does not match")
             expect(page.locator("#receipt-details")).to_be_hidden()
-            expect(page.locator("#check-signature")).to_have_text("Not checked")
+            expect(page.locator("#check-signature")).to_have_text("Trusted-key match")
+            expect(page.locator("#check-artifact")).to_have_text("Model mismatch")
             page.locator("#model").set_input_files([])
 
             wrong_key = {"name": "wrong.der", "mimeType": "application/octet-stream", "buffer": b"not the issuer key"}

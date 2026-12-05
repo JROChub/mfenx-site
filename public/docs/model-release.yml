@@ -36,7 +36,6 @@ jobs:
           printf '%s  %s\n' '62e287f10189599535533be8fce506e5c9f2dd6c86d84d882d8e51499c544704' "$wheel" | sha256sum --check --strict
           python3 -m venv "$RUNNER_TEMP/mfenx-gate"
           "$RUNNER_TEMP/mfenx-gate/bin/python" -m pip install --disable-pip-version-check "$wheel"
-          printf '%s\n' "$RUNNER_TEMP/mfenx-gate/bin" >> "$GITHUB_PATH"
 
       - name: Write independently approved public trust
         shell: bash
@@ -50,9 +49,17 @@ jobs:
           printf '%s' "$MFENX_TRUST_SPKI" | base64 --decode > "$RUNNER_TEMP/mfenx-issuer.der"
 
       - name: Verify receipt, artifact and approved contract
-        uses: JROChub/model-gate-action@a88ca3afa8246918f67a37e4c0417ef42f12d39a
-        with:
-          receipt: release/release-receipt.json
-          model: release/model.onnx
-          trusted-public-key: ${{ runner.temp }}/mfenx-issuer.der
-          approved-contract-sha256: ${{ vars.MODEL_RELEASE_CONTRACT_SHA256 }}
+        shell: bash
+        env:
+          MFENX_RECEIPT: release/release-receipt.json
+          MFENX_MODEL: release/model.onnx
+          MFENX_APPROVED_CONTRACT: ${{ vars.MODEL_RELEASE_CONTRACT_SHA256 }}
+        run: |
+          set -euo pipefail
+          gate="$RUNNER_TEMP/mfenx-gate/bin/mfenx-gate"
+          test "$("$gate" --version)" = 'mfenx-gate 1.3.1'
+          exec "$gate" verify \
+            --trusted-public-key="$RUNNER_TEMP/mfenx-issuer.der" \
+            --model="$MFENX_MODEL" \
+            --expected-contract-sha256="$MFENX_APPROVED_CONTRACT" \
+            -- "$MFENX_RECEIPT"

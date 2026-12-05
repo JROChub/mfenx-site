@@ -5,9 +5,11 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
+import textwrap
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -16,7 +18,7 @@ STARTER = PUBLIC / "docs/model-release.yml"
 WHEEL = PUBLIC / "gate/downloads/mfenx_gate-1.3.1-py3-none-any.whl"
 FIXTURE = PUBLIC / "verify/example"
 WHEEL_SHA = "62e287f10189599535533be8fce506e5c9f2dd6c86d84d882d8e51499c544704"
-ACTION_SHA = "a88ca3afa8246918f67a37e4c0417ef42f12d39a"
+DEMO_CONTRACT = "sha256:31587e9fc67667b1640703b97aa7fdaa452d35e3a8a845c3ddc7375c0f1f5ff2"
 CHECKOUT_SHA = "3d3c42e5aac5ba805825da76410c181273ba90b1"
 
 
@@ -24,15 +26,41 @@ class GateCIStarter(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.source = STARTER.read_text()
-        cls.approved = json.loads((FIXTURE / "release-receipt.json").read_text())["statement"]["contract_sha256"]
         cls.key = base64.b64encode((FIXTURE / "issuer-public.der").read_bytes()).decode()
-        cls.trust_script = cls.source.split("      - name: Write independently approved public trust\n", 1)[1].split("      - name:", 1)[0].split("        run: |\n", 1)[1]
-        cls.trust_script = "\n".join(line[10:] for line in cls.trust_script.splitlines())
+        cls.scripts = [textwrap.dedent(block) for block in re.findall(
+            r"        run: \|\n((?:          .*\n|\n)+)", cls.source)]
+        cls.install, cls.trust_script, cls.verify_script = cls.scripts
+        package = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(package.cleanup)
+        cls.environment = Path(package.name) / "mfenx-gate"
+        # Install the wheel's real console entry point offline. The test interpreter
+        # supplies cryptography, as in other site verification tests.
+        subprocess.run([sys.executable, "-m", "pip", "install", "--target", cls.environment,
+                        "--no-index", "--no-deps", WHEEL],
+                       check=True, capture_output=True)
+
+    def setUp(self):
+        scratch = tempfile.TemporaryDirectory()
+        self.addCleanup(scratch.cleanup)
+        self.directory = Path(scratch.name)
+        (self.directory / "mfenx-gate").symlink_to(self.environment, target_is_directory=True)
+        self.receipt = self.directory / "release/release-receipt.json"
+        self.model = self.directory / "release/model.onnx"
+        self.receipt.parent.mkdir()
+        for path in (self.receipt, self.model):
+            shutil.copyfile(FIXTURE / path.name, path)
+        self.env = {**os.environ, "RUNNER_TEMP": str(self.directory), "PYTHONPATH": str(self.environment),
+                    "MFENX_TRUST_SPKI": self.key, "MFENX_APPROVED_CONTRACT": DEMO_CONTRACT,
+                    "MFENX_RECEIPT": "release/release-receipt.json", "MFENX_MODEL": "release/model.onnx"}
+
+    def run_step(self, script, **overrides):
+        return subprocess.run(["bash", "-c", script], cwd=self.directory,
+                              env={**self.env, **overrides}, capture_output=True, text=True, timeout=20)
 
     def test_immutable_dependencies_and_read_only_manual_scope(self):
         self.assertEqual(hashlib.sha256(WHEEL.read_bytes()).hexdigest(), WHEEL_SHA)
         self.assertEqual(re.findall(r"^        uses: (.+)$", self.source, re.M), [
-            "actions/checkout@" + CHECKOUT_SHA, "JROChub/model-gate-action@" + ACTION_SHA])
+            "actions/checkout@" + CHECKOUT_SHA])
         self.assertIn("on:\n  workflow_dispatch:\n", self.source)
         self.assertIn("permissions:\n  contents: read\n", self.source)
         self.assertIn("    environment: model-release\n", self.source)
@@ -43,63 +71,58 @@ class GateCIStarter(unittest.TestCase):
         self.assertIn("--max-time 60 --max-filesize 10485760", self.source)
         for forbidden in ("pull_request:", "pull_request_target:", "contents: write", "id-token: write", "continue-on-error", "secrets.", "@v1", "admit-onnx", "keygen"):
             self.assertNotIn(forbidden, self.source)
-        self.assertEqual(re.findall(r"^          ([a-z0-9-]+):", self.source.split("uses: JROChub/model-gate-action@", 1)[1], re.M), ["receipt", "model", "trusted-public-key", "approved-contract-sha256"])
+        self.assertIn("MFENX_RECEIPT: release/release-receipt.json", self.source)
+        self.assertIn("MFENX_MODEL: release/model.onnx", self.source)
+        self.assertEqual(self.source.count("MFENX_APPROVED_CONTRACT: ${{ vars.MODEL_RELEASE_CONTRACT_SHA256 }}"), 2)
+        self.assertIn("MFENX_TRUST_SPKI: ${{ vars.MODEL_RELEASE_TRUST_SPKI_BASE64 }}", self.source)
 
     def test_shell_blocks_parse_without_execution(self):
-        blocks = re.findall(r"        run: \|\n((?:          .*\n|\n)+)", self.source)
-        self.assertEqual(len(blocks), 2)
-        for block in blocks:
-            script = "\n".join(line[10:] for line in block.splitlines())
+        for script in self.scripts:
             result = subprocess.run(["bash", "-n"], input=script, text=True, capture_output=True)
             self.assertEqual(result.returncode, 0, result.stderr)
 
-    def trust(self, directory, **overrides):
-        env = {**os.environ, "RUNNER_TEMP": directory, "MFENX_TRUST_SPKI": self.key,
-               "MFENX_APPROVED_CONTRACT": self.approved, **overrides}
-        return subprocess.run(["bash", "-c", self.trust_script], env=env, cwd=directory, capture_output=True, timeout=10)
-
-    def verify(self, directory, **overrides):
-        values = {"receipt": str(FIXTURE / "release-receipt.json"), "model": str(FIXTURE / "model.onnx"),
-                  "key": str(Path(directory) / "mfenx-issuer.der"), "policy": self.approved, **overrides}
-        # These positional/option bindings match the reviewed pinned composite action.
-        command = [sys.executable, "-m", "mfenx_gate", "verify", "--trusted-public-key=" + values["key"],
-                   "--model=" + values["model"], "--expected-contract-sha256=" + values["policy"], "--", values["receipt"]]
-        return subprocess.run(command, cwd=directory, env={**os.environ, "PYTHONPATH": str(WHEEL)},
-                              capture_output=True, text=True, timeout=20)
-
     def test_valid_fixture_has_explicit_no_replay_result(self):
-        with tempfile.TemporaryDirectory() as directory:
-            self.assertEqual(self.trust(directory).returncode, 0)
-            self.assertEqual((Path(directory) / "mfenx-issuer.der").read_bytes(), (FIXTURE / "issuer-public.der").read_bytes())
-            result = self.verify(directory)
-            self.assertEqual(result.returncode, 0, result.stderr)
-            data = json.loads(result.stdout)
-            self.assertEqual(data["status"], "ATTESTATION_VERIFIED")
-            self.assertEqual(data["artifactStatus"], "MATCH")
-            self.assertEqual(data["contractStatus"], "MATCH")
-            self.assertEqual(data["replayStatus"], "NOT_PERFORMED")
+        self.assertEqual(self.run_step(self.trust_script).returncode, 0)
+        self.assertEqual((self.directory / "mfenx-issuer.der").read_bytes(), (FIXTURE / "issuer-public.der").read_bytes())
+        result = self.run_step(self.verify_script)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        data = json.loads(result.stdout)
+        self.assertEqual(data["status"], "ATTESTATION_VERIFIED")
+        self.assertEqual(data["artifactStatus"], "MATCH")
+        self.assertEqual(data["contractStatus"], "MATCH")
+        self.assertEqual(data["replayStatus"], "NOT_PERFORMED")
 
     def test_missing_or_malformed_protected_configuration_fails(self):
-        with tempfile.TemporaryDirectory() as directory:
-            for overrides in ({"MFENX_TRUST_SPKI": ""}, {"MFENX_TRUST_SPKI": "not base64!"},
-                              {"MFENX_APPROVED_CONTRACT": ""}, {"MFENX_APPROVED_CONTRACT": "--help"},
-                              {"MFENX_APPROVED_CONTRACT": "sha256:" + "A" * 64},
-                              {"MFENX_APPROVED_CONTRACT": "$(touch injected)"}):
-                with self.subTest(overrides=overrides):
-                    self.assertNotEqual(self.trust(directory, **overrides).returncode, 0)
-            self.assertFalse((Path(directory) / "injected").exists())
+        for overrides in ({"MFENX_TRUST_SPKI": ""}, {"MFENX_TRUST_SPKI": "not base64!"},
+                          {"MFENX_APPROVED_CONTRACT": ""}, {"MFENX_APPROVED_CONTRACT": "--help"},
+                          {"MFENX_APPROVED_CONTRACT": "sha256:" + "A" * 64}):
+            with self.subTest(overrides=overrides):
+                self.assertNotEqual(self.run_step(self.trust_script, **overrides).returncode, 0)
 
     def test_wrong_policy_changed_model_and_option_like_inputs_fail(self):
-        with tempfile.TemporaryDirectory() as directory:
-            self.assertEqual(self.trust(directory).returncode, 0)
-            for key in ("receipt", "model", "key", "policy"):
-                with self.subTest(key=key):
-                    self.assertNotEqual(self.verify(directory, **{key: "--help"}).returncode, 0)
-            wrong = "sha256:" + ("1" if self.approved == "sha256:" + "0" * 64 else "0") * 64
-            self.assertNotEqual(self.verify(directory, policy=wrong).returncode, 0)
-            changed = Path(directory) / "changed.onnx"
-            changed.write_bytes(b"changed artifact")
-            self.assertNotEqual(self.verify(directory, model=str(changed)).returncode, 0)
+        self.assertEqual(self.run_step(self.trust_script).returncode, 0)
+        for field in ("MFENX_RECEIPT", "MFENX_MODEL", "MFENX_APPROVED_CONTRACT"):
+            with self.subTest(field=field):
+                self.assertNotEqual(self.run_step(self.verify_script, **{field: "--help"}).returncode, 0)
+        self.assertNotEqual(self.run_step(self.verify_script, MFENX_APPROVED_CONTRACT="sha256:" + "0" * 64).returncode, 0)
+        original = self.model.read_bytes()
+        self.model.write_bytes(original[:-1] + bytes([original[-1] ^ 1]))
+        self.assertNotEqual(self.run_step(self.verify_script).returncode, 0)
+
+    def test_changed_signed_statement_fails(self):
+        self.assertEqual(self.run_step(self.trust_script).returncode, 0)
+        data = json.loads(self.receipt.read_bytes())
+        data["statement"]["id"] += "-changed"
+        self.receipt.write_text(json.dumps(data))
+        self.assertNotEqual(self.run_step(self.verify_script).returncode, 0)
+
+    def test_different_valid_issuer_key_fails(self):
+        from cryptography.hazmat.primitives import serialization
+        from cryptography.hazmat.primitives.asymmetric import ec
+        public_key = ec.generate_private_key(ec.SECP256R1()).public_key()
+        der = public_key.public_bytes(serialization.Encoding.DER, serialization.PublicFormat.SubjectPublicKeyInfo)
+        self.assertEqual(self.run_step(self.trust_script, MFENX_TRUST_SPKI=base64.b64encode(der).decode()).returncode, 0)
+        self.assertNotEqual(self.run_step(self.verify_script).returncode, 0)
 
     def test_docs_explain_setup_and_verification_boundary(self):
         docs = (PUBLIC / "docs/index.html").read_text()

@@ -244,21 +244,13 @@ mfenx-gate issue-integrity \
             not need a network anchor or hosted account for a local check.
           </p>
           <p>
-            For GitHub workflows, use the
-            <a href="https://github.com/JROChub/model-gate-action"
-              >MFENX model-gate action</a
-            >. It checks the signed receipt, supplied model and approved contract
-            digest. Provision the trusted public key and contract digest through
-            protected release configuration, outside the candidate change.
-            Deploy the same verified artifact; the action does not replay
-            inference.
-          </p>
-          <p>
             <a href="/docs/model-release.yml" download>Download the pinned CI starter</a>
             and save it as <code>.github/workflows/model-release.yml</code>.
-            It runs manually against your default branch and verifies only;
-            it does not issue receipts or deploy a model. Replace the two
-            <code>release/</code> paths with your actual receipt and model.
+            Start it manually from the Actions tab on your protected default
+            branch. The job checks the SHA-256 of the Gate 1.3.1 wheel, installs
+            it and uses its CLI to verify the signed receipt, candidate model
+            and approved contract. Set the two <code>release/</code> paths to
+            your receipt and model before running it.
           </p>
           <p>
             First create the <code>model-release</code> environment, restrict it
@@ -275,8 +267,8 @@ mfenx-gate issue-integrity \
             <code>artifactStatus: MATCH</code> and <code>contractStatus: MATCH</code>;
             <code>replayStatus: NOT_PERFORMED</code> remains explicit. Missing
             trust, an incorrect policy digest or changed model bytes fail the
-            job. Any later release step must use the exact bytes that passed,
-            not a fresh download or rebuild. Review the pinned action revisions
+            job. Any later release step must use the exact bytes that passed.
+            Review the checkout revision, Gate version and wheel checksum
             before adopting or updating the example. Package installation uses
             the network; a runner without network access needs the same
             verified CLI and its dependencies installed beforehand.

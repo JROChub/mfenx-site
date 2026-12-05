@@ -251,17 +251,63 @@ async function verifySshSignature(message, armoredSignature, publicKeyBytes, nam
   assert(await crypto.subtle.verify({ name: "Ed25519" }, key, parsed.signature, signedData), "scientific evidence SSH signature rejected");
 }
 
-async function fetchBytes(path, maxBytes = 4 * 1024 * 1024, timeoutMs = 15000) {
-  assert(Number.isSafeInteger(maxBytes) && maxBytes >= 0 && maxBytes <= 16 * 1024 * 1024, "invalid evidence byte limit");
-  assert(Number.isSafeInteger(timeoutMs) && timeoutMs > 0 && timeoutMs <= 60000, "invalid evidence timeout");
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
+// Both page verifiers use fetchBytes. A slot covers response headers and the
+// complete streamed body. A retry waits outside the pool.
+let freeReadSlots = 4;
+const waitingReads = [];
+
+class EvidenceUnavailable extends Error {
+  constructor(message, retryAfterMs = null) {
+    super(message);
+    this.retryAfterMs = retryAfterMs;
+  }
+}
+
+async function withReadSlot(signal, read) {
+  signal.throwIfAborted();
+  if (freeReadSlots > 0) {
+    freeReadSlots--;
+  } else {
+    await new Promise((resolve, reject) => {
+      const grant = () => {
+        signal.removeEventListener("abort", cancel);
+        resolve();
+      };
+      const cancel = () => {
+        waitingReads.splice(waitingReads.indexOf(grant), 1);
+        reject(signal.reason);
+      };
+      waitingReads.push(grant);
+      signal.addEventListener("abort", cancel, { once: true });
+    });
+  }
   try {
-    const response = await fetch(path, { cache: "no-store", credentials: "same-origin", signal: controller.signal });
-    assert(response.ok, path + " returned HTTP " + response.status);
+    signal.throwIfAborted();
+    return await read();
+  } finally {
+    if (waitingReads.length) waitingReads.shift()();
+    else freeReadSlots++;
+  }
+}
+
+function retryAfterMs(header) {
+  if (!header) return 0;
+  if (/^[0-9]+$/.test(header)) return Number(header) * 1000;
+  const date = Date.parse(header);
+  return Number.isFinite(date) ? Math.max(0, date - Date.now()) : 0;
+}
+
+async function readPublishedBytes(path, maxBytes, signal) {
+  const response = await fetch(path, { cache: "no-store", credentials: "same-origin", signal });
+  try {
+    if (!response.ok) {
+      const retryable = response.status === 429 || response.status === 503;
+      throw new EvidenceUnavailable(path + " returned HTTP " + response.status,
+        retryable ? retryAfterMs(response.headers.get("Retry-After")) : null);
+    }
     const declaredLength = response.headers.get("content-length");
     assert(declaredLength === null || (/^[0-9]+$/.test(declaredLength) && Number(declaredLength) <= maxBytes), path + " exceeds the selected byte limit");
-    assert(response.body, path + " has no readable body");
+    if (!response.body) throw new EvidenceUnavailable(path + " has no readable body");
     const reader = response.body.getReader();
     let buffer = new Uint8Array(Math.min(maxBytes, 65536));
     let length = 0;
@@ -282,9 +328,60 @@ async function fetchBytes(path, maxBytes = 4 * 1024 * 1024, timeoutMs = 15000) {
     } finally { reader.releaseLock(); }
     return buffer.slice(0, length);
   } catch (error) {
-    controller.abort();
+    // Release the HTTP body even if a length or status check failed before reading it.
+    if (response.body) await response.body.cancel().catch(() => {});
     throw error;
-  } finally { clearTimeout(timer); }
+  }
+}
+
+function waitForRetry(ms, signal) {
+  signal.throwIfAborted();
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => {
+      signal.removeEventListener("abort", cancel);
+      resolve();
+    }, ms);
+    const cancel = () => {
+      clearTimeout(timer);
+      reject(signal.reason);
+    };
+    signal.addEventListener("abort", cancel, { once: true });
+  });
+}
+
+async function fetchBytes(path, maxBytes = 4 * 1024 * 1024, timeoutMs = 15000, runSignal, runDeadline = Infinity) {
+  assert(Number.isSafeInteger(maxBytes) && maxBytes >= 0 && maxBytes <= 16 * 1024 * 1024, "invalid evidence byte limit");
+  assert(Number.isSafeInteger(timeoutMs) && timeoutMs > 0 && timeoutMs <= 60000, "invalid evidence timeout");
+  const deadline = Math.min(performance.now() + timeoutMs, runDeadline);
+  const controller = new AbortController();
+  const { signal } = controller;
+  const timeout = new EvidenceUnavailable(path + " exceeded the evidence read deadline");
+  const cancel = () => controller.abort(runSignal.reason);
+  runSignal?.throwIfAborted();
+  runSignal?.addEventListener("abort", cancel, { once: true });
+  const timer = setTimeout(() => controller.abort(timeout), Math.max(0, deadline - performance.now()));
+  try {
+    for (let attempt = 1; ; attempt++) {
+      try {
+        const bytes = await withReadSlot(signal, () => {
+          if (performance.now() >= deadline) throw timeout;
+          return readPublishedBytes(path, maxBytes, signal);
+        });
+        if (performance.now() >= deadline) throw timeout;
+        return bytes;
+      } catch (error) {
+        signal.throwIfAborted();
+        if (error instanceof TypeError) throw new EvidenceUnavailable(path + " could not be read");
+        if (!(error instanceof EvidenceUnavailable) || error.retryAfterMs === null || attempt >= 3) throw error;
+        const delay = Math.max(error.retryAfterMs, 250 * 2 ** (attempt - 1));
+        if (delay >= deadline - performance.now()) throw error;
+        await waitForRetry(delay, signal);
+      }
+    }
+  } finally {
+    clearTimeout(timer);
+    runSignal?.removeEventListener("abort", cancel);
+  }
 }
 
 function parseManifest(bytes, label, expectedEntries) {
@@ -302,27 +399,27 @@ function parseManifest(bytes, label, expectedEntries) {
   return entries;
 }
 
-async function loadRelease(label, config) {
-  const manifestBytes = await fetchBytes(config.root + "SHA256SUMS", 512 * 1024);
+async function loadRelease(label, config, read) {
+  const manifestBytes = await read(config.root + "SHA256SUMS", 512 * 1024);
   assert(await sha256(manifestBytes) === config.manifestSha256, label + " integrity manifest changed");
   const manifest = parseManifest(manifestBytes, label + " integrity manifest", config.manifestEntries);
   const files = {};
   await Promise.all(config.files.map(async (path) => {
     const expected = manifest.get(path);
     assertDigest(expected, label + " manifest omits " + path);
-    const bytes = await fetchBytes(config.root + path);
+    const bytes = await read(config.root + path);
     assert(await sha256(bytes) === expected, label + " file changed: " + path);
     files[path] = path.endsWith(".json") ? parseJson(bytes, label + " " + path) : decodeUtf8(bytes, label + " " + path);
   }));
   return { config, manifest, files };
 }
 
-async function loadScientificEvidence() {
+async function loadScientificEvidence(read) {
   const root = SCIENTIFIC_EVIDENCE.root;
   const [manifestBytes, signatureBytes, publicKeyBytes] = await Promise.all([
-    fetchBytes(root + SCIENTIFIC_EVIDENCE.manifestPath, 16 * 1024),
-    fetchBytes(root + SCIENTIFIC_EVIDENCE.signaturePath, 16 * 1024),
-    fetchBytes(root + "release-ed25519.pub", 4 * 1024)
+    read(root + SCIENTIFIC_EVIDENCE.manifestPath, 16 * 1024),
+    read(root + SCIENTIFIC_EVIDENCE.signaturePath, 16 * 1024),
+    read(root + "release-ed25519.pub", 4 * 1024)
   ]);
   assert(await sha256(manifestBytes) === SCIENTIFIC_EVIDENCE.manifestSha256, "scientific evidence manifest changed");
   assert(await sha256(signatureBytes) === SCIENTIFIC_EVIDENCE.signatureSha256, "scientific evidence signature changed");
@@ -335,7 +432,7 @@ async function loadScientificEvidence() {
   await Promise.all(expectedPaths.filter((path) => path !== "release-ed25519.pub").map(async (path) => {
     const expected = SCIENTIFIC_EVIDENCE.files[path];
     assert(manifest.get(path) === expected, "scientific evidence manifest disagrees on " + path);
-    const bytes = await fetchBytes(root + path, path === SCIENTIFIC_EVIDENCE.summaryPath ? 64 * 1024 : 32 * 1024);
+    const bytes = await read(root + path, path === SCIENTIFIC_EVIDENCE.summaryPath ? 64 * 1024 : 32 * 1024);
     assert(await sha256(bytes) === expected, "scientific evidence file changed: " + path);
     files[path] = bytes;
   }));
@@ -767,14 +864,18 @@ async function loadAndValidate() {
   state.ready = false;
   clearEvidenceDisplays();
   clearComparison();
+  byId("verification-copy").textContent = "Checking published records…";
   releaseState("pending", "hashing scientific and execution evidence");
   byId("release-verdict").textContent = "CHECKING";
   byId("release-verdict").className = "";
   byId("rerun-verification").disabled = true;
   byId("rerun-verification").textContent = "checking…";
+  const run = new AbortController();
+  const deadline = performance.now() + 45000;
+  const read = (path, maxBytes) => fetchBytes(path, maxBytes, 15000, run.signal, deadline);
   try {
     const [scientific, v2Release, v1Release] = await Promise.all([
-      loadScientificEvidence(), loadRelease("v2", RELEASES.v2), loadRelease("v1", RELEASES.v1)
+      loadScientificEvidence(read), loadRelease("v2", RELEASES.v2, read), loadRelease("v1", RELEASES.v1, read)
     ]);
     const v2 = validateV2(v2Release);
     const v1 = validateV1(v1Release);
@@ -786,13 +887,16 @@ async function loadAndValidate() {
     byId("verification-copy").textContent = "The signed scientific publication pack and every selected v2/v1 execution file match their pinned SHA-256 identities. Workload geometry, benchmark results, provider telemetry where applicable, exact replay, recovery, and matching result roots passed the browser checks.";
     releaseState("pass", "Published evidence verified");
   } catch (error) {
+    run.abort(error);
     Object.assign(state, { scientific: null, v2: null, v1: null, ready: false });
     clearEvidenceDisplays();
     clearComparison();
-    byId("release-verdict").textContent = "REJECTED";
-    byId("release-verdict").className = "fail";
+    const unavailable = error instanceof EvidenceUnavailable;
+    byId("capture-footer").textContent = unavailable ? "release evidence unavailable" : "release evidence rejected";
+    byId("release-verdict").textContent = unavailable ? "UNAVAILABLE" : "REJECTED";
+    byId("release-verdict").className = unavailable ? "" : "fail";
     byId("verification-copy").textContent = error instanceof Error ? error.message : "Evidence verification failed";
-    releaseState("fail", "published evidence rejected");
+    releaseState(unavailable ? "unavailable" : "fail", unavailable ? "Published evidence unavailable" : "published evidence rejected");
   } finally {
     state.loading = false;
     byId("rerun-verification").disabled = false;

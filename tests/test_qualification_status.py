@@ -25,6 +25,24 @@ class QualificationPublication(unittest.TestCase):
             for name in ['status.json','status.sig','publisher.pem']:
                 self.assertEqual(archive.extractfile('mfenx-gate-licensed-runtime/qualification/'+name).read(),(ROOT/'evidence/qualification-status-v1/sequence-7'/name).read_bytes())
 
+    def test_native_mirror_matches_the_accepted_executable(self):
+        import gzip
+        status, _ = authenticate()
+        mirror = ROOT/'gate/downloads/sfcs-verifier-20261116'
+        compressed = mirror/'julian-linux-x86_64.gz'
+        expected = dict((name, digest) for digest, name in (line.split('  ', 1) for line in (mirror/'SHA256SUMS').read_text().splitlines()))
+        self.assertEqual(hashlib.sha256(compressed.read_bytes()).hexdigest(), expected[compressed.name])
+        digest = hashlib.sha256()
+        size = 0
+        with gzip.open(compressed, 'rb') as stream:
+            while chunk := stream.read(1024*1024):
+                size += len(chunk)
+                self.assertLessEqual(size, 69057384)
+                digest.update(chunk)
+        self.assertEqual(size, 69057384)
+        self.assertEqual('sha256:'+digest.hexdigest(), status['verifiers'][0]['sha256'])
+        self.assertEqual(digest.hexdigest(), expected['julian-linux-x86_64'])
+
     def test_modified_signature_or_feed_rejected(self):
         with tempfile.TemporaryDirectory() as temporary:
             root=Path(temporary)
