@@ -32,9 +32,9 @@
   "components": [
     {
       "id": "gate",
-      "sha256": "sha256:62e287f10189599535533be8fce506e5c9f2dd6c86d84d882d8e51499c544704",
-      "url": "https://mfenx.com/gate/downloads/mfenx_gate-1.3.1-py3-none-any.whl",
-      "version": "1.3.1"
+      "sha256": "sha256:be706a687417eb7c00042555706b928c266066709fe2912e16a296a40c9ece77",
+      "url": "https://mfenx.com/gate/downloads/mfenx_gate-1.4.0-py3-none-any.whl",
+      "version": "1.4.0"
     },
     {
       "delivery_sequence": 8,
@@ -69,6 +69,13 @@
       "sha256": "sha256:42b92d5dee3b2928e251d7fd86145b09f3b9262ff00d69b1d0fc546d0d4f2d11",
       "url": "https://mfenx.com/gate/downloads/confidential-reference-20261118/mfenx_gate-1.3.0-py3-none-any.whl",
       "version": "1.3.0"
+    },
+    {
+      "id": "gate-retained-1.3.1",
+      "scope": "Retained distribution and the Gate dependency of organization runtime 0.6.0. Issues and verifies Receipt v1 only.",
+      "sha256": "sha256:62e287f10189599535533be8fce506e5c9f2dd6c86d84d882d8e51499c544704",
+      "url": "https://mfenx.com/gate/downloads/mfenx_gate-1.3.1-py3-none-any.whl",
+      "version": "1.3.1"
     }
   ],
   "deployment_combinations": [
@@ -210,6 +217,35 @@
       "sdk": "1.3.0",
       "status": "project-qualified",
       "threat_model": "Qualified SNP/vTPM CPU guest, measured verity root, approved NVIDIA confidential GPU, trusted guest kernel/driver/runtime/workload, independently controlled appraisal/key-release and policy authorities."
+    },
+    {
+      "distribution": "mfenx/onnx-external-to-inline/v1",
+      "id": "current-cpu-fp32/v1-gate-1.4.0",
+      "maximum_materialized_bytes": 67108864,
+      "onnxruntime": "1.32.0",
+      "owner_enrollment": "mfenx/customer-authority-enrollment/v2",
+      "platform": "Linux x86_64",
+      "policy": "mfenx/admission-policy/v3",
+      "proof_profile": "onnx-fp32-evaluation/v1",
+      "python": "3.13",
+      "runtime": "onnx-cpu-owned-bytes/v1",
+      "scope": "Signed source inventory, sealed ranges, exact Receipt v1 derivative and required model proof. Materialization, not lazy arbitrary checkpoint serving.",
+      "sdk": "1.4.0",
+      "status": "project-qualified",
+      "threat_model": "Trusted kernel, process, dynamic libraries, operator policy, state and clock."
+    },
+    {
+      "id": "current-cpu-int8/v3-gate-1.4.0",
+      "onnxruntime": "1.32.0",
+      "owner_enrollment": "mfenx/customer-authority-enrollment/v2",
+      "platform": "Linux x86_64",
+      "policy": "mfenx/admission-policy/v3",
+      "proof_profile": "onnx-int8-precise-evaluation/v2",
+      "python": "3.13",
+      "runtime": "onnx-cpu-quantized-owned-bytes/v3",
+      "sdk": "1.4.0",
+      "status": "project-qualified",
+      "threat_model": "Trusted kernel, process, dynamic libraries, operator policy, state and clock."
     }
   ],
   "evidence": [
@@ -289,11 +325,6 @@
       "sha256": "sha256:27e8a6c7f7ec84b537a4558786f9d699f4b01da10f2e223e1b0bc0ba3ae82a71"
     },
     {
-      "bytes": 8260,
-      "path": "qualify_bundle_composition.py",
-      "sha256": "sha256:adc19df006e68eb0afca5350ea3662038235c7ad9cb9a49f991c787186071660"
-    },
-    {
       "bytes": 7063,
       "path": "private-workload/qualification.json",
       "sha256": "sha256:68e8220e5ef5b3786f9cdcbbe1686c78b801cd64f4a428839afaa48da2361233"
@@ -307,16 +338,6 @@
       "bytes": 91,
       "path": "private-workload/owner-public.der",
       "sha256": "sha256:0b8ac95ed74c63b3aa870e46937a1675a4473dc248c528cd816af5798ed51f24"
-    },
-    {
-      "bytes": 41528,
-      "path": "current-sdk-tests.log",
-      "sha256": "sha256:8e00fd8cd892cc3bca3e637bb2fadb150f7605a20389902ef8d99af5e3fa6f26"
-    },
-    {
-      "bytes": 8298,
-      "path": "current-native-tests.log",
-      "sha256": "sha256:f0afec191f06ceff733491a8b7f7af5368d365fbb50a70529687221f38cab41b"
     },
     {
       "bytes": 1720,
@@ -334,27 +355,47 @@
       "sha256": "sha256:9c50d78ee0704f6e9b128ce8bc3c1a4b4cc1e91f582434b82706e8fe0c05cbbc"
     },
     {
-      "bytes": 764,
-      "path": "project-tests.json",
-      "sha256": "sha256:ab11c6e10c767cc6f917f6d917911ec9cb475f4597851ebaa03553b7f06feacd"
+      "bytes": 43117,
+      "path": "current-sdk-tests.log",
+      "sha256": "sha256:17a71c17227542cb414a1e0e70bc383ea2de1972ea6b75390a1d5f35049397a6"
     },
     {
-      "bytes": 15335,
+      "bytes": 8293,
+      "path": "current-native-tests.log",
+      "sha256": "sha256:e968d19c33b0b4ce5f46a880edaf8188749a969ad173010f4ceb5d77b2147000"
+    },
+    {
+      "bytes": 1348,
+      "path": "current-fips-provider-tests.log",
+      "sha256": "sha256:b269afc3fd02d0fc4f3e773225559797f6e918fd75ea2c0f815a80f6b02fa10c"
+    },
+    {
+      "bytes": 1111,
+      "path": "project-tests.json",
+      "sha256": "sha256:ce39ba1e00af00fe8cabe81774226017eb1378fcfe0b1170f927f3c167b352da"
+    },
+    {
+      "bytes": 8262,
+      "path": "qualify_bundle_composition.py",
+      "sha256": "sha256:0c00bc41c5aa99a4f549654ef73f662f93310be55eccf96c3d4406d07228b01b"
+    },
+    {
+      "bytes": 15815,
       "path": "operator-procedure.md",
-      "sha256": "sha256:329a8ba5b20f5d7554e521d42330f3ad08387a03f08feda8bbcb88ce007e1820"
+      "sha256": "sha256:d3b050fcf6ad788deae06cdf7737ecf8be5f4a75e3400dabcbcfc523928db599"
     },
     {
       "bytes": 64,
       "path": "operator-procedure.md.sig",
-      "sha256": "sha256:2673befa709f1118eb3766d47cbd6ed83f0e283a2c33e0b0092a9ebfda35dcce"
+      "sha256": "sha256:f5be8651b96e7e66ae4a7f72be53533b0f862a2c402f4be0f3fd43f90adfdcbc"
     }
   ],
-  "expires_at": "2026-12-12T02:14:39Z",
+  "expires_at": "2026-12-12T10:15:00Z",
   "external_validation": {
     "evidence": [],
     "status": "not-required"
   },
-  "issued_at": "2026-12-05T02:14:39Z",
+  "issued_at": "2026-12-05T10:15:00Z",
   "limitations": [
     "Current proof-profile authorization does not activate serving. Customer release, policy and retained-model loading checks remain mandatory.",
     "The ONNX relations have published size, shape, operation and batch limits. Correct execution is distinct from dataset adequacy or general model safety.",
@@ -363,7 +404,8 @@
     "Protected software state and time are trusted. This profile does not resist a malicious kernel administrator or whole-state rollback by that administrator.",
     "Private confidential qualification covers the exact 18,088,887-byte model, measured image and four-session workload in the retained report. The 120-second measurement does not establish unmeasured model sizes or indefinite availability. Private weights remain undisclosed; evaluation data is public.",
     "The selected private confidential-execution profile does not require an execution proof. Existing accepted CPU proof profiles retain their separately verified relation and program identities. Hardware attestation does not prove arbitrary GPU kernel correctness or model safety.",
-    "Deployment/session authorization is durably recorded before activation. Buffered per-operation controller traces may lose an uncheckpointed tail after power failure; the measured run does not qualify durable per-inference completion across power loss."
+    "Deployment/session authorization is durably recorded before activation. Buffered per-operation controller traces may lose an uncheckpointed tail after power failure; the measured run does not qualify durable per-inference completion across power loss.",
+    "Qualified deployment combinations were exercised with Release Receipt v1. Release Receipt v2 (hybrid and ML-DSA-87 signatures) and the optional OpenSSL FIPS provider backend in Gate 1.4.0 are covered by project tests only. Gate holds no CMVP certificate; selecting the FIPS provider backend does not by itself make a deployment FIPS 140-3 validated."
   ],
   "profiles": [
     {
@@ -489,7 +531,7 @@
     }
   ],
   "schema": "mfenx/qualification-status/v1",
-  "sequence": 9,
+  "sequence": 10,
   "verifiers": [
     {
       "backend": "risc0-3.1.0-circuits-4.1.0",

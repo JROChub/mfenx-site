@@ -48,7 +48,7 @@
         </div>
         <aside>
           Behavioral tier<br />onnx-finite-evaluation/v1 · 3 models<br />Issued
-          2026-10-22
+          2026-12-05
         </aside>
       </section>
       <div class="document-grid document-body">
@@ -85,13 +85,16 @@ mfenx-gate verify mobilenetv2-onnx-admission-receipt.json --trusted-public-key p
             machinery works, not that any model is good. Evaluation labels are
             each reference model's own argmax decisions on seeded noise inputs
             (<code>PCG64(20261022)</code>, standard normal), declared plainly,
-            not a ground-truth benchmark. They were signed under the demonstration key then used for the integrity records, issuer "MFENX
-            public-model proof (local test key)", key_id
-            <code>sha256:0c2b883d981d3b927f06f68dec707408535abb8e0317ca34d276d68f83656953</code>,
+            not a ground-truth benchmark. They are signed under a demonstration key, issuer "MFENX
+            public-model proof (local test key 2026-12)", key_id
+            <code>sha256:638fe40c27bf49a006523186cec52e59dfcdf59e55f21c8bd7db7d887dd4198d</code>,
             not a production trust root. Commercial releases are signed under
-            the customer's own release authority. They expire on 2026-11-21
-            (30-day test validity). They will not be reissued. The integrity records moved to a new key on 2026-11-11, key_id
-            <code>sha256:c4d053273e28de3abbdb3c46fde7a3f5eb9b01bb878908cbbf4a961b76f6edb1</code>, while these three stay under the key above until they expire. The ONNX model zoo publishes no SHA-256
+            the customer's own release authority. These receipts were issued
+            on 2026-12-05 from a fresh evaluation run and expire on 2027-01-04
+            (30-day test validity). They replace the receipts issued on
+            2026-10-22 under key_id
+            <code>sha256:0c2b883d981d3b927f06f68dec707408535abb8e0317ca34d276d68f83656953</code>,
+            which expired on 2026-11-21; that key is retired. The ONNX model zoo publishes no SHA-256
             reference digests for model files, so the file digests below are
             measured from the downloaded bytes and recorded in the contracts.
           </p>
@@ -116,9 +119,9 @@ mfenx-gate verify mobilenetv2-onnx-admission-receipt.json --trusted-public-key p
             >
             · Receipt
             <code
-              >sha256:cb21b865408610e96ed5314ba1f7bdb4df3ae6458185bc492bf884ef67cb6aa8</code
+              >sha256:f10d0bc9b874e4e96b3f1b1a60cdd772936bb3bb5225e85b7db1cbd9a6969868</code
             >
-            · Issued 2026-10-22
+            · Issued 2026-12-05
           </p>
           <p>
             Genuine run: decision <code>PASS</code>. Artifact identity all
@@ -158,9 +161,9 @@ mfenx-gate verify mobilenetv2-onnx-admission-receipt.json --trusted-public-key p
             >
             · Receipt
             <code
-              >sha256:3a3aff6e1bd101e4cfe6d1c2cc14e0379cc7387ee840fe6fbc001497d6e9d3a6</code
+              >sha256:21c94e18c99b3395b6275b8bf3bf74569eaa7951fd35f699141e3e4047676bba</code
             >
-            · Issued 2026-10-22
+            · Issued 2026-12-05
           </p>
           <p>
             Genuine run: decision <code>PASS</code>.
@@ -198,9 +201,9 @@ mfenx-gate verify mobilenetv2-onnx-admission-receipt.json --trusted-public-key p
             >
             · Receipt
             <code
-              >sha256:702cf2d01fc1bf215b380a701d0b9aaa1909d39d0b6287ea30533e613fdadd29</code
+              >sha256:a7b7dfde607c3db90b1c0a8f56e9a67c09777a6a038f7c9b1c834b08e98fee22</code
             >
-            · Issued 2026-10-22
+            · Issued 2026-12-05
           </p>
           <p>
             Genuine run: decision <code>PASS</code>.
@@ -215,7 +218,7 @@ mfenx-gate verify mobilenetv2-onnx-admission-receipt.json --trusted-public-key p
             <code
               >sha256:b85c81749551ebedafdeeee6b41f66f72d904bb6c3f2077c76ddad86d9fd82f1</code
             >)
-            fails <code>decision_invariant</code> 24,991/25,000.
+            fails <code>decision_invariant</code> 24,988/25,000.
           </p>
           <h2>Files</h2>
           <p>
@@ -225,8 +228,8 @@ mfenx-gate verify mobilenetv2-onnx-admission-receipt.json --trusted-public-key p
           </p>
           <p>
             Contracts, datasets, gate reports, and raw command logs for these
-            three admissions were built with <code>mfenx-gate 1.0.1</code> /
-            <code>mfenx-ckodmk 0.5.2</code> from the ONNX model zoo validated
+            three admissions were built with <code>mfenx-gate 1.3.1</code> /
+            <code>mfenx-ckodmk 0.5.3</code> from the ONNX model zoo validated
             paths. Methodology and raw command logs are available on request.
             Every digest on this page was reproduced with
             <code>sha256sum</code> and the published CLI.
