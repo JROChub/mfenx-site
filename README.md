@@ -1,18 +1,24 @@
 # MFENX Web
 
-Production delivery for [mfenx.com](https://mfenx.com/).
+Website source for [mfenx.com](https://mfenx.com/).
 
-The deployable website is contained exclusively in `public/`. Repository
-automation validates that tree, rejects prohibited commercial artifacts, and
-publishes only that directory to GitHub Pages. Repository metadata, tests, and
-workflows are never included in the public site artifact.
+The deployable website is contained exclusively in `public/`. The production
+site is published from the `mfenx` project on [mfenx.org](https://mfenx.org/),
+which records each source revision, signs the release inventory and serves
+those exact bytes at the domain root. This GitHub repository is the public
+mirror of that source: `main` follows the released revision, and repository
+automation validates the tree, rejects prohibited commercial artifacts and
+checks that `public/` equals the bytes served at mfenx.com. A standby copy of
+`public/` is kept on GitHub Pages. Repository metadata, tests, and workflows
+are never included in the public site artifact.
 
 ## Repository layout
 
 - `public/` — exact static payload served at the domain root
 - `scripts/` — dependency-free validation used locally and in CI
-- `.github/workflows/site.yml` — validation and production deployment
-- `docs/OPERATIONS.md` — release, rollback, and domain controls
+- `.github/workflows/site.yml` — validation, production byte comparison and
+  the standby copy
+- `docs/OPERATIONS.md` — release, mirror, rollback, and domain controls
 
 This repository is a website delivery boundary. It has no submodule, build
 dependency, workflow dependency, or write path to Power House or to any private
