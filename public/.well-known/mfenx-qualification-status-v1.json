@@ -334,27 +334,27 @@
       "sha256": "sha256:9c50d78ee0704f6e9b128ce8bc3c1a4b4cc1e91f582434b82706e8fe0c05cbbc"
     },
     {
-      "bytes": 14950,
+      "bytes": 764,
+      "path": "project-tests.json",
+      "sha256": "sha256:ab11c6e10c767cc6f917f6d917911ec9cb475f4597851ebaa03553b7f06feacd"
+    },
+    {
+      "bytes": 15335,
       "path": "operator-procedure.md",
-      "sha256": "sha256:4cebafbccaf35233f3c48da78fdf43bb97160e389d3ea3ef97c849d132c8f3fb"
+      "sha256": "sha256:329a8ba5b20f5d7554e521d42330f3ad08387a03f08feda8bbcb88ce007e1820"
     },
     {
       "bytes": 64,
       "path": "operator-procedure.md.sig",
-      "sha256": "sha256:2dbe0af7c9058127cebaff22f50ea516436b7d5cf140f83983a3ef8e1d824685"
-    },
-    {
-      "bytes": 764,
-      "path": "project-tests.json",
-      "sha256": "sha256:ab11c6e10c767cc6f917f6d917911ec9cb475f4597851ebaa03553b7f06feacd"
+      "sha256": "sha256:2673befa709f1118eb3766d47cbd6ed83f0e283a2c33e0b0092a9ebfda35dcce"
     }
   ],
-  "expires_at": "2026-11-25T03:56:17Z",
+  "expires_at": "2026-12-12T02:14:39Z",
   "external_validation": {
     "evidence": [],
     "status": "not-required"
   },
-  "issued_at": "2026-11-18T03:56:17Z",
+  "issued_at": "2026-12-05T02:14:39Z",
   "limitations": [
     "Current proof-profile authorization does not activate serving. Customer release, policy and retained-model loading checks remain mandatory.",
     "The ONNX relations have published size, shape, operation and batch limits. Correct execution is distinct from dataset adequacy or general model safety.",
@@ -489,7 +489,7 @@
     }
   ],
   "schema": "mfenx/qualification-status/v1",
-  "sequence": 8,
+  "sequence": 9,
   "verifiers": [
     {
       "backend": "risc0-3.1.0-circuits-4.1.0",

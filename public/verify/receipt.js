@@ -6,6 +6,14 @@ const DIGEST = /^sha256:[0-9a-f]{64}$/;
 const METRICS = ["samples", "source_correct", "candidate_correct", "decision_changes", "candidate_p95_latency_ns"];
 const encoder = new TextEncoder();
 export class ReceiptError extends Error {}
+// Produced only after the issuer signature and the signed statement validate.
+export class ReceiptBindingError extends ReceiptError {
+  constructor(message, checks, differences) {
+    super(message);
+    this.checks = checks;
+    this.differences = differences;
+  }
+}
 const fail = (message) => { throw new ReceiptError(message); };
 const ascii = (s) => typeof s === "string" && /^[\x00-\x7f]*$/.test(s);
 function keys(value, expected, label) {
@@ -119,9 +127,10 @@ export async function verifyReceipt(receiptBytes, trustedKeyBytes, options = {})
   keys(receipt, ["schema", "issuer", "statement", "root_id", "signature"], "receipt");
   if (receipt.schema !== SCHEMA) fail("Unsupported receipt schema");
   validate(receipt.statement, now);
-  if (artifactBytes !== undefined && (!(artifactBytes instanceof Uint8Array) || artifactBytes.length !== receipt.statement.artifact.bytes)) fail("Artifact does not match receipt");
+  if (artifactBytes !== undefined && !(artifactBytes instanceof Uint8Array)) fail("Artifact does not match receipt");
   if (artifactBytes !== undefined && shared(artifactBytes)) fail("Shared artifact buffers are unsupported");
-  const model = artifactBytes === undefined ? undefined : new Uint8Array(artifactBytes);
+  const suppliedLength = artifactBytes?.length;
+  const model = suppliedLength === receipt.statement.artifact.bytes ? new Uint8Array(artifactBytes) : undefined;
   keys(receipt.issuer, ["name", "key_id", "algorithm"], "issuer");
   if (typeof receipt.issuer.name !== "string" || !/^[\x20-\x7e]{1,128}$/.test(receipt.issuer.name) || receipt.issuer.algorithm !== ALGORITHM) fail("Invalid issuer");
   if (await sha256(trustedKey) !== receipt.issuer.key_id) fail("Issuer is not the independently selected trusted key");
@@ -142,13 +151,36 @@ export async function verifyReceipt(receiptBytes, trustedKeyBytes, options = {})
   const body = Object.fromEntries(Object.entries(receipt).filter(([name]) => name !== "signature"));
   if (!await crypto.subtle.verify({name: "ECDSA", hash: "SHA-256"}, key, signature, domain("signature", body))) fail("Invalid receipt signature");
   const statement = receipt.statement;
-  if (model !== undefined && (!(model instanceof Uint8Array) || model.length !== statement.artifact.bytes || await sha256(model) !== statement.artifact.sha256)) fail("Artifact does not match receipt");
-  if (expectedContractDigest !== undefined) {
-    digest(expectedContractDigest);
-    if (statement.contract_sha256 !== expectedContractDigest) fail("Contract does not match independently expected policy");
-  }
-  return {status: "ATTESTATION_VERIFIED", artifactStatus: model !== undefined ? "MATCH" : "NOT_CHECKED",
-    contractStatus: expectedContractDigest !== undefined ? "MATCH" : statement.contract_sha256 ? "NOT_CHECKED" : "NOT_APPLICABLE",
+  const checks = {
+    artifactStatus: "NOT_CHECKED",
+    contractStatus: statement.contract_sha256 ? "NOT_CHECKED" : "NOT_APPLICABLE",
     behavioralStatus: statement.profile === "onnx-finite-evaluation/v1" ? "ISSUER_ATTESTED_FINITE_EVALUATION" : "NOT_EVALUATED",
-    replayStatus: "NOT_PERFORMED", receipt};
+    replayStatus: "NOT_PERFORMED",
+  };
+  const differences = {};
+  const messages = [];
+  if (suppliedLength !== undefined) {
+    if (suppliedLength !== statement.artifact.bytes) {
+      differences.modelLength = { signed: statement.artifact.bytes, supplied: suppliedLength };
+    } else {
+      const supplied = await sha256(model);
+      if (supplied !== statement.artifact.sha256) differences.modelDigest = { signed: statement.artifact.sha256, supplied };
+    }
+    checks.artifactStatus = differences.modelLength || differences.modelDigest ? "MISMATCH" : "MATCH";
+    if (checks.artifactStatus === "MISMATCH") messages.push("Artifact does not match receipt");
+  }
+  if (expectedContractDigest !== undefined) {
+    if (typeof expectedContractDigest !== "string" || !DIGEST.test(expectedContractDigest)) {
+      checks.contractStatus = "INVALID_INPUT";
+      messages.push("Invalid SHA-256 digest");
+    } else if (statement.contract_sha256 !== expectedContractDigest) {
+      checks.contractStatus = "MISMATCH";
+      differences.contractDigest = { signed: statement.contract_sha256, approved: expectedContractDigest };
+      messages.push("Contract does not match independently expected policy");
+    } else {
+      checks.contractStatus = "MATCH";
+    }
+  }
+  if (messages.length) throw new ReceiptBindingError(messages.join(". "), checks, differences);
+  return {status: "ATTESTATION_VERIFIED", ...checks, receipt};
 }

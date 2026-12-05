@@ -1,0 +1,36 @@
+{
+  "schema": "mfenx/power-house-c-browser-build/v1",
+  "version": "0.1.0",
+  "profiles": [
+    "power-house/pha/v1",
+    "power-house/rootprint/v1"
+  ],
+  "verified_scope": [
+    "core identity",
+    "lineage integrity",
+    "canonical replay"
+  ],
+  "external_execution_proof_verification": "separate protocol-specific verifier required",
+  "source_sha256": {
+    "src/power_house.c": "5517cf0451f39ca418c723ae7cfb01dab62e4af90826fe241b8194c698ea0de4",
+    "include/power_house.h": "306072190c9c454d9d1330838b878feccf141f428b08b562217b072885566b14",
+    "bindings/browser.mjs": "763f3fb3e061570a2547636ad7a57d809f0c89b3b810cc381a56937a6dc2ecfd"
+  },
+  "files": [
+    {
+      "path": "engine.mjs",
+      "bytes": 3760,
+      "sha256": "763f3fb3e061570a2547636ad7a57d809f0c89b3b810cc381a56937a6dc2ecfd"
+    },
+    {
+      "path": "power_house.mjs",
+      "bytes": 16768,
+      "sha256": "c4ced0a93194f0de2d6e3974aed47da14c9e0d1c708f57406eac88c5c91cb482"
+    },
+    {
+      "path": "power_house.wasm",
+      "bytes": 61336,
+      "sha256": "2ac28dc9c70cfc5a412c9e813df7f562ac89e3271f447a1d63a1d849af298cf1"
+    }
+  ]
+}

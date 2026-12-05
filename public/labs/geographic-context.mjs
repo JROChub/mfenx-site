@@ -31,6 +31,9 @@ function acquire() {
   frame.setAttribute("aria-hidden", "true");
   frame.referrerPolicy = "no-referrer";
   frame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-downloads allow-popups allow-popups-to-escape-sandbox");
+  frame.addEventListener("load", () => {
+    frame.contentWindow?.postMessage({type: "mfenx.geographic-context/ping"}, location.origin);
+  });
   content.replaceChildren(frame);
   waitForInstrument();
 }
@@ -62,7 +65,15 @@ window.addEventListener("message", event => {
     if (dialog.open) dialog.close();
     return;
   }
-  if (event.data?.type !== "mfenx.geographic-context/state" || !["ready", "limited"].includes(event.data.status)) return;
+  if (event.data?.type !== "mfenx.geographic-context/state") return;
+  if (event.data.status === "loading") {
+    if (ready) return;
+    waitForInstrument();
+    if (Number.isSafeInteger(event.data.received) && event.data.received > 0)
+      message.textContent = "Loading geographic data… " + Math.ceil(event.data.received / 1024).toLocaleString() + " KiB read.";
+    return;
+  }
+  if (!["ready", "limited"].includes(event.data.status)) return;
   ready = true;
   frame.inert = false;
   frame.removeAttribute("aria-hidden");
