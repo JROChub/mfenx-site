@@ -42,7 +42,7 @@
           </p>
         </div>
         <aside>
-          Integrity tier<br />safetensors · 9 models<br />Issued 2026-11-11
+          Integrity tier<br />safetensors · 9 models<br />Issued 2026-12-05
         </aside>
       </section>
       <div class="document-grid document-body">
@@ -81,10 +81,18 @@ mfenx-gate verify distilbert-base-uncased-receipt.json --trusted-public-key proo
             <a href="/evidence/">mfenx.com/evidence/</a>. They are signed
             under a demonstration key, issuer "MFENX public-model proof
             (local test key)", key_id
-            <code>sha256:c4d053273e28de3abbdb3c46fde7a3f5eb9b01bb878908cbbf4a961b76f6edb1</code>,
+            <code>sha256:75195ed8804d2113f1774b5670636a9742a75af6851ae965fa2127bcc43991d3</code>,
             not a production trust root. Commercial releases are signed
-            under the customer's own release authority. They expire on
-            2026-12-11 to 2026-12-12 (30-day test validity).
+            under the customer's own release authority. They were re-issued
+            on 2026-12-05 for the same model bytes under a replacement
+            demonstration key, and expire on 2027-01-04 (30-day test
+            validity). Seven were re-issued by inspecting a fresh download
+            with gate 1.4.0, which reproduced the original artifact and
+            inspection digests exactly. The Nemotron record and the sharded
+            Qwen 3B record were re-signed after every file was re-hashed
+            from Hugging Face and matched the digests originally bound;
+            their inspection digest is carried over from the original
+            issuance.
           </p>
           <h2>distilbert-base-uncased</h2>
           <p>
@@ -104,7 +112,7 @@ mfenx-gate verify distilbert-base-uncased-receipt.json --trusted-public-key proo
             <a href="receipts/distilbert-base-uncased-receipt.json" download
               >Receipt JSON</a
             >
-            · Issued 2026-11-11 · One-byte tamper control: REJECTED
+            · Issued 2026-12-05 · One-byte tamper control: REJECTED
           </p>
           <h2>sentence-transformers/all-MiniLM-L6-v2</h2>
           <p>
@@ -125,7 +133,7 @@ mfenx-gate verify distilbert-base-uncased-receipt.json --trusted-public-key proo
             <a href="receipts/all-minilm-l6-v2-receipt.json" download
               >Receipt JSON</a
             >
-            · Issued 2026-11-11 · One-byte tamper control: REJECTED
+            · Issued 2026-12-05 · One-byte tamper control: REJECTED
           </p>
           <h2>distilgpt2</h2>
           <p>
@@ -146,7 +154,7 @@ mfenx-gate verify distilbert-base-uncased-receipt.json --trusted-public-key proo
             <a href="receipts/distilgpt2-receipt.json" download
               >Receipt JSON</a
             >
-            · Issued 2026-11-11 · One-byte tamper control: REJECTED
+            · Issued 2026-12-05 · One-byte tamper control: REJECTED
           </p>
           <h2>BAAI/bge-small-en-v1.5</h2>
           <p>
@@ -167,7 +175,7 @@ mfenx-gate verify distilbert-base-uncased-receipt.json --trusted-public-key proo
             <a href="receipts/bge-small-en-v1.5-receipt.json" download
               >Receipt JSON</a
             >
-            · Issued 2026-11-11 · One-byte tamper control: REJECTED
+            · Issued 2026-12-05 · One-byte tamper control: REJECTED
           </p>
           <h2>Qwen/Qwen2.5-1.5B-Instruct</h2>
           <p>
@@ -188,7 +196,7 @@ mfenx-gate verify distilbert-base-uncased-receipt.json --trusted-public-key proo
             <a href="receipts/qwen2.5-1.5b-instruct-receipt.json" download
               >Receipt JSON</a
             >
-            · Issued 2026-11-11 · One-byte tamper control: REJECTED
+            · Issued 2026-12-05 · One-byte tamper control: REJECTED
           </p>
           <h2>Qwen/Qwen2.5-3B-Instruct</h2>
           <p>
@@ -222,7 +230,7 @@ mfenx-gate verify distilbert-base-uncased-receipt.json --trusted-public-key proo
             <a href="receipts/qwen2.5-3b-instruct-receipt.json" download
               >Receipt JSON</a
             >
-            · Issued 2026-11-11 · One-byte tamper control: REJECTED
+            · Issued 2026-12-05 · One-byte tamper control: REJECTED
             (verified for shard 1, shard 2, and the index separately;
             removing a shard is also rejected)
           </p>
@@ -233,8 +241,9 @@ mfenx-gate verify distilbert-base-uncased-receipt.json --trusted-public-key proo
               >mfenx-gate verify qwen2.5-3b-instruct-receipt.json
               --trusted-public-key proof-issuer-public.der --model
               &lt;checkpoint directory&gt;</code
-            >). It was issued by gate 1.0.1 with engine CKODMK 0.5.2,
-            the release this page's install block now points to.
+            >). It was first issued by gate 1.0.1 with engine CKODMK
+            0.5.2, the release this page's install block points to, and
+            re-signed with gate 1.0.1 on 2026-12-05.
           </p>
           <h2>google/embeddinggemma-2</h2>
           <p>
@@ -255,7 +264,7 @@ mfenx-gate verify distilbert-base-uncased-receipt.json --trusted-public-key proo
             <a href="receipts/embeddinggemma-2-receipt.json" download
               >Receipt JSON</a
             >
-            · Issued 2026-11-11 · One-byte tamper control: REJECTED
+            · Issued 2026-12-05 · One-byte tamper control: REJECTED
           </p>
           <h2>mistralai/Timestral-209M</h2>
           <p>
@@ -276,7 +285,7 @@ mfenx-gate verify distilbert-base-uncased-receipt.json --trusted-public-key proo
             <a href="receipts/timestral-209m-receipt.json" download
               >Receipt JSON</a
             >
-            · Issued 2026-11-11 · One-byte tamper control: REJECTED
+            · Issued 2026-12-05 · One-byte tamper control: REJECTED
           </p>
           <h2>nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16</h2>
           <p>
@@ -298,7 +307,7 @@ mfenx-gate verify distilbert-base-uncased-receipt.json --trusted-public-key proo
             <a href="receipts/nemotron-dory-4b-receipt.json" download
               >Receipt JSON</a
             >
-            · Issued 2026-11-11 · One-byte tamper control: REJECTED
+            · Issued 2026-12-05 · One-byte tamper control: REJECTED
           </p>
           <h2>Files</h2>
           <p>
