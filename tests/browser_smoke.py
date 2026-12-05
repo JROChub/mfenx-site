@@ -166,7 +166,10 @@ def main() -> int:
             rejected = context.new_page()
             rejection_route = "**/evidence/v0.1.6/summary.json"
             rejected.route(rejection_route, lambda route: route.fulfill(status=200, content_type="application/json", body="{}"))
-            assert_no_runtime_errors(rejected, failures, origin + "/lightsout/")
+            # Rejection cancels sibling reads that are still in flight; only
+            # those cancellations are tolerated, and only in this scenario.
+            rejected_failures: list[str] = []
+            assert_no_runtime_errors(rejected, rejected_failures, origin + "/lightsout/")
             try:
                 rejected.wait_for_selector("#release-state.fail", timeout=20_000)
                 assert rejected.locator("#verification-status").get_attribute("data-state") == "fail"
@@ -182,6 +185,7 @@ def main() -> int:
             except (AssertionError, Exception) as exc:
                 failures.append(f"published evidence rejection/retry check at line {exc.__traceback__.tb_lineno}: {exc}")
             rejected.close()
+            failures.extend(failure for failure in rejected_failures if not failure.endswith(": net::ERR_ABORTED"))
 
             no_script_context = browser.new_context(java_script_enabled=False, viewport={"width": 320, "height": 1000})
             no_script = no_script_context.new_page()
