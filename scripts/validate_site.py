@@ -131,7 +131,9 @@ PROHIBITED_LIGHTSOUT_SUFFIXES = (
 )
 
 PRIVATE_PATTERNS = (
-    re.compile(rb"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"),
+    # A key header followed by encoded key material. Source code that only
+    # names the header (for example a format check) is not key material.
+    re.compile(rb"-----BEGIN (?:RSA |EC |OPENSSH |ENCRYPTED )?PRIVATE KEY-----(?:\\n|\\r|\s)*[A-Za-z0-9+/=]{32}"),
     re.compile(rb"github_pat_[A-Za-z0-9_]{20,}"),
     re.compile(rb"ghp_[A-Za-z0-9]{20,}"),
     re.compile(rb"AKIA[0-9A-Z]{16}"),
