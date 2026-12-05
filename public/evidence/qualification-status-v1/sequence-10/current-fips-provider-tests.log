@@ -1,0 +1,16 @@
+test_digests_equal_the_library_backend (test_fips_provider.FipsProviderTests.test_digests_equal_the_library_backend) ... ok
+test_provider_identity_and_refusals (test_fips_provider.FipsProviderTests.test_provider_identity_and_refusals) ... ok
+test_receipts_interoperate_in_both_directions (test_fips_provider.FipsProviderTests.test_receipts_interoperate_in_both_directions) ... ok
+test_algorithm_policy (test_receipt_v2.ReceiptV2Tests.test_algorithm_policy) ... ok
+test_command_line_keygen_and_policy (test_receipt_v2.ReceiptV2Tests.test_command_line_keygen_and_policy) ... ok
+test_downgrade_and_substitution_are_rejected (test_receipt_v2.ReceiptV2Tests.test_downgrade_and_substitution_are_rejected) ... ok
+test_each_hybrid_component_is_mandatory (test_receipt_v2.ReceiptV2Tests.test_each_hybrid_component_is_mandatory) ... ok
+test_profiles_verify_and_bind_all_digests (test_receipt_v2.ReceiptV2Tests.test_profiles_verify_and_bind_all_digests) ... ok
+test_sizes_match_fips_204 (test_receipt_v2.ReceiptV2Tests.test_sizes_match_fips_204) ... ok
+test_statement_and_key_requirements (test_receipt_v2.ReceiptV2Tests.test_statement_and_key_requirements) ... ok
+test_tampering_is_rejected (test_receipt_v2.ReceiptV2Tests.test_tampering_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 14.997s
+
+OK
