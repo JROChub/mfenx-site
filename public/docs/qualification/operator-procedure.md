@@ -3,7 +3,7 @@ Signed qualification status
 The authoritative feed is
 `https://mfenx.com/.well-known/mfenx-qualification-status-v1.json`, with its
 detached `.json.sig` signature. Versioned snapshots and reproduction material
-are published under `/evidence/qualification-status-v1/sequence-10/`.
+are published under `/evidence/qualification-status-v1/sequence-11/`.
 The signature authenticates the release authority's qualification statement.
 It does not replace execution-proof verification or operator authorization.
 
@@ -91,8 +91,8 @@ set -euo pipefail
 umask 077
 mkdir qualification-download
 cd qualification-download
-base=https://mfenx.com/gate/downloads/qualification/sequence-10
-for file in qualification-kit-v1-sequence-10.tar.gz SHA256SUMS SHA256SUMS.sig publisher.pem; do
+base=https://mfenx.com/gate/downloads/qualification/sequence-11
+for file in qualification-kit-v1-sequence-11.tar.gz SHA256SUMS SHA256SUMS.sig publisher.pem; do
   curl --fail --location --proto '=https' --proto-redir '=https' "$base/$file" --output "$file"
 done
 test "$(openssl pkey -pubin -in publisher.pem -outform DER | sha256sum | cut -d' ' -f1)" = c11c70a4a29721aec1df7322a5dfae328ff4a60ebed110570cbd27279bca12a2
@@ -100,7 +100,7 @@ test "$(openssl pkey -pubin -in publisher.pem -outform DER | sha256sum | cut -d'
 openssl pkeyutl -verify -pubin -inkey publisher.pem -rawin -in checksum-message -sigfile SHA256SUMS.sig
 sha256sum --check SHA256SUMS
 mkdir kit
-python3.13 -c 'import tarfile; t=tarfile.open("qualification-kit-v1-sequence-10.tar.gz"); t.extractall("kit", filter="data")'
+python3.13 -c 'import tarfile; t=tarfile.open("qualification-kit-v1-sequence-11.tar.gz"); t.extractall("kit", filter="data")'
 cd kit
 { printf 'MFENX-SFCS-RELEASE-CHECKSUMS-V1\n'; cat SHA256SUMS; } > checksum-message
 openssl pkeyutl -verify -pubin -inkey ../publisher.pem -rawin -in checksum-message -sigfile SHA256SUMS.sig
@@ -112,7 +112,7 @@ On the qualified Linux x86_64, glibc 2.39-or-newer, CPython 3.13 platform:
 ```bash
 python3.13 install.py \
   --expected-publisher-sha256 sha256:c11c70a4a29721aec1df7322a5dfae328ff4a60ebed110570cbd27279bca12a2 \
-  --minimum-sequence 10 \
+  --minimum-sequence 11 \
   --output /protected/new-versioned-qualification-installation \
   --state-directory /protected/persistent-qualification-state
 ```
@@ -278,3 +278,17 @@ unchanged. Accepted proof profiles and verifier identities are unchanged.
 Organization runtime 0.6.0 continues to ship Gate 1.3.1, which remains
 qualified and accepts this status. Sequence 9 remained current until its
 replacement.
+
+Gate 1.5.0 and the ML-DSA-87 publisher key
+
+Sequence 11 adds Gate 1.5.0 as the current SDK and the deployment
+combinations qualified with it. The status is signed twice over the same
+bytes: `status.sig` with the Ed25519 publisher key (pin
+`sha256:c11c70a4a29721aec1df7322a5dfae328ff4a60ebed110570cbd27279bca12a2`), which every Gate release
+verifies, and `status.ml-dsa-87.sig` with a new ML-DSA-87 publisher key
+(pin `sha256:a300cdc80d92b3912418a92bbbbaff833fe351b92b31ef06e4f5d9423ae44694`,
+`publisher-ml-dsa-87.pem`, context `mfenx:qualification-status:v1`). Gate 1.5.0
+selects the profile from the pinned key, so an operator moving to the
+post-quantum key replaces both the configured key file and the pin and
+points `signature` at `status.ml-dsa-87.sig`. A signature never verifies
+under a key of the other profile.

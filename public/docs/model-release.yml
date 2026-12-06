@@ -28,12 +28,12 @@ jobs:
         run: |
           set -euo pipefail
           python3 -c 'import sys; assert sys.version_info >= (3, 11)'
-          wheel="$RUNNER_TEMP/mfenx_gate-1.4.0-py3-none-any.whl"
+          wheel="$RUNNER_TEMP/mfenx_gate-1.5.0-py3-none-any.whl"
           curl --fail --silent --show-error --location --proto '=https' --tlsv1.2 \
             --max-time 60 --max-filesize 10485760 \
-            https://mfenx.com/gate/downloads/mfenx_gate-1.4.0-py3-none-any.whl \
+            https://mfenx.com/gate/downloads/mfenx_gate-1.5.0-py3-none-any.whl \
             --output "$wheel"
-          printf '%s  %s\n' 'be706a687417eb7c00042555706b928c266066709fe2912e16a296a40c9ece77' "$wheel" | sha256sum --check --strict
+          printf '%s  %s\n' 'f3feb9079c42b1aa80baf037ec01965e1279231728ae8c7aa7a19f29d9545213' "$wheel" | sha256sum --check --strict
           python3 -m venv "$RUNNER_TEMP/mfenx-gate"
           "$RUNNER_TEMP/mfenx-gate/bin/python" -m pip install --disable-pip-version-check "$wheel"
 
@@ -57,7 +57,7 @@ jobs:
         run: |
           set -euo pipefail
           gate="$RUNNER_TEMP/mfenx-gate/bin/mfenx-gate"
-          test "$("$gate" --version)" = 'mfenx-gate 1.4.0'
+          test "$("$gate" --version)" = 'mfenx-gate 1.5.0'
           exec "$gate" verify \
             --trusted-public-key="$RUNNER_TEMP/mfenx-issuer.der" \
             --model="$MFENX_MODEL" \

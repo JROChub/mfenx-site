@@ -15,9 +15,9 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / "public"
 STARTER = PUBLIC / "docs/model-release.yml"
-WHEEL = PUBLIC / "gate/downloads/mfenx_gate-1.4.0-py3-none-any.whl"
+WHEEL = PUBLIC / "gate/downloads/mfenx_gate-1.5.0-py3-none-any.whl"
 FIXTURE = PUBLIC / "verify/example"
-WHEEL_SHA = "be706a687417eb7c00042555706b928c266066709fe2912e16a296a40c9ece77"
+WHEEL_SHA = "f3feb9079c42b1aa80baf037ec01965e1279231728ae8c7aa7a19f29d9545213"
 DEMO_CONTRACT = "sha256:31587e9fc67667b1640703b97aa7fdaa452d35e3a8a845c3ddc7375c0f1f5ff2"
 CHECKOUT_SHA = "3d3c42e5aac5ba805825da76410c181273ba90b1"
 
