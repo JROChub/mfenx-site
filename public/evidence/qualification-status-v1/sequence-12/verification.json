@@ -1,0 +1,57 @@
+[
+  {
+    "case": "current-pha",
+    "operation": "verify-risc0-pha",
+    "artifact_sha256": "22066d11527243bc9c2fac184aee614813b0004820cd870fcaef85dd673e0f07",
+    "expected_acceptance": true,
+    "observed_exit_code": 0,
+    "elapsed_seconds": 0.0671989409966045,
+    "stdout": "SFCS RISC0 PRIVATE VM PHA VALID\nimage_id: risc0:6ee369bf9d10bc8c003a9b6ef678ccde2c93047121591d00d7951e3b83d8d1a7\nprogram_digest: sha256:ccaf247b401c9232c71fb0a27d66d451409e96eda48eca2135d3cd2e2b9eb418\njournal_digest: sha256:4aa89f14cf06dda9aec58498a2fa69ad531816234244d1dbd37296bffdab1056\nreceipt_claim_digest: risc0:6687f4bff46fd3853ce1e0ed1632c0824b47d1412b820a832f203f41c3bfb833\n",
+    "stderr": "",
+    "core_and_transport_checked": true
+  },
+  {
+    "case": "current-capsule",
+    "operation": "verify-risc0-capsule",
+    "artifact_sha256": "503b0f43bd9b388be306be325a9420d9692d5a95879037a6ad111b7f6204da7a",
+    "expected_acceptance": true,
+    "observed_exit_code": 0,
+    "elapsed_seconds": 0.08177693500329042,
+    "stdout": "SFCS RISC0 PRIVATE VM CAPSULE VALID\nimage_id: risc0:6ee369bf9d10bc8c003a9b6ef678ccde2c93047121591d00d7951e3b83d8d1a7\nprogram_digest: sha256:ccaf247b401c9232c71fb0a27d66d451409e96eda48eca2135d3cd2e2b9eb418\njournal_digest: sha256:4aa89f14cf06dda9aec58498a2fa69ad531816234244d1dbd37296bffdab1056\nreceipt_claim_digest: risc0:6687f4bff46fd3853ce1e0ed1632c0824b47d1412b820a832f203f41c3bfb833\n",
+    "stderr": "",
+    "core_and_transport_checked": false
+  },
+  {
+    "case": "retired",
+    "operation": "verify-risc0-pha",
+    "artifact_sha256": "28bbe07d1f855849c61197b920736612dfdffb791d24b59895514a14a6ec3bbc",
+    "expected_acceptance": false,
+    "observed_exit_code": 1,
+    "elapsed_seconds": 0.033401633001631126,
+    "stdout": "",
+    "stderr": "SFCS RISC0 .pha verification failed: RISC Zero receipt verification failed: invalid receipt format\n",
+    "core_and_transport_checked": true
+  },
+  {
+    "case": "fake",
+    "operation": "verify-risc0-pha",
+    "artifact_sha256": "b5e0530de0e97f46554c085150d3e6d51fca2d6f563adfd545ec059be279ea11",
+    "expected_acceptance": false,
+    "observed_exit_code": 1,
+    "elapsed_seconds": 0.02777713099931134,
+    "stdout": "",
+    "stderr": "SFCS RISC0 .pha verification failed: development-mode receipts are not accepted\n",
+    "core_and_transport_checked": true
+  },
+  {
+    "case": "corrupt",
+    "operation": "verify-risc0-pha",
+    "artifact_sha256": "a4823f00bb13c4c84f352df049f437d9c1bb418b3a4d4f64a8d80f34e4922627",
+    "expected_acceptance": false,
+    "observed_exit_code": 1,
+    "elapsed_seconds": 0.03551700299431104,
+    "stdout": "",
+    "stderr": "SFCS RISC0 .pha verification failed: RISC Zero receipt verification failed: verification indicates proof is invalid\n",
+    "core_and_transport_checked": true
+  }
+]

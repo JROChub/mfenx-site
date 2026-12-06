@@ -1,0 +1,36 @@
+{
+  "authority": "deployment operator",
+  "default_sdk": {
+    "failed": 0,
+    "log_sha256": "sha256:5a4cc2af05dd8ff7fe9fc96793a415745bf7af3e581263eb0cb6a0288d5b6c0c",
+    "passed": 229,
+    "skipped": 36,
+    "total": 265
+  },
+  "external_validation": "NOT_REQUIRED",
+  "fips_provider_backend": {
+    "failed": 0,
+    "log_sha256": "sha256:aee2fc9206b2e7a6824012088583b73699f69f924aa62765b9502e387a393b63",
+    "passed": 3,
+    "provider": "OpenSSL FIPS provider 3.5.9, project-built from the official source release; not a CMVP-validated installation",
+    "skipped": 0,
+    "total": 3
+  },
+  "fresh_protocol_cases": 5,
+  "organization_service": {
+    "failed": 0,
+    "gate": "1.3.1",
+    "log_sha256": "sha256:77bf127069f7dcbd914aaaeb0b72b2bb7cdc81fa2dc7efda2f88b5c71262947e",
+    "passed": 621,
+    "version": "0.6.0"
+  },
+  "schema": "mfenx/qualification-project-tests/v1",
+  "sdk_version": "1.5.0",
+  "selected_native_and_status": {
+    "failed": 0,
+    "log_sha256": "sha256:23c929386cbc342a552cbf60b27a1525fecbb92c2abdfcb76cee8a147cbe6c9c",
+    "passed": 59,
+    "skipped": 0,
+    "total": 59
+  }
+}
