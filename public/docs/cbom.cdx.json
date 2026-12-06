@@ -1,0 +1,4936 @@
+{
+ "bomFormat": "CycloneDX",
+ "specVersion": "1.6",
+ "serialNumber": "urn:uuid:e2ed0259-e514-47c7-baad-640073a92ac1",
+ "version": 2,
+ "metadata": {
+  "timestamp": "2026-12-06T02:45:41Z",
+  "component": {
+   "type": "application",
+   "name": "MFENX",
+   "description": "First-party source of Power House, Gate, model-gate-action, mfenx.org platform, Power House C, mfenx.com site, CKODMK, Lights Out and SLBIT"
+  },
+  "properties": [
+   {
+    "name": "mfenx:method",
+    "value": "Pattern scan of first-party source files, excluding tests, vendored code, build output and retained evidence. Occurrence counts are textual references, not call sites; each asset requires review before a compliance claim."
+   }
+  ]
+ },
+ "components": [
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:c0103d1f88d01b75",
+   "name": "ECDSA P-256",
+   "group": "ckodmk",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "signature"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "src/mfenx_ckodmk/pcm.py",
+      "additionalContext": "13 references"
+     },
+     {
+      "location": "web/pcm.js",
+      "additionalContext": "6 references"
+     },
+     {
+      "location": "src/mfenx_ckodmk/external_envelope.py",
+      "additionalContext": "5 references"
+     },
+     {
+      "location": "src/mfenx_ckodmk/cli.py",
+      "additionalContext": "1 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "not-approved"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "4"
+    },
+    {
+     "name": "mfenx:cnsa2-replacement",
+     "value": "ML-DSA-87"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:f4a1b4d7ed0c5a03",
+   "name": "HMAC",
+   "group": "ckodmk",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "mac"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "campaign/blind_campaign_v3.py",
+      "additionalContext": "12 references"
+     },
+     {
+      "location": "campaign/blind_campaign.py",
+      "additionalContext": "12 references"
+     },
+     {
+      "location": "campaign/harness_common_v3.py",
+      "additionalContext": "5 references"
+     },
+     {
+      "location": "campaign/harness_common.py",
+      "additionalContext": "5 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "approved with SHA-384/512"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "4"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:224dd06bccf16131",
+   "name": "SHA-1",
+   "group": "ckodmk",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "hash"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "scripts/render_internal_readiness.py",
+      "additionalContext": "1 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "not-approved"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "1"
+    },
+    {
+     "name": "mfenx:cnsa2-replacement",
+     "value": "SHA-384"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:fbd166c9a231ca48",
+   "name": "SHA-256",
+   "group": "ckodmk",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "hash"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "campaign/blind_campaign_v3.py",
+      "additionalContext": "176 references"
+     },
+     {
+      "location": "campaign/blind_campaign.py",
+      "additionalContext": "155 references"
+     },
+     {
+      "location": "web/pcm.js",
+      "additionalContext": "112 references"
+     },
+     {
+      "location": "campaign/blind_runner_v3.py",
+      "additionalContext": "88 references"
+     },
+     {
+      "location": "gate-adjudicator-rs/src/lib.rs",
+      "additionalContext": "70 references"
+     },
+     {
+      "location": "scripts/run_real_model_lab.py",
+      "additionalContext": "68 references"
+     },
+     {
+      "location": "artifacts/real-model-lab-v1/sources/implementation/run_real_model_lab.py",
+      "additionalContext": "68 references"
+     },
+     {
+      "location": "scripts/verify_real_model_lab.py",
+      "additionalContext": "64 references"
+     },
+     {
+      "location": "campaign/blind_runner.py",
+      "additionalContext": "62 references"
+     },
+     {
+      "location": "independent_onnx_checker/checker.py",
+      "additionalContext": "60 references"
+     },
+     {
+      "location": "artifacts/onnxscript-toolchain-lab-v1/sources/independent_onnx_checker.py",
+      "additionalContext": "60 references"
+     },
+     {
+      "location": "src/mfenx_ckodmk/provenance.py",
+      "additionalContext": "59 references"
+     },
+     {
+      "location": "web/browser-gate.js",
+      "additionalContext": "57 references"
+     },
+     {
+      "location": "src/mfenx_ckodmk/pcm.py",
+      "additionalContext": "47 references"
+     },
+     {
+      "location": "scripts/verify_external_evaluation.py",
+      "additionalContext": "46 references"
+     },
+     {
+      "location": "src/mfenx_ckodmk/cli.py",
+      "additionalContext": "43 references"
+     },
+     {
+      "location": "campaign/harness_common_v3.py",
+      "additionalContext": "43 references"
+     },
+     {
+      "location": "scripts/verify_external_campaign_result.py",
+      "additionalContext": "34 references"
+     },
+     {
+      "location": "src/mfenx_ckodmk/generative.py",
+      "additionalContext": "31 references"
+     },
+     {
+      "location": "scripts/verify_external_campaign_preregistration.py",
+      "additionalContext": "29 references"
+     },
+     {
+      "location": "src/mfenx_ckodmk/scale.py",
+      "additionalContext": "27 references"
+     },
+     {
+      "location": "scripts/run_onnxscript_toolchain_lab.py",
+      "additionalContext": "27 references"
+     },
+     {
+      "location": "scripts/verify_onnxscript_toolchain_lab.py",
+      "additionalContext": "27 references"
+     },
+     {
+      "location": "artifacts/onnxscript-toolchain-lab-v1/sources/run_onnxscript_toolchain_lab.py",
+      "additionalContext": "27 references"
+     },
+     {
+      "location": "src/mfenx_ckodmk/gate/runner.py",
+      "additionalContext": "26 references"
+     },
+     {
+      "location": "artifacts/real-model-lab-v1/sources/implementation/gate-runner.py",
+      "additionalContext": "26 references"
+     },
+     {
+      "location": "scripts/verify_release_archive.py",
+      "additionalContext": "23 references"
+     },
+     {
+      "location": "campaign/harness_common.py",
+      "additionalContext": "23 references"
+     },
+     {
+      "location": "scripts/render_blind_campaign_report.py",
+      "additionalContext": "19 references"
+     },
+     {
+      "location": "formal/verify_formal.py",
+      "additionalContext": "18 references"
+     },
+     {
+      "location": "scripts/verify_phone_study.py",
+      "additionalContext": "18 references"
+     },
+     {
+      "location": "src/mfenx_ckodmk/evidence.py",
+      "additionalContext": "15 references"
+     },
+     {
+      "location": "scripts/train_optdigits_cnn.py",
+      "additionalContext": "15 references"
+     },
+     {
+      "location": "web/phone-study.js",
+      "additionalContext": "15 references"
+     },
+     {
+      "location": "src/mfenx_ckodmk/external_envelope.py",
+      "additionalContext": "14 references"
+     },
+     {
+      "location": "scripts/render_real_model_report.py",
+      "additionalContext": "13 references"
+     },
+     {
+      "location": "src/mfenx_ckodmk/gate/contract.py",
+      "additionalContext": "11 references"
+     },
+     {
+      "location": "artifacts/real-model-lab-v1/sources/implementation/gate-contract.py",
+      "additionalContext": "11 references"
+     },
+     {
+      "location": "src/mfenx_ckodmk/capability_binding.py",
+      "additionalContext": "10 references"
+     },
+     {
+      "location": "scripts/run_pretrained_mobilenet_imagenette.py",
+      "additionalContext": "10 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "not-approved"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "59"
+    },
+    {
+     "name": "mfenx:cnsa2-replacement",
+     "value": "SHA-384 / SHA-512"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:2692d7ea74db3723",
+   "name": "BLAKE2",
+   "group": "lights-out",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "hash"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "power_house/src/sparse_sumcheck.rs",
+      "additionalContext": "15 references"
+     },
+     {
+      "location": "power_house/src/commands/migration_claims.rs",
+      "additionalContext": "13 references"
+     },
+     {
+      "location": "power_house/src/julian.rs",
+      "additionalContext": "12 references"
+     },
+     {
+      "location": "power_house/src/prng.rs",
+      "additionalContext": "9 references"
+     },
+     {
+      "location": "power_house/src/data.rs",
+      "additionalContext": "8 references"
+     },
+     {
+      "location": "power_house/src/net/native_chain.rs",
+      "additionalContext": "8 references"
+     },
+     {
+      "location": "power_house/src/merkle.rs",
+      "additionalContext": "7 references"
+     },
+     {
+      "location": "power_house/src/net/blob.rs",
+      "additionalContext": "7 references"
+     },
+     {
+      "location": "power_house/src/net/governance.rs",
+      "additionalContext": "7 references"
+     },
+     {
+      "location": "power_house/scripts/verify_sparse_certificate.py",
+      "additionalContext": "7 references"
+     },
+     {
+      "location": "power_house/src/commands/stake_snapshot.rs",
+      "additionalContext": "6 references"
+     },
+     {
+      "location": "power_house/src/commands/migration_burn_executor.rs",
+      "additionalContext": "5 references"
+     },
+     {
+      "location": "power_house/src/net/rpc.rs",
+      "additionalContext": "5 references"
+     },
+     {
+      "location": "power_house/src/net/swarm.rs",
+      "additionalContext": "5 references"
+     },
+     {
+      "location": "power_house/publicpower/app-v0318.js",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "power_house/publicpower/app-v0323.js",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "power_house/publicpower/app-v0320.js",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "power_house/publicpower/app-v0326.js",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "power_house/publicpower/app-v0321.js",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "power_house/publicpower/app-v0332.js",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "power_house/publicpower/app-v0328.js",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "power_house/publicpower/app-v0330.js",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "power_house/publicpower/app-v0316.js",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "power_house/publicpower/app-v0317.js",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "power_house/publicpower/app-v0329.js",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "power_house/publicpower/app.js",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "power_house/publicpower/app-v0331.js",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "power_house/publicpower/app-v0324.js",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "power_house/publicpower/app-v0319.js",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "power_house/publicpower/app-v0334.js",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "power_house/publicpower/app-v0327.js",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "power_house/publicpower/app-v0333.js",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "power_house/publicpower/app-v0322.js",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "power_house/Cargo.toml",
+      "additionalContext": "1 references"
+     },
+     {
+      "location": "power_house/src/transcript.rs",
+      "additionalContext": "1 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "not-approved"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "35"
+    },
+    {
+     "name": "mfenx:cnsa2-replacement",
+     "value": "SHA-384 / SHA-512"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:c28ba1235bd44995",
+   "name": "BLAKE3",
+   "group": "lights-out",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "hash"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "crates/rarecomp-mfenx-accelerator/src/sharded_gemm.rs",
+      "additionalContext": "187 references"
+     },
+     {
+      "location": "crates/rarecomp-mfenx-storage/src/lib.rs",
+      "additionalContext": "73 references"
+     },
+     {
+      "location": "crates/rarecomp-mfenx-shard-protocol/src/lib.rs",
+      "additionalContext": "52 references"
+     },
+     {
+      "location": "crates/rarecomp-mfenx-storage/src/tensor_manifest.rs",
+      "additionalContext": "27 references"
+     },
+     {
+      "location": "crates/rarecomp-mfenx-fpga/src/lib.rs",
+      "additionalContext": "20 references"
+     },
+     {
+      "location": "crates/mfenx-contract-v1-verifier/src/lib.rs",
+      "additionalContext": "15 references"
+     },
+     {
+      "location": "crates/mfenx-qqfenx-verifier/src/lib.rs",
+      "additionalContext": "14 references"
+     },
+     {
+      "location": "crates/rarecomp-mfenx-local/src/execution.rs",
+      "additionalContext": "10 references"
+     },
+     {
+      "location": "crates/rarecomp-mfenx-accelerator/src/main.rs",
+      "additionalContext": "9 references"
+     },
+     {
+      "location": "crates/rarecomp-mfenx-machine/src/lib.rs",
+      "additionalContext": "9 references"
+     },
+     {
+      "location": "crates/rarecomp-mfenx-rootprint/src/lib.rs",
+      "additionalContext": "9 references"
+     },
+     {
+      "location": "packaging/mfenx-local-scaling-harness.py",
+      "additionalContext": "7 references"
+     },
+     {
+      "location": "crates/julian/src/main.rs",
+      "additionalContext": "7 references"
+     },
+     {
+      "location": "crates/rarecomp-mfenx-runtime/src/lib.rs",
+      "additionalContext": "7 references"
+     },
+     {
+      "location": "crates/rarecomp-mfenx-tensor-store/src/lib.rs",
+      "additionalContext": "6 references"
+     },
+     {
+      "location": "crates/rarecomp-mfenx-qpu/src/lib.rs",
+      "additionalContext": "6 references"
+     },
+     {
+      "location": "crates/rarecomp-mfenx-fabric/src/lib.rs",
+      "additionalContext": "5 references"
+     },
+     {
+      "location": "crates/rarecomp-mfenx-portable-gpu/src/lib.rs",
+      "additionalContext": "5 references"
+     },
+     {
+      "location": "packaging/mfenx-local-adversarial-sweep.py",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "tools/lightsout-acceptance.py",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "crates/rarecomp-mfenx-accelerator/src/lib.rs",
+      "additionalContext": "3 references"
+     },
+     {
+      "location": "crates/mfenx-qqfenx-verifier/src/store.rs",
+      "additionalContext": "3 references"
+     },
+     {
+      "location": "crates/rarecomp-mfenx-rocm/src/lib.rs",
+      "additionalContext": "3 references"
+     },
+     {
+      "location": "crates/rarecomp-mfenx-check/src/lib.rs",
+      "additionalContext": "3 references"
+     },
+     {
+      "location": "crates/rarecomp-mfenx-cuda/src/lib.rs",
+      "additionalContext": "3 references"
+     },
+     {
+      "location": "crates/rarecomp-mfenx-ir/src/lib.rs",
+      "additionalContext": "3 references"
+     },
+     {
+      "location": "packaging/acceptance-nogpu-lowram.sh",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "crates/rarecomp-mfenx-opengl/src/lib.rs",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "crates/rarecomp-mfenx-compiler/src/lib.rs",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "crates/rarecomp-mfenx-local/Cargo.toml",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "crates/rarecomp-mfenx-local/src/lib.rs",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "crates/rarecomp-mfenx-qqfenx-local/src/lib.rs",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "crates/rarecomp-mfenx-qqfenx-local/src/execution.rs",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "Cargo.toml",
+      "additionalContext": "1 references"
+     },
+     {
+      "location": "packaging/security_assurance_evidence.py",
+      "additionalContext": "1 references"
+     },
+     {
+      "location": "packaging/acceptance-local-supercomputer.sh",
+      "additionalContext": "1 references"
+     },
+     {
+      "location": "crates/rarecomp-mfenx-accelerator/Cargo.toml",
+      "additionalContext": "1 references"
+     },
+     {
+      "location": "crates/rarecomp-mfenx-machine/Cargo.toml",
+      "additionalContext": "1 references"
+     },
+     {
+      "location": "crates/julian/Cargo.toml",
+      "additionalContext": "1 references"
+     },
+     {
+      "location": "crates/mfenx-contract-v1-verifier/Cargo.toml",
+      "additionalContext": "1 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "not-approved"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "64"
+    },
+    {
+     "name": "mfenx:cnsa2-replacement",
+     "value": "SHA-384 / SHA-512"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:098a44aba078c1f0",
+   "name": "ECDSA secp256k1",
+   "group": "lights-out",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "signature"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "power_house/src/commands/migration_claims.rs",
+      "additionalContext": "9 references"
+     },
+     {
+      "location": "power_house/src/net/native_chain.rs",
+      "additionalContext": "9 references"
+     },
+     {
+      "location": "power_house/Cargo.toml",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "power_house/contracts/PowerHouseToken.sol",
+      "additionalContext": "2 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "not-approved"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "4"
+    },
+    {
+     "name": "mfenx:cnsa2-replacement",
+     "value": "ML-DSA-87 (chain-external identities excepted)"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:8a8566b6192ad20b",
+   "name": "Ed25519",
+   "group": "lights-out",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "signature"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "power_house/src/net/sign.rs",
+      "additionalContext": "16 references"
+     },
+     {
+      "location": "crates/rarecomp-mfenx-rootprint/src/lib.rs",
+      "additionalContext": "12 references"
+     },
+     {
+      "location": "power_house/src/bin/julian.rs",
+      "additionalContext": "10 references"
+     },
+     {
+      "location": "power_house/src/net/validator_registry.rs",
+      "additionalContext": "8 references"
+     },
+     {
+      "location": ".github/workflows/security-assurance.yml",
+      "additionalContext": "7 references"
+     },
+     {
+      "location": "power_house/src/net/schema.rs",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "power_house/src/net/native_chain.rs",
+      "additionalContext": "3 references"
+     },
+     {
+      "location": "power_house/src/net/governance.rs",
+      "additionalContext": "3 references"
+     },
+     {
+      "location": "crates/rarecomp-mfenx-rootprint/Cargo.toml",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "power_house/Cargo.toml",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "power_house/src/net/rpc.rs",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "power_house/src/net/blob.rs",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "power_house/src/net/checkpoint.rs",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "power_house/src/net/mod.rs",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "power_house/scripts/smoke_net.sh",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "Cargo.toml",
+      "additionalContext": "1 references"
+     },
+     {
+      "location": "packaging/run-uci-iris-workload.py",
+      "additionalContext": "1 references"
+     },
+     {
+      "location": "crates/julian/src/main.rs",
+      "additionalContext": "1 references"
+     },
+     {
+      "location": "crates/powerhoused/src/main.rs",
+      "additionalContext": "1 references"
+     },
+     {
+      "location": "power_house/docker-compose.yml",
+      "additionalContext": "1 references"
+     },
+     {
+      "location": "power_house/src/commands/stake_snapshot.rs",
+      "additionalContext": "1 references"
+     },
+     {
+      "location": "power_house/src/net/policy.rs",
+      "additionalContext": "1 references"
+     },
+     {
+      "location": "power_house/src/net/swarm.rs",
+      "additionalContext": "1 references"
+     },
+     {
+      "location": "power_house/scripts/scale_net.sh",
+      "additionalContext": "1 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "not-approved"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "24"
+    },
+    {
+     "name": "mfenx:cnsa2-replacement",
+     "value": "ML-DSA-87"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:e0d74385e0e500c4",
+   "name": "Groth16 (BN254)",
+   "group": "lights-out",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "other"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "power_house/src/rollup.rs",
+      "additionalContext": "5 references"
+     },
+     {
+      "location": "power_house/Cargo.toml",
+      "additionalContext": "3 references"
+     },
+     {
+      "location": "power_house/src/net/availability.rs",
+      "additionalContext": "1 references"
+     },
+     {
+      "location": "power_house/src/sfcs/zk.rs",
+      "additionalContext": "1 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "not-approved (pairing-based)"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "4"
+    },
+    {
+     "name": "mfenx:cnsa2-replacement",
+     "value": "STARK-only receipts"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:c864b012331f8809",
+   "name": "Noise (libp2p)",
+   "group": "lights-out",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "key-agree"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "power_house/src/net/swarm.rs",
+      "additionalContext": "1 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "not-approved"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "1"
+    },
+    {
+     "name": "mfenx:cnsa2-replacement",
+     "value": "ML-KEM-1024 handshake"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:9e263ea71bbe8040",
+   "name": "RISC Zero STARK",
+   "group": "lights-out",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "other"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "power_house/src/bin/julian.rs",
+      "additionalContext": "34 references"
+     },
+     {
+      "location": "power_house/src/sfcs/risc0.rs",
+      "additionalContext": "29 references"
+     },
+     {
+      "location": "power_house/.github/workflows/ci.yml",
+      "additionalContext": "22 references"
+     },
+     {
+      "location": "power_house/Cargo.toml",
+      "additionalContext": "7 references"
+     },
+     {
+      "location": "power_house/src/lib.rs",
+      "additionalContext": "6 references"
+     },
+     {
+      "location": "power_house/risc0-methods/build.rs",
+      "additionalContext": "5 references"
+     },
+     {
+      "location": "power_house/src/memory/report.rs",
+      "additionalContext": "3 references"
+     },
+     {
+      "location": "power_house/risc0-methods/Cargo.toml",
+      "additionalContext": "3 references"
+     },
+     {
+      "location": "power_house/src/sfcs/mod.rs",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "power_house/risc0-methods/guest/src/main.rs",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "power_house/src/sfcs/zk.rs",
+      "additionalContext": "1 references"
+     },
+     {
+      "location": "power_house/risc0-methods/guest/Cargo.toml",
+      "additionalContext": "1 references"
+     },
+     {
+      "location": "power_house/risc0-methods/src/lib.rs",
+      "additionalContext": "1 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "outside CNSA scope; hash-based"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "13"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:354141095ef46586",
+   "name": "SHA-1",
+   "group": "lights-out",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "hash"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "packaging/release/generate.py",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "hardware/qqfenx/candidates/qqfenx-v80-node-package/scripts/contract.py",
+      "additionalContext": "1 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "not-approved"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "2"
+    },
+    {
+     "name": "mfenx:cnsa2-replacement",
+     "value": "SHA-384"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:f7c1c80d72bda3f3",
+   "name": "SHA-256",
+   "group": "lights-out",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "hash"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "packaging/mfenx-local-scaling-harness.py",
+      "additionalContext": "202 references"
+     },
+     {
+      "location": "packaging/release/generate.py",
+      "additionalContext": "180 references"
+     },
+     {
+      "location": "packaging/mfenx-local-adversarial-sweep.py",
+      "additionalContext": "108 references"
+     },
+     {
+      "location": "packaging/acceptance-nogpu-lowram.sh",
+      "additionalContext": "83 references"
+     },
+     {
+      "location": "packaging/run-uci-iris-workload.py",
+      "additionalContext": "55 references"
+     },
+     {
+      "location": "power_house/publicpower/app-v0332.js",
+      "additionalContext": "43 references"
+     },
+     {
+      "location": "power_house/publicpower/app-v0328.js",
+      "additionalContext": "43 references"
+     },
+     {
+      "location": "power_house/publicpower/app-v0330.js",
+      "additionalContext": "43 references"
+     },
+     {
+      "location": "power_house/publicpower/app-v0329.js",
+      "additionalContext": "43 references"
+     },
+     {
+      "location": "power_house/publicpower/app.js",
+      "additionalContext": "43 references"
+     },
+     {
+      "location": "power_house/publicpower/app-v0331.js",
+      "additionalContext": "43 references"
+     },
+     {
+      "location": "power_house/publicpower/app-v0334.js",
+      "additionalContext": "43 references"
+     },
+     {
+      "location": "power_house/publicpower/app-v0333.js",
+      "additionalContext": "43 references"
+     },
+     {
+      "location": "power_house/publicpower/app-v0326.js",
+      "additionalContext": "42 references"
+     },
+     {
+      "location": "power_house/publicpower/app-v0327.js",
+      "additionalContext": "42 references"
+     },
+     {
+      "location": "power_house/publicpower/app-v0318.js",
+      "additionalContext": "41 references"
+     },
+     {
+      "location": "power_house/publicpower/app-v0323.js",
+      "additionalContext": "41 references"
+     },
+     {
+      "location": "power_house/publicpower/app-v0320.js",
+      "additionalContext": "41 references"
+     },
+     {
+      "location": "power_house/publicpower/app-v0321.js",
+      "additionalContext": "41 references"
+     },
+     {
+      "location": "power_house/publicpower/app-v0316.js",
+      "additionalContext": "41 references"
+     },
+     {
+      "location": "power_house/publicpower/app-v0317.js",
+      "additionalContext": "41 references"
+     },
+     {
+      "location": "power_house/publicpower/app-v0324.js",
+      "additionalContext": "41 references"
+     },
+     {
+      "location": "power_house/publicpower/app-v0319.js",
+      "additionalContext": "41 references"
+     },
+     {
+      "location": "power_house/publicpower/app-v0322.js",
+      "additionalContext": "41 references"
+     },
+     {
+      "location": "packaging/acceptance-local-supercomputer.sh",
+      "additionalContext": "38 references"
+     },
+     {
+      "location": "packaging/external-workloads/uci-iris/adapter.py",
+      "additionalContext": "37 references"
+     },
+     {
+      "location": "power_house/infra/monitoring/reliability_campaign.py",
+      "additionalContext": "33 references"
+     },
+     {
+      "location": "packaging/commercial-evaluation/build.py",
+      "additionalContext": "32 references"
+     },
+     {
+      "location": "hardware/qqfenx/candidates/v80-fabric-system/scripts/write_qualification_record.py",
+      "additionalContext": "28 references"
+     },
+     {
+      "location": "hardware/qqfenx/candidates/verify_v80_node.py",
+      "additionalContext": "25 references"
+     },
+     {
+      "location": "hardware/qqfenx/candidates/v80_host_evidence.py",
+      "additionalContext": "24 references"
+     },
+     {
+      "location": "hardware/qqfenx/candidates/v80-fabric-system/scripts/validate_qualification_evidence.py",
+      "additionalContext": "24 references"
+     },
+     {
+      "location": "power_house/src/provenance/pha.rs",
+      "additionalContext": "24 references"
+     },
+     {
+      "location": ".github/workflows/security-assurance.yml",
+      "additionalContext": "23 references"
+     },
+     {
+      "location": "hardware/qqfenx/candidates/qualify_physical_chain.py",
+      "additionalContext": "22 references"
+     },
+     {
+      "location": "hardware/qqfenx/candidates/qqfenx-v80-node-package/scripts/package.py",
+      "additionalContext": "20 references"
+     },
+     {
+      "location": "power_house/src/observatory.rs",
+      "additionalContext": "20 references"
+     },
+     {
+      "location": "packaging/verify_security_assurance_handoff.py",
+      "additionalContext": "18 references"
+     },
+     {
+      "location": "power_house/sdk/python/power_house/core.py",
+      "additionalContext": "17 references"
+     },
+     {
+      "location": "power_house/src/origin.rs",
+      "additionalContext": "17 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "not-approved"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "99"
+    },
+    {
+     "name": "mfenx:cnsa2-replacement",
+     "value": "SHA-384 / SHA-512"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:3e1dfad3e9f14e4e",
+   "name": "SHA-3/Keccak",
+   "group": "lights-out",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "hash"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "power_house/src/commands/migration_claims.rs",
+      "additionalContext": "12 references"
+     },
+     {
+      "location": "power_house/src/net/native_chain.rs",
+      "additionalContext": "8 references"
+     },
+     {
+      "location": "power_house/contracts/PowerHouseToken.sol",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "power_house/Cargo.toml",
+      "additionalContext": "1 references"
+     },
+     {
+      "location": "power_house/src/net/rpc.rs",
+      "additionalContext": "1 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "approved only as an internal component of ML-DSA/ML-KEM or hardware integrity"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "5"
+    },
+    {
+     "name": "mfenx:cnsa2-replacement",
+     "value": "SHA-384 / SHA-512"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:16030d630b5d914f",
+   "name": "SHA-512",
+   "group": "lights-out",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "hash"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "power_house/src/net/sign.rs",
+      "additionalContext": "3 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "approved"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "1"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:b5096b23e2c74ab5",
+   "name": "AES-GCM",
+   "group": "mfenx-gate",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "ae"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "sdk/mfenx_gate/encrypted.py",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "control_plane/deploy/renew_license.py",
+      "additionalContext": "2 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "approved with 256-bit keys"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "2"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:f268880f40c96cb8",
+   "name": "ECDSA P-256",
+   "group": "mfenx-gate",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "signature"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "sdk/mfenx_gate/receipt.py",
+      "additionalContext": "29 references"
+     },
+     {
+      "location": "browser/receipt.js",
+      "additionalContext": "15 references"
+     },
+     {
+      "location": "sdk/mfenx_gate/cli.py",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "sdk/mfenx_gate/fips_provider.py",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "control_plane/deploy/qualify_purchased_runtime.py",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "control_plane/gate_control/license_app.py",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "sdk/mfenx_gate/activation.py",
+      "additionalContext": "3 references"
+     },
+     {
+      "location": "sdk/mfenx_gate/enrollment.py",
+      "additionalContext": "3 references"
+     },
+     {
+      "location": "integrations/azure/prepare.py",
+      "additionalContext": "3 references"
+     },
+     {
+      "location": "control_plane/gate_control/app.py",
+      "additionalContext": "3 references"
+     },
+     {
+      "location": "integrations/azure_snp/enrollment.py",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "integrations/azure/activation.py",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "integrations/azure/publish_activation.py",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "control_plane/deploy/renew_license.py",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "integrations/azure_snp/private_workload.py",
+      "additionalContext": "1 references"
+     },
+     {
+      "location": "control_plane/gate_control/providers.py",
+      "additionalContext": "1 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "not-approved"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "16"
+    },
+    {
+     "name": "mfenx:cnsa2-replacement",
+     "value": "ML-DSA-87"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:7b0b32e5eb00b773",
+   "name": "Ed25519",
+   "group": "mfenx-gate",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "signature"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "control_plane/deploy/delivery_manifest.py",
+      "additionalContext": "6 references"
+     },
+     {
+      "location": "control_plane/gate_control/license_app.py",
+      "additionalContext": "6 references"
+     },
+     {
+      "location": "sdk/mfenx_gate/qualification.py",
+      "additionalContext": "5 references"
+     },
+     {
+      "location": "integrations/measured_boot/build_probe.py",
+      "additionalContext": "5 references"
+     },
+     {
+      "location": "control_plane/gate_control/license_verify.py",
+      "additionalContext": "5 references"
+     },
+     {
+      "location": "control_plane/gate_control/app.py",
+      "additionalContext": "5 references"
+     },
+     {
+      "location": "control_plane/deploy/renew_license.py",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "control_plane/gate_control/checkout_ticket.py",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "control_plane/gate_control/entitlement.py",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "control_plane/gate_control/license_runtime.py",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "integrations/azure_snp/runtime_init.sh",
+      "additionalContext": "2 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "not-approved"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "11"
+    },
+    {
+     "name": "mfenx:cnsa2-replacement",
+     "value": "ML-DSA-87"
+    },
+    {
+     "name": "mfenx:migration-state",
+     "value": "status and release checksums dual-signed Ed25519 + ML-DSA-87 since Gate 1.5.0 / status sequence 11; receipt v2 carries ML-DSA-87 or hybrid signatures"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:8f231d4e6b5ca6f4",
+   "name": "Groth16 (BN254)",
+   "group": "mfenx-gate",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "other"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "scripts/qualification_backend_identity.py",
+      "additionalContext": "11 references"
+     },
+     {
+      "location": "sdk/mfenx_gate/qualification.py",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "scripts/build_qualification_status.py",
+      "additionalContext": "4 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "not-approved (pairing-based)"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "3"
+    },
+    {
+     "name": "mfenx:cnsa2-replacement",
+     "value": "STARK-only receipts"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:38e47569ce81188f",
+   "name": "HKDF",
+   "group": "mfenx-gate",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "kdf"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "integrations/azure_snp/private_workload.py",
+      "additionalContext": "5 references"
+     },
+     {
+      "location": "integrations/azure_snp/workload.py",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "integrations/azure_snp/verify_observation.py",
+      "additionalContext": "4 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "approved with SHA-384/512"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "3"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:73b205c21c9b76a9",
+   "name": "HMAC",
+   "group": "mfenx-gate",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "mac"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "integrations/azure_snp/verify_observation.py",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "integrations/azure_snp/private_workload.py",
+      "additionalContext": "3 references"
+     },
+     {
+      "location": "integrations/azure_snp/workload.py",
+      "additionalContext": "3 references"
+     },
+     {
+      "location": "control_plane/gate_control/providers.py",
+      "additionalContext": "3 references"
+     },
+     {
+      "location": "control_plane/deploy/renew_license.py",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "integrations/azure_snp/runtime_init.sh",
+      "additionalContext": "1 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "approved with SHA-384/512"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "6"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:b9c11dfed5432dcf",
+   "name": "MD5",
+   "group": "mfenx-gate",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "hash"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "sdk/mfenx_gate/fips_provider.py",
+      "additionalContext": "1 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "not-approved"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "1"
+    },
+    {
+     "name": "mfenx:cnsa2-replacement",
+     "value": "SHA-384"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:5f5cac8d4e03dea3",
+   "name": "ML-DSA",
+   "group": "mfenx-gate",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "signature"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "sdk/mfenx_gate/receipt.py",
+      "additionalContext": "16 references"
+     },
+     {
+      "location": "control_plane/deploy/delivery_manifest.py",
+      "additionalContext": "9 references"
+     },
+     {
+      "location": "sdk/mfenx_gate/fips_provider.py",
+      "additionalContext": "5 references"
+     },
+     {
+      "location": "sdk/mfenx_gate/qualification.py",
+      "additionalContext": "5 references"
+     },
+     {
+      "location": "browser/receipt.js",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "browser/ml-dsa-87.js",
+      "additionalContext": "3 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "approved (ML-DSA-87)"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "6"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:818b501b8e3893c4",
+   "name": "ML-KEM",
+   "group": "mfenx-gate",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "kem"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "browser/ml-dsa-87.js",
+      "additionalContext": "4 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "approved (ML-KEM-1024)"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "1"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:2e0c78068014013e",
+   "name": "PBKDF2/scrypt/Argon2",
+   "group": "mfenx-gate",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "kdf"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "control_plane/deploy/renew_license.py",
+      "additionalContext": "4 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "review"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "1"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:45b735ec7c0d4089",
+   "name": "RISC Zero STARK",
+   "group": "mfenx-gate",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "other"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "scripts/qualification_backend_identity.py",
+      "additionalContext": "11 references"
+     },
+     {
+      "location": "scripts/build_qualification_status.py",
+      "additionalContext": "8 references"
+     },
+     {
+      "location": "sdk/mfenx_gate/qualification.py",
+      "additionalContext": "5 references"
+     },
+     {
+      "location": "sdk/mfenx_gate/execution.py",
+      "additionalContext": "5 references"
+     },
+     {
+      "location": "scripts/qualification_operator_install.py",
+      "additionalContext": "5 references"
+     },
+     {
+      "location": "proofs/model-eval/methods/build.rs",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "proofs/model-eval-quant/methods/build.rs",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "proofs/fixed-mlp/methods/build.rs",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "proofs/model-eval/methods/Cargo.toml",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "proofs/model-eval/methods/guest/src/main.rs",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "proofs/model-eval-quant/methods/Cargo.toml",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "proofs/model-eval-quant/methods/guest/src/main.rs",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "proofs/fixed-mlp/methods/Cargo.toml",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "proofs/fixed-mlp/methods/guest/src/main.rs",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "sdk/mfenx_gate/enrollment.py",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "proofs/model-eval/methods/guest/Cargo.toml",
+      "additionalContext": "1 references"
+     },
+     {
+      "location": "proofs/model-eval-quant/methods/guest/Cargo.toml",
+      "additionalContext": "1 references"
+     },
+     {
+      "location": "proofs/fixed-mlp/methods/guest/Cargo.toml",
+      "additionalContext": "1 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "outside CNSA scope; hash-based"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "18"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:7861c30c1711a183",
+   "name": "RSA",
+   "group": "mfenx-gate",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "signature"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "integrations/azure/qualify.py",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "integrations/azure/prepare.py",
+      "additionalContext": "3 references"
+     },
+     {
+      "location": "integrations/azure_snp/private_workload.py",
+      "additionalContext": "1 references"
+     },
+     {
+      "location": "control_plane/gate_control/providers.py",
+      "additionalContext": "1 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "not-approved"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "4"
+    },
+    {
+     "name": "mfenx:cnsa2-replacement",
+     "value": "ML-DSA-87"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:5b67c5237dcb4b83",
+   "name": "SHA-256",
+   "group": "mfenx-gate",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "hash"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "sdk/mfenx_gate/enrollment.py",
+      "additionalContext": "95 references"
+     },
+     {
+      "location": "sdk/mfenx_gate/encrypted.py",
+      "additionalContext": "85 references"
+     },
+     {
+      "location": "sdk/mfenx_gate/admission.py",
+      "additionalContext": "78 references"
+     },
+     {
+      "location": "sdk/mfenx_gate/execution.py",
+      "additionalContext": "67 references"
+     },
+     {
+      "location": "sdk/mfenx_gate/cli.py",
+      "additionalContext": "66 references"
+     },
+     {
+      "location": "integrations/azure_snp/private_workload.py",
+      "additionalContext": "52 references"
+     },
+     {
+      "location": "sdk/mfenx_gate/receipt.py",
+      "additionalContext": "45 references"
+     },
+     {
+      "location": "control_plane/gate_control/app.py",
+      "additionalContext": "45 references"
+     },
+     {
+      "location": "control_plane/deploy/delivery_manifest.py",
+      "additionalContext": "42 references"
+     },
+     {
+      "location": "integrations/azure_snp/verify_observation.py",
+      "additionalContext": "40 references"
+     },
+     {
+      "location": "scripts/qualify_bundle_composition.py",
+      "additionalContext": "36 references"
+     },
+     {
+      "location": "browser/receipt.js",
+      "additionalContext": "34 references"
+     },
+     {
+      "location": "sdk/mfenx_gate/qualification.py",
+      "additionalContext": "32 references"
+     },
+     {
+      "location": "sdk/mfenx_gate/lineage.py",
+      "additionalContext": "31 references"
+     },
+     {
+      "location": "control_plane/deploy/qualify_purchased_runtime.py",
+      "additionalContext": "28 references"
+     },
+     {
+      "location": "control_plane/gate_control/license_app.py",
+      "additionalContext": "28 references"
+     },
+     {
+      "location": "scripts/benchmark_bundle_admission.py",
+      "additionalContext": "28 references"
+     },
+     {
+      "location": "integrations/azure/qualify.py",
+      "additionalContext": "27 references"
+     },
+     {
+      "location": "integrations/azure_snp/workload.py",
+      "additionalContext": "25 references"
+     },
+     {
+      "location": "integrations/azure/prepare.py",
+      "additionalContext": "23 references"
+     },
+     {
+      "location": "scripts/build_qualification_status.py",
+      "additionalContext": "23 references"
+     },
+     {
+      "location": "scripts/qualification_operator_install.py",
+      "additionalContext": "22 references"
+     },
+     {
+      "location": "integrations/azure_snp/operator_qualification_issuer.py",
+      "additionalContext": "21 references"
+     },
+     {
+      "location": "release_tools/generate_sbom.py",
+      "additionalContext": "20 references"
+     },
+     {
+      "location": "sdk/mfenx_gate/activation.py",
+      "additionalContext": "19 references"
+     },
+     {
+      "location": "control_plane/deploy/renew_license.py",
+      "additionalContext": "18 references"
+     },
+     {
+      "location": "sdk/mfenx_gate/worker.py",
+      "additionalContext": "15 references"
+     },
+     {
+      "location": "sdk/mfenx_gate/workflow.py",
+      "additionalContext": "14 references"
+     },
+     {
+      "location": "scripts/build_sdk_release.py",
+      "additionalContext": "14 references"
+     },
+     {
+      "location": "sdk/mfenx_gate/onnx_bundle.py",
+      "additionalContext": "13 references"
+     },
+     {
+      "location": "integrations/trustee/build_hardware_service.py",
+      "additionalContext": "13 references"
+     },
+     {
+      "location": "sdk/mfenx_gate/azure_boot.py",
+      "additionalContext": "12 references"
+     },
+     {
+      "location": "integrations/azure/build_runtime_policy.py",
+      "additionalContext": "12 references"
+     },
+     {
+      "location": "sdk/mfenx_gate/measured_boot.py",
+      "additionalContext": "11 references"
+     },
+     {
+      "location": "control_plane/gate_control/license_verify.py",
+      "additionalContext": "11 references"
+     },
+     {
+      "location": "control_plane/gate_control/license_runtime.py",
+      "additionalContext": "10 references"
+     },
+     {
+      "location": "sdk/mfenx_gate/bundle.py",
+      "additionalContext": "9 references"
+     },
+     {
+      "location": "scripts/build_qualification_kit.py",
+      "additionalContext": "9 references"
+     },
+     {
+      "location": "integrations/azure/activation.py",
+      "additionalContext": "8 references"
+     },
+     {
+      "location": "integrations/trustee/build_client.py",
+      "additionalContext": "8 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "not-approved"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "74"
+    },
+    {
+     "name": "mfenx:cnsa2-replacement",
+     "value": "SHA-384 / SHA-512"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:98810ab9eb1569d3",
+   "name": "SHA-3/Keccak",
+   "group": "mfenx-gate",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "hash"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "browser/ml-dsa-87.js",
+      "additionalContext": "26 references"
+     },
+     {
+      "location": "sdk/mfenx_gate/measured_boot.py",
+      "additionalContext": "21 references"
+     },
+     {
+      "location": "integrations/measured_boot/eventlog.py",
+      "additionalContext": "12 references"
+     },
+     {
+      "location": "sdk/mfenx_gate/receipt.py",
+      "additionalContext": "9 references"
+     },
+     {
+      "location": "browser/receipt.js",
+      "additionalContext": "5 references"
+     },
+     {
+      "location": "sdk/mfenx_gate/cli.py",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "sdk/mfenx_gate/workflow.py",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "sdk/mfenx_gate/fips_provider.py",
+      "additionalContext": "2 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "approved only as an internal component of ML-DSA/ML-KEM or hardware integrity"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "8"
+    },
+    {
+     "name": "mfenx:cnsa2-replacement",
+     "value": "SHA-384 / SHA-512"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:ae54ef77485f539a",
+   "name": "SHA-384",
+   "group": "mfenx-gate",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "hash"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "sdk/mfenx_gate/measured_boot.py",
+      "additionalContext": "22 references"
+     },
+     {
+      "location": "integrations/measured_boot/eventlog.py",
+      "additionalContext": "15 references"
+     },
+     {
+      "location": "sdk/mfenx_gate/receipt.py",
+      "additionalContext": "9 references"
+     },
+     {
+      "location": "browser/receipt.js",
+      "additionalContext": "6 references"
+     },
+     {
+      "location": "sdk/mfenx_gate/workflow.py",
+      "additionalContext": "3 references"
+     },
+     {
+      "location": "sdk/mfenx_gate/cli.py",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "sdk/mfenx_gate/fips_provider.py",
+      "additionalContext": "2 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "approved"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "7"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:162cedc09399b6eb",
+   "name": "SHA-512",
+   "group": "mfenx-gate",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "hash"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "sdk/mfenx_gate/workflow.py",
+      "additionalContext": "3 references"
+     },
+     {
+      "location": "sdk/mfenx_gate/receipt.py",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "browser/receipt.js",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "sdk/mfenx_gate/fips_provider.py",
+      "additionalContext": "1 references"
+     },
+     {
+      "location": "integrations/azure_snp/runtime_init.sh",
+      "additionalContext": "1 references"
+     },
+     {
+      "location": "integrations/measured_boot/build_probe.py",
+      "additionalContext": "1 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "approved"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "6"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:db7c3c2a92eb7881",
+   "name": "AES-GCM",
+   "group": "mfenx-platform (mfenx.org)",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "ae"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "mfenx_platform/two_factor.py",
+      "additionalContext": "2 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "approved with 256-bit keys"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "1"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:4a42e55623d7e85b",
+   "name": "Ed25519",
+   "group": "mfenx-platform (mfenx.org)",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "signature"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "mfenx_platform/authority_keys.py",
+      "additionalContext": "34 references"
+     },
+     {
+      "location": "mfenx_platform/web/authority.mjs",
+      "additionalContext": "13 references"
+     },
+     {
+      "location": "mfenx_platform/recovery_witness.py",
+      "additionalContext": "9 references"
+     },
+     {
+      "location": "mfenx_platform/build_cli.py",
+      "additionalContext": "5 references"
+     },
+     {
+      "location": "mfenx_platform/core.py",
+      "additionalContext": "5 references"
+     },
+     {
+      "location": "mfenx_platform/team_cli.py",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "experiments/verify_release_status.py",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "mfenx_platform/checkpoint.py",
+      "additionalContext": "3 references"
+     },
+     {
+      "location": "mfenx_platform/build_results.py",
+      "additionalContext": "3 references"
+     },
+     {
+      "location": "ops/build_0150.py",
+      "additionalContext": "3 references"
+     },
+     {
+      "location": "mfenx_platform/reviews.py",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "mfenx_platform/client_release.py",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "mfenx_platform/native.py",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "mfenx_platform/team_reviews.py",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "mfenx_platform/verify.py",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "mfenx_platform/client.py",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "mfenx_platform/work_records.py",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "mfenx_platform/web/delivery-verify.mjs",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "mfenx_platform/web/app.js",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "experiments/build_client_wheel.py",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "mfenx_platform/web/delivery.mjs",
+      "additionalContext": "1 references"
+     },
+     {
+      "location": "experiments/verify_source_journal.py",
+      "additionalContext": "1 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "not-approved"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "22"
+    },
+    {
+     "name": "mfenx:cnsa2-replacement",
+     "value": "ML-DSA-87"
+    },
+    {
+     "name": "mfenx:migration-state",
+     "value": "hybrid-capable: Ed25519+ML-DSA-87 authority verification deployed on mfenx.org 2026-12-06 (server, clients, browser); authority signs Ed25519 until its ML-DSA-87 key is enrolled"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:1f5f85502462804a",
+   "name": "HKDF",
+   "group": "mfenx-platform (mfenx.org)",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "kdf"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "mfenx_platform/two_factor.py",
+      "additionalContext": "3 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "approved with SHA-384/512"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "1"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:d57afee50d060836",
+   "name": "HMAC",
+   "group": "mfenx-platform (mfenx.org)",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "mac"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "mfenx_platform/accounts.py",
+      "additionalContext": "5 references"
+     },
+     {
+      "location": "mfenx_platform/two_factor.py",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "mfenx_platform/core.py",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "mfenx_platform/page_domains.py",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "ops/owner_usage.py",
+      "additionalContext": "2 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "approved with SHA-384/512"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "5"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:6b8f0cbe90481143",
+   "name": "ML-DSA",
+   "group": "mfenx-platform (mfenx.org)",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "signature"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "mfenx_platform/authority_keys.py",
+      "additionalContext": "27 references"
+     },
+     {
+      "location": "mfenx_platform/web/authority.mjs",
+      "additionalContext": "7 references"
+     },
+     {
+      "location": "mfenx_platform/web/ml-dsa-87.js",
+      "additionalContext": "3 references"
+     },
+     {
+      "location": "mfenx_platform/core.py",
+      "additionalContext": "1 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "approved (ML-DSA-87)"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "4"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:bf3cd59023f2e86d",
+   "name": "ML-KEM",
+   "group": "mfenx-platform (mfenx.org)",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "kem"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "mfenx_platform/web/ml-dsa-87.js",
+      "additionalContext": "4 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "approved (ML-KEM-1024)"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "1"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:7a8673b86c50e160",
+   "name": "PBKDF2/scrypt/Argon2",
+   "group": "mfenx-platform (mfenx.org)",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "kdf"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "mfenx_platform/accounts.py",
+      "additionalContext": "1 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "review"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "1"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:612ba459cd4b451b",
+   "name": "RISC Zero STARK",
+   "group": "mfenx-platform (mfenx.org)",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "other"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "mfenx_platform/query_archive.py",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "mfenx_platform/web/technology-worker.mjs",
+      "additionalContext": "1 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "outside CNSA scope; hash-based"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "2"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:cb30605dcfe8784d",
+   "name": "SHA-1",
+   "group": "mfenx-platform (mfenx.org)",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "hash"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "mfenx_platform/two_factor.py",
+      "additionalContext": "2 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "not-approved"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "1"
+    },
+    {
+     "name": "mfenx:cnsa2-replacement",
+     "value": "SHA-384"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:b3ea81fd5d0415e5",
+   "name": "SHA-256",
+   "group": "mfenx-platform (mfenx.org)",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "hash"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "mfenx_platform/web/app.js",
+      "additionalContext": "33 references"
+     },
+     {
+      "location": "ops/assemble_0130.py",
+      "additionalContext": "29 references"
+     },
+     {
+      "location": "mfenx_platform/verity_objects.py",
+      "additionalContext": "24 references"
+     },
+     {
+      "location": "mfenx_platform/native.py",
+      "additionalContext": "23 references"
+     },
+     {
+      "location": "mfenx_platform/web/protocols.mjs",
+      "additionalContext": "21 references"
+     },
+     {
+      "location": "ops/activate_0130.py",
+      "additionalContext": "20 references"
+     },
+     {
+      "location": "mfenx_platform/source_tree_encoding.py",
+      "additionalContext": "17 references"
+     },
+     {
+      "location": "mfenx_platform/web/uploads.mjs",
+      "additionalContext": "17 references"
+     },
+     {
+      "location": "mfenx_platform/core.py",
+      "additionalContext": "14 references"
+     },
+     {
+      "location": "mfenx_platform/web/delivery-verify.mjs",
+      "additionalContext": "14 references"
+     },
+     {
+      "location": "mfenx_platform/web/delivery.mjs",
+      "additionalContext": "14 references"
+     },
+     {
+      "location": "mfenx_platform/web/native.mjs",
+      "additionalContext": "13 references"
+     },
+     {
+      "location": "ops/build_0150.py",
+      "additionalContext": "13 references"
+     },
+     {
+      "location": "ops/stage_0150.py",
+      "additionalContext": "13 references"
+     },
+     {
+      "location": "mfenx_platform/query_archive.py",
+      "additionalContext": "12 references"
+     },
+     {
+      "location": "mfenx_platform/checkpoint.py",
+      "additionalContext": "12 references"
+     },
+     {
+      "location": "mfenx_platform/repository_gc.py",
+      "additionalContext": "11 references"
+     },
+     {
+      "location": "mfenx_platform/client.py",
+      "additionalContext": "10 references"
+     },
+     {
+      "location": "experiments/build_client_wheel.py",
+      "additionalContext": "10 references"
+     },
+     {
+      "location": "mfenx_platform/web/query-protocol.mjs",
+      "additionalContext": "9 references"
+     },
+     {
+      "location": "mfenx_platform/web/workspace.mjs",
+      "additionalContext": "9 references"
+     },
+     {
+      "location": "mfenx_platform/web/team.mjs",
+      "additionalContext": "9 references"
+     },
+     {
+      "location": "experiments/compare_source_indexes.py",
+      "additionalContext": "9 references"
+     },
+     {
+      "location": "native/power_house.c",
+      "additionalContext": "8 references"
+     },
+     {
+      "location": "mfenx_platform/push.py",
+      "additionalContext": "8 references"
+     },
+     {
+      "location": "mfenx_platform/source_catalog.py",
+      "additionalContext": "8 references"
+     },
+     {
+      "location": "mfenx_platform/web/builds.mjs",
+      "additionalContext": "8 references"
+     },
+     {
+      "location": "experiments/qualify_client_wheel.py",
+      "additionalContext": "8 references"
+     },
+     {
+      "location": "mfenx_platform/client_release.py",
+      "additionalContext": "7 references"
+     },
+     {
+      "location": "mfenx_platform/server.py",
+      "additionalContext": "7 references"
+     },
+     {
+      "location": "mfenx_platform/pages_client.py",
+      "additionalContext": "7 references"
+     },
+     {
+      "location": "mfenx_platform/web/reviews.mjs",
+      "additionalContext": "7 references"
+     },
+     {
+      "location": "mfenx_platform/web/client-ui.mjs",
+      "additionalContext": "7 references"
+     },
+     {
+      "location": "experiments/compare_object_accounting.py",
+      "additionalContext": "7 references"
+     },
+     {
+      "location": "experiments/sustained_customer_operations.py",
+      "additionalContext": "7 references"
+     },
+     {
+      "location": "experiments/audit_client_wheel.py",
+      "additionalContext": "7 references"
+     },
+     {
+      "location": "experiments/compare_snapshot_storage.py",
+      "additionalContext": "7 references"
+     },
+     {
+      "location": "mfenx_platform/web/discovery.mjs",
+      "additionalContext": "6 references"
+     },
+     {
+      "location": "experiments/verify_release_status.py",
+      "additionalContext": "6 references"
+     },
+     {
+      "location": "experiments/compare_review_algorithms.mjs",
+      "additionalContext": "6 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "not-approved"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "104"
+    },
+    {
+     "name": "mfenx:cnsa2-replacement",
+     "value": "SHA-384 / SHA-512"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:ec3c0fd1eb6e6612",
+   "name": "SHA-3/Keccak",
+   "group": "mfenx-platform (mfenx.org)",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "hash"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "mfenx_platform/web/ml-dsa-87.js",
+      "additionalContext": "26 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "approved only as an internal component of ML-DSA/ML-KEM or hardware integrity"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "1"
+    },
+    {
+     "name": "mfenx:cnsa2-replacement",
+     "value": "SHA-384 / SHA-512"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:b082201022ee0226",
+   "name": "AES-GCM",
+   "group": "mfenx-site (mfenx.com)",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "ae"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "public/gate/license/license-key.js",
+      "additionalContext": "3 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "approved with 256-bit keys"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "1"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:d3426eb5b3bf067a",
+   "name": "BLAKE2",
+   "group": "mfenx-site (mfenx.com)",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "hash"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "public/labs/engine.mjs",
+      "additionalContext": "1 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "not-approved"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "1"
+    },
+    {
+     "name": "mfenx:cnsa2-replacement",
+     "value": "SHA-384 / SHA-512"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:591f13d5c2291447",
+   "name": "ECDSA P-256",
+   "group": "mfenx-site (mfenx.com)",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "signature"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "public/verify/receipt.js",
+      "additionalContext": "13 references"
+     },
+     {
+      "location": "public/ckodmk/pcm.js",
+      "additionalContext": "6 references"
+     },
+     {
+      "location": "public/tweek/engine/sign.mjs",
+      "additionalContext": "5 references"
+     },
+     {
+      "location": "public/gate/license/license-key.js",
+      "additionalContext": "3 references"
+     },
+     {
+      "location": "public/gate/account/account.js",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "scripts/build_tweek_pages.py",
+      "additionalContext": "1 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "not-approved"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "6"
+    },
+    {
+     "name": "mfenx:cnsa2-replacement",
+     "value": "ML-DSA-87"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:78bfe6fc81e0d8c2",
+   "name": "ECDSA secp256k1",
+   "group": "mfenx-site (mfenx.com)",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "signature"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "public/tweek/engine/ots.mjs",
+      "additionalContext": "1 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "not-approved"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "1"
+    },
+    {
+     "name": "mfenx:cnsa2-replacement",
+     "value": "ML-DSA-87 (chain-external identities excepted)"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:6c58fc44ddc590b5",
+   "name": "Ed25519",
+   "group": "mfenx-site (mfenx.com)",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "signature"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "public/lightsout/lightsout.js",
+      "additionalContext": "19 references"
+     },
+     {
+      "location": "public/tweek/engine/sign.mjs",
+      "additionalContext": "14 references"
+     },
+     {
+      "location": "public/gate/license/license.js",
+      "additionalContext": "6 references"
+     },
+     {
+      "location": "public/gate/payment/payment.js",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "scripts/build_tweek_pages.py",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "scripts/commercial_status.py",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "scripts/qualification_status.py",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "scripts/qqfenx_performance.py",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "public/lightsout/engine-update.mjs",
+      "additionalContext": "1 references"
+     },
+     {
+      "location": "public/gate/payment/billing/billing.js",
+      "additionalContext": "1 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "not-approved"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "10"
+    },
+    {
+     "name": "mfenx:cnsa2-replacement",
+     "value": "ML-DSA-87"
+    },
+    {
+     "name": "mfenx:migration-state",
+     "value": "browser verifier checks receipt v2 ML-DSA-87 and hybrid signatures"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:60e583324d3f817a",
+   "name": "ML-DSA",
+   "group": "mfenx-site (mfenx.com)",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "signature"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "scripts/qualification_status.py",
+      "additionalContext": "11 references"
+     },
+     {
+      "location": "public/verify/receipt.js",
+      "additionalContext": "5 references"
+     },
+     {
+      "location": "public/verify/ml-dsa-87.js",
+      "additionalContext": "3 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "approved (ML-DSA-87)"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "3"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:20ba112976f9cf65",
+   "name": "ML-KEM",
+   "group": "mfenx-site (mfenx.com)",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "kem"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "public/verify/ml-dsa-87.js",
+      "additionalContext": "4 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "approved (ML-KEM-1024)"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "1"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:993e70e013bca7d1",
+   "name": "PBKDF2/scrypt/Argon2",
+   "group": "mfenx-site (mfenx.com)",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "kdf"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "public/gate/license/license-key.js",
+      "additionalContext": "4 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "review"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "1"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:fd91410303440d81",
+   "name": "RISC Zero STARK",
+   "group": "mfenx-site (mfenx.com)",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "other"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "scripts/verify_model_evaluation_evidence.py",
+      "additionalContext": "5 references"
+     },
+     {
+      "location": "public/labs/engine.mjs",
+      "additionalContext": "3 references"
+     },
+     {
+      "location": "public/evidence-explorer.js",
+      "additionalContext": "1 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "outside CNSA scope; hash-based"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "3"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:58a967bc18a20229",
+   "name": "RSA",
+   "group": "mfenx-site (mfenx.com)",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "signature"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "scripts/validate_site.py",
+      "additionalContext": "1 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "not-approved"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "1"
+    },
+    {
+     "name": "mfenx:cnsa2-replacement",
+     "value": "ML-DSA-87"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:122e0f994ef6bc68",
+   "name": "SHA-1",
+   "group": "mfenx-site (mfenx.com)",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "hash"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "scripts/qqfenx_performance.py",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "scripts/commercial_status.py",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "public/lightsout/lightsout.js",
+      "additionalContext": "1 references"
+     },
+     {
+      "location": "public/tweek/engine/ots.mjs",
+      "additionalContext": "1 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "not-approved"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "4"
+    },
+    {
+     "name": "mfenx:cnsa2-replacement",
+     "value": "SHA-384"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:bae939470d65c07a",
+   "name": "SHA-256",
+   "group": "mfenx-site (mfenx.com)",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "hash"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "public/ckodmk/pcm.js",
+      "additionalContext": "112 references"
+     },
+     {
+      "location": "scripts/commercial_status.py",
+      "additionalContext": "79 references"
+     },
+     {
+      "location": "public/lightsout/lightsout.js",
+      "additionalContext": "74 references"
+     },
+     {
+      "location": "public/ckodmk/browser-gate.js",
+      "additionalContext": "57 references"
+     },
+     {
+      "location": "scripts/qqfenx_performance.py",
+      "additionalContext": "50 references"
+     },
+     {
+      "location": "scripts/qualification_status.py",
+      "additionalContext": "48 references"
+     },
+     {
+      "location": "public/verify/receipt.js",
+      "additionalContext": "34 references"
+     },
+     {
+      "location": "public/labs/protocols.mjs",
+      "additionalContext": "21 references"
+     },
+     {
+      "location": "public/labs/engine.mjs",
+      "additionalContext": "20 references"
+     },
+     {
+      "location": "public/evidence-explorer.js",
+      "additionalContext": "18 references"
+     },
+     {
+      "location": "public/labs/workspace.mjs",
+      "additionalContext": "17 references"
+     },
+     {
+      "location": "scripts/verify_model_evaluation_evidence.py",
+      "additionalContext": "17 references"
+     },
+     {
+      "location": "public/slbit.js",
+      "additionalContext": "16 references"
+     },
+     {
+      "location": "public/ckodmk/phone-study.js",
+      "additionalContext": "15 references"
+     },
+     {
+      "location": "public/gate/license/license-key.js",
+      "additionalContext": "13 references"
+     },
+     {
+      "location": "public/gate/account/account.js",
+      "additionalContext": "12 references"
+     },
+     {
+      "location": "public/lightsout/engine-update.mjs",
+      "additionalContext": "11 references"
+     },
+     {
+      "location": "public/tweek/engine/ots.mjs",
+      "additionalContext": "11 references"
+     },
+     {
+      "location": "public/gate/license/license.js",
+      "additionalContext": "11 references"
+     },
+     {
+      "location": "public/labs/build.mjs",
+      "additionalContext": "8 references"
+     },
+     {
+      "location": "public/tweek/engine/verify.mjs",
+      "additionalContext": "8 references"
+     },
+     {
+      "location": "public/tweek/engine/protect.mjs",
+      "additionalContext": "8 references"
+     },
+     {
+      "location": "scripts/verify_live.py",
+      "additionalContext": "8 references"
+     },
+     {
+      "location": "public/labs/map/map.mjs",
+      "additionalContext": "6 references"
+     },
+     {
+      "location": "scripts/build_map_cartography.py",
+      "additionalContext": "6 references"
+     },
+     {
+      "location": "public/tweek/engine/sign.mjs",
+      "additionalContext": "5 references"
+     },
+     {
+      "location": "public/tessaryn/assets/index-BpkRVYSL.js",
+      "additionalContext": "5 references"
+     },
+     {
+      "location": "public/docs/model-release.yml",
+      "additionalContext": "5 references"
+     },
+     {
+      "location": "scripts/build_gate_technical_pack.py",
+      "additionalContext": "5 references"
+     },
+     {
+      "location": "public/tweek/engine/bytes.mjs",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "scripts/build_labs_verifier.py",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "public/power-house-c/power_house.mjs",
+      "additionalContext": "3 references"
+     },
+     {
+      "location": ".github/workflows/site.yml",
+      "additionalContext": "3 references"
+     },
+     {
+      "location": "public/sain/app.js",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "public/tweek/engine/watermark-text.mjs",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "public/tweek/engine/watermark-image.mjs",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "public/tweek/verify/app.js",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "scripts/build_tweek_pages.py",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "public/labs/observations.mjs",
+      "additionalContext": "1 references"
+     },
+     {
+      "location": "public/tweek/engine/containers.mjs",
+      "additionalContext": "1 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "not-approved"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "43"
+    },
+    {
+     "name": "mfenx:cnsa2-replacement",
+     "value": "SHA-384 / SHA-512"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:0e39407c648e2824",
+   "name": "SHA-3/Keccak",
+   "group": "mfenx-site (mfenx.com)",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "hash"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "public/verify/ml-dsa-87.js",
+      "additionalContext": "26 references"
+     },
+     {
+      "location": "public/verify/receipt.js",
+      "additionalContext": "5 references"
+     },
+     {
+      "location": "public/tweek/engine/ots.mjs",
+      "additionalContext": "1 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "approved only as an internal component of ML-DSA/ML-KEM or hardware integrity"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "3"
+    },
+    {
+     "name": "mfenx:cnsa2-replacement",
+     "value": "SHA-384 / SHA-512"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:ddd72f804f2b4180",
+   "name": "SHA-384",
+   "group": "mfenx-site (mfenx.com)",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "hash"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "public/verify/receipt.js",
+      "additionalContext": "6 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "approved"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "1"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:86b33a1f7a6ed517",
+   "name": "SHA-512",
+   "group": "mfenx-site (mfenx.com)",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "hash"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "public/lightsout/lightsout.js",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "public/verify/receipt.js",
+      "additionalContext": "2 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "approved"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "2"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:b4f425f3c25b70a8",
+   "name": "ECDSA P-256",
+   "group": "model-gate-action",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "signature"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "action.yml",
+      "additionalContext": "2 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "not-approved"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "1"
+    },
+    {
+     "name": "mfenx:cnsa2-replacement",
+     "value": "ML-DSA-87"
+    },
+    {
+     "name": "mfenx:migration-state",
+     "value": "GitHub OIDC/Sigstore interface; action enforces receipt v2 require-algorithm (ML-DSA-87 or hybrid) on request"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:438cc763bf08b40d",
+   "name": "SHA-256",
+   "group": "model-gate-action",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "hash"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": ".github/workflows/test.yml",
+      "additionalContext": "27 references"
+     },
+     {
+      "location": ".github/workflows/protected-publication.yml",
+      "additionalContext": "26 references"
+     },
+     {
+      "location": "scripts/verify_download.py",
+      "additionalContext": "21 references"
+     },
+     {
+      "location": "action.yml",
+      "additionalContext": "14 references"
+     },
+     {
+      "location": "scripts/promote.py",
+      "additionalContext": "12 references"
+     },
+     {
+      "location": "scripts/qualify_immutable_release.py",
+      "additionalContext": "7 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "not-approved"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "6"
+    },
+    {
+     "name": "mfenx:cnsa2-replacement",
+     "value": "SHA-384 / SHA-512"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:9a0e7ff8485acd5f",
+   "name": "SHA-256",
+   "group": "power-house-c",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "hash"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "src/power_house.c",
+      "additionalContext": "8 references"
+     },
+     {
+      "location": "tools/build_manifest.py",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "bindings/browser.mjs",
+      "additionalContext": "1 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "not-approved"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "3"
+    },
+    {
+     "name": "mfenx:cnsa2-replacement",
+     "value": "SHA-384 / SHA-512"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:01e6557c13cb07e3",
+   "name": "AES-GCM",
+   "group": "power_house",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "ae"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "src/net/pq_transport.rs",
+      "additionalContext": "5 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "approved with 256-bit keys"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "1"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:b6c12dc1a4fbec20",
+   "name": "BLAKE2",
+   "group": "power_house",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "hash"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "src/sparse_sumcheck.rs",
+      "additionalContext": "16 references"
+     },
+     {
+      "location": "src/commands/migration_claims.rs",
+      "additionalContext": "13 references"
+     },
+     {
+      "location": "src/julian.rs",
+      "additionalContext": "12 references"
+     },
+     {
+      "location": "src/prng.rs",
+      "additionalContext": "9 references"
+     },
+     {
+      "location": "src/data.rs",
+      "additionalContext": "8 references"
+     },
+     {
+      "location": "src/net/native_chain.rs",
+      "additionalContext": "8 references"
+     },
+     {
+      "location": "src/merkle.rs",
+      "additionalContext": "7 references"
+     },
+     {
+      "location": "src/net/blob.rs",
+      "additionalContext": "7 references"
+     },
+     {
+      "location": "src/net/governance.rs",
+      "additionalContext": "7 references"
+     },
+     {
+      "location": "scripts/verify_sparse_certificate.py",
+      "additionalContext": "7 references"
+     },
+     {
+      "location": "src/commands/stake_snapshot.rs",
+      "additionalContext": "6 references"
+     },
+     {
+      "location": "src/commands/migration_burn_executor.rs",
+      "additionalContext": "5 references"
+     },
+     {
+      "location": "src/net/rpc.rs",
+      "additionalContext": "5 references"
+     },
+     {
+      "location": "src/net/swarm.rs",
+      "additionalContext": "5 references"
+     },
+     {
+      "location": "publicpower/app-v0318.js",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "publicpower/app-v0323.js",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "publicpower/app-v0320.js",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "publicpower/app-v0326.js",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "publicpower/app-v0321.js",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "publicpower/app-v0332.js",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "publicpower/app-v0328.js",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "publicpower/app-v0330.js",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "publicpower/app-v0316.js",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "publicpower/app-v0317.js",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "publicpower/app-v0329.js",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "publicpower/app.js",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "publicpower/app-v0331.js",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "publicpower/app-v0324.js",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "publicpower/app-v0319.js",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "publicpower/app-v0334.js",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "publicpower/app-v0327.js",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "publicpower/app-v0333.js",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "publicpower/app-v0322.js",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "Cargo.toml",
+      "additionalContext": "1 references"
+     },
+     {
+      "location": "src/transcript.rs",
+      "additionalContext": "1 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "not-approved"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "35"
+    },
+    {
+     "name": "mfenx:cnsa2-replacement",
+     "value": "SHA-384 / SHA-512"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:030a7e9fa0cdc100",
+   "name": "ECDSA secp256k1",
+   "group": "power_house",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "signature"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "src/net/native_chain.rs",
+      "additionalContext": "18 references"
+     },
+     {
+      "location": "src/commands/migration_claims.rs",
+      "additionalContext": "9 references"
+     },
+     {
+      "location": "Cargo.toml",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "contracts/PowerHouseToken.sol",
+      "additionalContext": "2 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "not-approved"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "4"
+    },
+    {
+     "name": "mfenx:cnsa2-replacement",
+     "value": "ML-DSA-87 (chain-external identities excepted)"
+    },
+    {
+     "name": "mfenx:migration-state",
+     "value": "retained for EVM-compatible transactions; ML-DSA-87 transactions (type 0x51) available; PH_ACCOUNT_SIGNATURE_POLICY=ml-dsa-87 refuses secp256k1 transactions at admission"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:d807b588b458f335",
+   "name": "Ed25519",
+   "group": "power_house",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "signature"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "src/net/sign.rs",
+      "additionalContext": "82 references"
+     },
+     {
+      "location": "src/net/governance.rs",
+      "additionalContext": "16 references"
+     },
+     {
+      "location": "src/bin/julian.rs",
+      "additionalContext": "10 references"
+     },
+     {
+      "location": "src/net/validator_registry.rs",
+      "additionalContext": "8 references"
+     },
+     {
+      "location": "src/net/pq_transport.rs",
+      "additionalContext": "6 references"
+     },
+     {
+      "location": "src/net/schema.rs",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "src/net/native_chain.rs",
+      "additionalContext": "3 references"
+     },
+     {
+      "location": "Cargo.toml",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "src/net/rpc.rs",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "src/net/blob.rs",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "src/net/swarm.rs",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "src/net/checkpoint.rs",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "src/net/mod.rs",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "scripts/smoke_net.sh",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "docker-compose.yml",
+      "additionalContext": "1 references"
+     },
+     {
+      "location": "src/commands/stake_snapshot.rs",
+      "additionalContext": "1 references"
+     },
+     {
+      "location": "src/net/policy.rs",
+      "additionalContext": "1 references"
+     },
+     {
+      "location": "scripts/scale_net.sh",
+      "additionalContext": "1 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "not-approved"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "18"
+    },
+    {
+     "name": "mfenx:cnsa2-replacement",
+     "value": "ML-DSA-87"
+    },
+    {
+     "name": "mfenx:migration-state",
+     "value": "hybrid: classical half of Ed25519+ML-DSA-87 identities and signatures (governance, swarm, validator registry); PH_SIGNATURE_POLICY=hybrid refuses Ed25519-only signatures; libp2p peer authentication remains Ed25519"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:8739766251c93096",
+   "name": "Groth16 (BN254)",
+   "group": "power_house",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "other"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "src/sfcs/risc0.rs",
+      "additionalContext": "10 references"
+     },
+     {
+      "location": "src/rollup.rs",
+      "additionalContext": "5 references"
+     },
+     {
+      "location": "Cargo.toml",
+      "additionalContext": "3 references"
+     },
+     {
+      "location": "src/net/availability.rs",
+      "additionalContext": "1 references"
+     },
+     {
+      "location": "src/sfcs/zk.rs",
+      "additionalContext": "1 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "not-approved (pairing-based)"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "5"
+    },
+    {
+     "name": "mfenx:cnsa2-replacement",
+     "value": "STARK-only receipts"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:b6984920624fa2d7",
+   "name": "HKDF",
+   "group": "power_house",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "kdf"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "src/net/pq_transport.rs",
+      "additionalContext": "3 references"
+     },
+     {
+      "location": "Cargo.toml",
+      "additionalContext": "2 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "approved with SHA-384/512"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "2"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:208587b42e1d50a7",
+   "name": "ML-DSA",
+   "group": "power_house",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "signature"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "src/net/native_chain.rs",
+      "additionalContext": "20 references"
+     },
+     {
+      "location": "src/net/sign.rs",
+      "additionalContext": "20 references"
+     },
+     {
+      "location": "src/net/pq_transport.rs",
+      "additionalContext": "1 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "approved (ML-DSA-87)"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "3"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:b0aa18afd219b9fd",
+   "name": "ML-KEM",
+   "group": "power_house",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "kem"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "src/net/pq_transport.rs",
+      "additionalContext": "18 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "approved (ML-KEM-1024)"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "1"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:9a95133bdbac6759",
+   "name": "Noise (libp2p)",
+   "group": "power_house",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "key-agree"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "src/net/pq_transport.rs",
+      "additionalContext": "9 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "not-approved"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "1"
+    },
+    {
+     "name": "mfenx:cnsa2-replacement",
+     "value": "ML-KEM-1024 handshake"
+    },
+    {
+     "name": "mfenx:migration-state",
+     "value": "outer channel of the /power-house/noise-mlkem1024/1.0.0 transport (ML-KEM-1024 + HKDF-SHA-384 + AES-256-GCM inside Noise); plain Noise is a migration fallback that PH_TRANSPORT_POLICY=ml-kem-1024 refuses"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:8c51181c091052c4",
+   "name": "RISC Zero STARK",
+   "group": "power_house",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "other"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "src/sfcs/risc0.rs",
+      "additionalContext": "59 references"
+     },
+     {
+      "location": "src/bin/julian.rs",
+      "additionalContext": "53 references"
+     },
+     {
+      "location": ".github/workflows/ci.yml",
+      "additionalContext": "22 references"
+     },
+     {
+      "location": "src/lib.rs",
+      "additionalContext": "8 references"
+     },
+     {
+      "location": "Cargo.toml",
+      "additionalContext": "7 references"
+     },
+     {
+      "location": "risc0-methods/build.rs",
+      "additionalContext": "5 references"
+     },
+     {
+      "location": "src/memory/report.rs",
+      "additionalContext": "3 references"
+     },
+     {
+      "location": "src/sfcs/zk.rs",
+      "additionalContext": "3 references"
+     },
+     {
+      "location": "risc0-methods/Cargo.toml",
+      "additionalContext": "3 references"
+     },
+     {
+      "location": "src/sfcs/mod.rs",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "risc0-methods/guest/src/main.rs",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "risc0-methods/guest/Cargo.toml",
+      "additionalContext": "1 references"
+     },
+     {
+      "location": "risc0-methods/src/lib.rs",
+      "additionalContext": "1 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "outside CNSA scope; hash-based"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "13"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:84e3f6c808807de9",
+   "name": "SHA-256",
+   "group": "power_house",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "hash"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "publicpower/app-v0332.js",
+      "additionalContext": "43 references"
+     },
+     {
+      "location": "publicpower/app-v0328.js",
+      "additionalContext": "43 references"
+     },
+     {
+      "location": "publicpower/app-v0330.js",
+      "additionalContext": "43 references"
+     },
+     {
+      "location": "publicpower/app-v0329.js",
+      "additionalContext": "43 references"
+     },
+     {
+      "location": "publicpower/app.js",
+      "additionalContext": "43 references"
+     },
+     {
+      "location": "publicpower/app-v0331.js",
+      "additionalContext": "43 references"
+     },
+     {
+      "location": "publicpower/app-v0334.js",
+      "additionalContext": "43 references"
+     },
+     {
+      "location": "publicpower/app-v0333.js",
+      "additionalContext": "43 references"
+     },
+     {
+      "location": "publicpower/app-v0326.js",
+      "additionalContext": "42 references"
+     },
+     {
+      "location": "publicpower/app-v0327.js",
+      "additionalContext": "42 references"
+     },
+     {
+      "location": "publicpower/app-v0318.js",
+      "additionalContext": "41 references"
+     },
+     {
+      "location": "publicpower/app-v0323.js",
+      "additionalContext": "41 references"
+     },
+     {
+      "location": "publicpower/app-v0320.js",
+      "additionalContext": "41 references"
+     },
+     {
+      "location": "publicpower/app-v0321.js",
+      "additionalContext": "41 references"
+     },
+     {
+      "location": "publicpower/app-v0316.js",
+      "additionalContext": "41 references"
+     },
+     {
+      "location": "publicpower/app-v0317.js",
+      "additionalContext": "41 references"
+     },
+     {
+      "location": "publicpower/app-v0324.js",
+      "additionalContext": "41 references"
+     },
+     {
+      "location": "publicpower/app-v0319.js",
+      "additionalContext": "41 references"
+     },
+     {
+      "location": "publicpower/app-v0322.js",
+      "additionalContext": "41 references"
+     },
+     {
+      "location": "infra/monitoring/reliability_campaign.py",
+      "additionalContext": "33 references"
+     },
+     {
+      "location": "src/provenance/pha.rs",
+      "additionalContext": "25 references"
+     },
+     {
+      "location": "src/observatory.rs",
+      "additionalContext": "20 references"
+     },
+     {
+      "location": "sdk/python/power_house/core.py",
+      "additionalContext": "17 references"
+     },
+     {
+      "location": "src/origin.rs",
+      "additionalContext": "17 references"
+     },
+     {
+      "location": "publicpower/slbit.js",
+      "additionalContext": "16 references"
+     },
+     {
+      "location": "src/sfcs/zk.rs",
+      "additionalContext": "13 references"
+     },
+     {
+      "location": "src/sfcs/mod.rs",
+      "additionalContext": "12 references"
+     },
+     {
+      "location": "src/memory/canonical.rs",
+      "additionalContext": "10 references"
+     },
+     {
+      "location": "src/memory/challenge.rs",
+      "additionalContext": "10 references"
+     },
+     {
+      "location": "src/sfcs/risc0.rs",
+      "additionalContext": "10 references"
+     },
+     {
+      "location": "src/memory/capsule.rs",
+      "additionalContext": "9 references"
+     },
+     {
+      "location": "src/provenance/rootprint.rs",
+      "additionalContext": "8 references"
+     },
+     {
+      "location": "src/net/swarm.rs",
+      "additionalContext": "8 references"
+     },
+     {
+      "location": "src/sfcs/compiler.rs",
+      "additionalContext": "7 references"
+     },
+     {
+      "location": "scripts/benchmark_sparse.py",
+      "additionalContext": "6 references"
+     },
+     {
+      "location": "src/bin/julian.rs",
+      "additionalContext": "5 references"
+     },
+     {
+      "location": "src/net/availability.rs",
+      "additionalContext": "5 references"
+     },
+     {
+      "location": "sdk/python/power_house/external.py",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "src/net/blob.rs",
+      "additionalContext": "4 references"
+     },
+     {
+      "location": "publicpower/campaign.js",
+      "additionalContext": "2 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "not-approved"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "47"
+    },
+    {
+     "name": "mfenx:cnsa2-replacement",
+     "value": "SHA-384 / SHA-512"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:191e72f3c556667a",
+   "name": "SHA-3/Keccak",
+   "group": "power_house",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "hash"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "src/commands/migration_claims.rs",
+      "additionalContext": "12 references"
+     },
+     {
+      "location": "src/net/native_chain.rs",
+      "additionalContext": "11 references"
+     },
+     {
+      "location": "contracts/PowerHouseToken.sol",
+      "additionalContext": "2 references"
+     },
+     {
+      "location": "Cargo.toml",
+      "additionalContext": "1 references"
+     },
+     {
+      "location": "src/net/rpc.rs",
+      "additionalContext": "1 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "approved only as an internal component of ML-DSA/ML-KEM or hardware integrity"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "5"
+    },
+    {
+     "name": "mfenx:cnsa2-replacement",
+     "value": "SHA-384 / SHA-512"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:e272e4131f751f04",
+   "name": "SHA-384",
+   "group": "power_house",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "hash"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "src/net/pq_transport.rs",
+      "additionalContext": "4 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "approved"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "1"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:ceb28e30dc94339d",
+   "name": "SHA-512",
+   "group": "power_house",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "hash"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "src/net/sign.rs",
+      "additionalContext": "4 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "approved"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "1"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:d8c5cef0da75974d",
+   "name": "X25519",
+   "group": "power_house",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "key-agree"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "src/net/pq_transport.rs",
+      "additionalContext": "2 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "not-approved"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "1"
+    },
+    {
+     "name": "mfenx:cnsa2-replacement",
+     "value": "ML-KEM-1024"
+    },
+    {
+     "name": "mfenx:migration-state",
+     "value": "combined with ML-KEM-1024 in the post-quantum transport: confidentiality holds unless both are broken"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto:baf97c6197462bc9",
+   "name": "SHA-256",
+   "group": "slbit",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "hash"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "src/lib.rs",
+      "additionalContext": "20 references"
+     },
+     {
+      "location": "src/v2.rs",
+      "additionalContext": "13 references"
+     },
+     {
+      "location": "src/v3.rs",
+      "additionalContext": "11 references"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "not-approved"
+    },
+    {
+     "name": "mfenx:files",
+     "value": "3"
+    },
+    {
+     "name": "mfenx:cnsa2-replacement",
+     "value": "SHA-384 / SHA-512"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "tls:mfenx.com",
+   "name": "TLS endpoint mfenx.com",
+   "cryptoProperties": {
+    "assetType": "protocol",
+    "protocolProperties": {
+     "type": "tls",
+     "version": "1.3"
+    }
+   },
+   "properties": [
+    {
+     "name": "mfenx:observed",
+     "value": "2026-12-05"
+    },
+    {
+     "name": "mfenx:hybrid-x25519mlkem768",
+     "value": "negotiated"
+    },
+    {
+     "name": "mfenx:secp384r1mlkem1024",
+     "value": "not offered"
+    },
+    {
+     "name": "mfenx:classical-x25519",
+     "value": "accepted"
+    },
+    {
+     "name": "mfenx:classical-secp384r1",
+     "value": "accepted"
+    },
+    {
+     "name": "mfenx:tls1.2",
+     "value": "refused since 2026-12-05"
+    },
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "not compliant: TLS 1.3 only, but classical-only key exchange is still accepted and the ML-KEM-768 hybrid component is below ML-KEM-1024"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "tls:mfenx.org",
+   "name": "TLS endpoint mfenx.org",
+   "cryptoProperties": {
+    "assetType": "protocol",
+    "protocolProperties": {
+     "type": "tls",
+     "version": "1.3"
+    }
+   },
+   "properties": [
+    {
+     "name": "mfenx:observed",
+     "value": "2026-12-05"
+    },
+    {
+     "name": "mfenx:hybrid-x25519mlkem768",
+     "value": "negotiated"
+    },
+    {
+     "name": "mfenx:secp384r1mlkem1024",
+     "value": "not offered"
+    },
+    {
+     "name": "mfenx:classical-x25519",
+     "value": "accepted"
+    },
+    {
+     "name": "mfenx:classical-secp384r1",
+     "value": "accepted"
+    },
+    {
+     "name": "mfenx:tls1.2",
+     "value": "refused since 2026-12-05"
+    },
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "not compliant: TLS 1.3 only, but classical-only key exchange is still accepted and the ML-KEM-768 hybrid component is below ML-KEM-1024"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "tls:rpc.mfenx.com",
+   "name": "TLS endpoint rpc.mfenx.com",
+   "cryptoProperties": {
+    "assetType": "protocol",
+    "protocolProperties": {
+     "type": "tls",
+     "version": "1.3"
+    }
+   },
+   "properties": [
+    {
+     "name": "mfenx:observed",
+     "value": "2026-12-05"
+    },
+    {
+     "name": "mfenx:hybrid-x25519mlkem768",
+     "value": "negotiated"
+    },
+    {
+     "name": "mfenx:secp384r1mlkem1024",
+     "value": "not offered"
+    },
+    {
+     "name": "mfenx:classical-x25519",
+     "value": "accepted"
+    },
+    {
+     "name": "mfenx:classical-secp384r1",
+     "value": "accepted"
+    },
+    {
+     "name": "mfenx:tls1.2",
+     "value": "refused since 2026-12-05"
+    },
+    {
+     "name": "mfenx:cnsa2-status",
+     "value": "not compliant: TLS 1.3 only, but classical-only key exchange is still accepted and the ML-KEM-768 hybrid component is below ML-KEM-1024"
+    }
+   ]
+  }
+ ]
+}
