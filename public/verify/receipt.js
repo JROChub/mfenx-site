@@ -1,6 +1,11 @@
 /* MFENX Release Receipt v1 and v2. No network, storage or telemetry.
  * The only import is the local ML-DSA-87 verifier used by receipt v2. */
-import {verifyMlDsa87} from "./ml-dsa-87.js";
+// ML-DSA-87 is loaded on first Receipt v2 use, so Receipt v1 verification has no extra module.
+let mlDsaModule;
+async function verifyMlDsa87(...args) {
+  mlDsaModule ??= import("./ml-dsa-87.js");
+  return (await mlDsaModule).verifyMlDsa87(...args);
+}
 const SCHEMA = "mfenx/release-receipt/v1";
 const ALGORITHM = "ecdsa-p256-sha256-p1363";
 const ORDER = BigInt("0xffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551");
@@ -215,7 +220,7 @@ async function authenticateV2(receipt, trustedKey, now, allowed) {
   const body = Object.fromEntries(Object.entries(receipt).filter(([name]) => name !== "signature"));
   const message = domain("signature", body, 2);
   // Every signature of the profile must verify; neither half of a hybrid is optional.
-  if (!verifyMlDsa87(trust.mlDsa, message, postQuantum, encoder.encode(ML_DSA_CONTEXT))) fail("Invalid receipt signature");
+  if (!(await verifyMlDsa87(trust.mlDsa, message, postQuantum, encoder.encode(ML_DSA_CONTEXT)))) fail("Invalid receipt signature");
   if (classical) {
     lowS(classical);
     if (!await crypto.subtle.verify({name: "ECDSA", hash: "SHA-256"}, classicalKey, classical, message)) fail("Invalid receipt signature");
