@@ -1,0 +1,150 @@
+{
+  "authority_lifecycle": {
+    "explicit_owner_recovery_observed": true,
+    "final_enrollment_sequence": 4,
+    "owner_policy_rotation_observed": true,
+    "owner_revocation_observed": true
+  },
+  "authority_public_sha256": "sha256:0b8ac95ed74c63b3aa870e46937a1675a4473dc248c528cd816af5798ed51f24",
+  "authorization_lease_expiry_observed": true,
+  "broker_recovery": {
+    "actual_broker_outage_denied_admission": true,
+    "explicit_policy_reinstallation_and_recovery_observed": true
+  },
+  "cipher_authentication_faults_rejected": 2,
+  "complete_evaluation": {
+    "concurrent_gateways": 4,
+    "correct": 3139,
+    "elapsed_nanoseconds": 197579970700,
+    "predictions_sha256": "sha256:d6af50e8dd1db870d2d249deff453117ffacfba9b8248bac297d108db6171707",
+    "samples": 5064
+  },
+  "dataset_sha256": "sha256:a0e366af18c95dde7ec948d63bae3a98ac33aee91b363f398f99aeb1b92dbd0a",
+  "hardware_policy_rejection": {
+    "cpu_launch_mismatch_denied_at_key_boundary": true,
+    "gpu_device_mismatch_denied_at_key_boundary": true,
+    "unchanged_hardware_positive_control": true
+  },
+  "hardware_reference": {
+    "artifacts": {
+      "grub_config": "sha256:0f85ab2711af3377b155e4d2e37ed65cea9bb9917885fa2709433964057adb4f",
+      "initrd": "sha256:0a5983ea151f5b8ee98097b5dcced53b837f7cabae551decf0b5e4e0c7c8e5a1",
+      "kernel": "sha256:384892088fe233e2ed8000a5f0c9eac8a81a2eb0481cd2ee1818545b85dee2a4",
+      "root_filesystem": "sha256:7b35b510c152a2deb5620286faad9a24eeddc43d46ecd4ac8882aceab1a4d5d7",
+      "runtime_configuration": "sha256:345d2da7842b7fb6ea16d0cc1e783ca6435e768c1afbc9864bfb92fd0ef2a1e2"
+    },
+    "gpu": {
+      "driver_version": "595.91.07",
+      "hwmodel": "GH100",
+      "ueid": "448486267719019146160562927810351267717708450362",
+      "vbios_version": "96.00.9F.00.04"
+    },
+    "measurement": "ZYfUHkaZXXGAj32S2Fng7Qk76jxVo0LIZqIM0aITrk4gJBvbxE1SVSItplzOHH9I",
+    "minimum_tcb": {
+      "reported_tcb_bootloader": 10,
+      "reported_tcb_microcode": 88,
+      "reported_tcb_snp": 27,
+      "reported_tcb_tee": 0
+    },
+    "pcrs": {
+      "pcr00": "372bf3434345039622a009784b504a488efd26a4d2d551d12e39d3ac7de232db",
+      "pcr02": "31bab2da1c9a8a6059eac59a4b7e5dec065190a834fce18beb34bf5ccd3e3443",
+      "pcr04": "742e56b4c62ee566e538e082400c17ca56a0ffc111755d0f09f8ae92ab8115b8",
+      "pcr07": "c03136b44841528066269a3bafa24d1edc07fb5a8a83e4657756b1308bec31a9",
+      "pcr08": "0169eb08bc81dd040087af0f39805c14974af9452d79e192981f87f0a1efde40",
+      "pcr09": "e94abac9d99681ca169352f0a78f40cd30638b0d5696c4e26194e9ee4adf29f7",
+      "pcr14": "306f9d8b94f17d93dc6e7cf8f5c79d652eb4c6c4d13de2dddc24af416e13ecaf"
+    },
+    "profile": "az-snp-vtpm-verity-nvidia/v1",
+    "schema": "mfenx/azure-snp-vtpm-verity-reference/v1",
+    "verity_root_hash": "92d68dbd961296c995ce5fc9b605f800ab1a30815959ea1af90f7c9c85406d86"
+  },
+  "image": {
+    "data_blocks": 535901,
+    "files": {
+      "EFI/BOOT/BOOTX64.EFI": "6fe6e1bcbe6cf6baec8e056d40361ca1aa715cc04ddcc2855351de060b84350b",
+      "EFI/BOOT/grub.cfg": "0f85ab2711af3377b155e4d2e37ed65cea9bb9917885fa2709433964057adb4f",
+      "EFI/BOOT/grubx64.efi": "ac4bebfb86731945a58d71bae828ea72e5d4451d708913024a768e8820f8111f",
+      "EFI/mfenx/boot-public.der": "6ee20fc01a82f0123e4be4be61da3adf1e3bc7445000e457b9f203e2c7850f39",
+      "EFI/mfenx/initrd.gz": "0a5983ea151f5b8ee98097b5dcced53b837f7cabae551decf0b5e4e0c7c8e5a1",
+      "EFI/mfenx/vmlinuz": "384892088fe233e2ed8000a5f0c9eac8a81a2eb0481cd2ee1818545b85dee2a4",
+      "EFI/ubuntu/grub.cfg": "0f85ab2711af3377b155e4d2e37ed65cea9bb9917885fa2709433964057adb4f",
+      "EFI/ubuntu/grubx64.efi": "ac4bebfb86731945a58d71bae828ea72e5d4451d708913024a768e8820f8111f"
+    },
+    "hash_offset": 2195050496,
+    "key_material_included": false,
+    "model_plaintext_included": false,
+    "root_partition_uuid": "d696fb6d-e7db-44ee-9b23-7ebc529536f4",
+    "runtime_configuration_sha256": "345d2da7842b7fb6ea16d0cc1e783ca6435e768c1afbc9864bfb92fd0ef2a1e2",
+    "runtime_filesystem_sha256": "7b35b510c152a2deb5620286faad9a24eeddc43d46ecd4ac8882aceab1a4d5d7",
+    "salt": "4019659079c3d4a955d6b263d157f82d846d2f86d42aacb1960a7a5439fa5fbc",
+    "schema": "mfenx/private-confidential-image-build/v1",
+    "sdk_version": "1.3.0",
+    "verity_root_hash": "92d68dbd961296c995ce5fc9b605f800ab1a30815959ea1af90f7c9c85406d86",
+    "vhd_bytes": 4294967808,
+    "vhd_sha256": "994a7166ec5869ffe9915b5db705f9e260492e5dd81c6c23ddc3bdb3e2223055"
+  },
+  "model_bytes": 18088887,
+  "model_sha256": "sha256:7f43c64efcb1560fd20f0e7e30e486efb2854e288652b523628e309d4529afdc",
+  "onnxruntime": "1.26.0",
+  "profile": "az-snp-vtpm-verity-nvidia/v1",
+  "proof_requirement": "not selected for this confidential-execution profile; CPU execution-proof qualification is separate",
+  "python": "3.14",
+  "raw_authenticated_observations_verified": 299,
+  "receipt_sha256": "sha256:1db023e1e4a49aa5b530952b742c59171f45b3cda96d148709f716b98ceb0ad3",
+  "recipient_binding": {
+    "correct_recipient_and_unexpired_positive_control": true,
+    "wrong_recipient_denied": true,
+    "wrong_resource_denied": true
+  },
+  "resource_enforcement": {
+    "cpu_probe_exit": -24,
+    "memory_probe_exit": -9,
+    "oom_kills": 1
+  },
+  "restart_recovery": {
+    "actual_confidential_vm_restart": true,
+    "four_cuda_gateways_recovered": true,
+    "fresh_boot_session": true,
+    "owner_current_role_and_epoch_restored": true,
+    "previous_boot_control_and_activation_denied": true
+  },
+  "runtime": "onnx-cuda12-owned-bytes/v1",
+  "schema": "mfenx/private-workload-confidential-qualification/v1",
+  "scope": "Exact private model identity, finite CPU/GPU classification agreement, four-session protected serving, hardware-bound key delivery, fresh activation and defined failure/recovery behavior.",
+  "sdk": "1.3.0",
+  "source_sha256": {
+    "activation_issuer": "sha256:d7788af44cf3de2f1aa70bc60643773ae450a6766ebbddcc500a54a39062c943",
+    "gateway": "sha256:aa06061fb218713d1836b634ff2aa070c17639ca19c9c676e644edcf02d376aa",
+    "measured_workload": "sha256:1a04e1f279b8f45b818fc0b980bb24f02ae055ce53d51c295337448ebc4ebeb0",
+    "sdk_wheel": "sha256:42b92d5dee3b2928e251d7fd86145b09f3b9262ff00d69b1d0fc546d0d4f2d11"
+  },
+  "status": "qualified",
+  "sustained_serving": {
+    "concurrent_gateways": 4,
+    "duration_nanoseconds": 120151064700,
+    "maximum_latency_nanoseconds": 541817700,
+    "model_bytes": 18088887,
+    "output_devices": [
+      "cuda"
+    ],
+    "p50_latency_nanoseconds": 148620800,
+    "p95_latency_nanoseconds": 166415800,
+    "per_gateway_requests": [
+      783,
+      787,
+      786,
+      783
+    ],
+    "requested_duration_seconds": 120,
+    "requests": 3139
+  },
+  "trust_boundary": "Qualified SNP/vTPM CPU guest, measured verity root, approved NVIDIA confidential GPU, trusted guest kernel/driver/runtime/workload, independently controlled appraisal/key-release and policy authorities.",
+  "validation_authority": "deployment operator",
+  "watchdog": {
+    "exit_code": -9,
+    "gateway": 0,
+    "pidfd_bound": true,
+    "stopped_parent_terminated": true
+  }
+}

@@ -32,9 +32,9 @@
   "components": [
     {
       "id": "gate",
-      "sha256": "sha256:be706a687417eb7c00042555706b928c266066709fe2912e16a296a40c9ece77",
-      "url": "https://mfenx.com/gate/downloads/mfenx_gate-1.4.0-py3-none-any.whl",
-      "version": "1.4.0"
+      "sha256": "sha256:f3feb9079c42b1aa80baf037ec01965e1279231728ae8c7aa7a19f29d9545213",
+      "url": "https://mfenx.com/gate/downloads/mfenx_gate-1.5.0-py3-none-any.whl",
+      "version": "1.5.0"
     },
     {
       "delivery_sequence": 8,
@@ -76,6 +76,20 @@
       "sha256": "sha256:62e287f10189599535533be8fce506e5c9f2dd6c86d84d882d8e51499c544704",
       "url": "https://mfenx.com/gate/downloads/mfenx_gate-1.3.1-py3-none-any.whl",
       "version": "1.3.1"
+    },
+    {
+      "id": "gate-retained-1.4.0",
+      "scope": "Retained distribution. Issues and verifies Receipt v1 and Receipt v2; authenticates status with the Ed25519 publisher key only.",
+      "sha256": "sha256:be706a687417eb7c00042555706b928c266066709fe2912e16a296a40c9ece77",
+      "url": "https://mfenx.com/gate/downloads/mfenx_gate-1.4.0-py3-none-any.whl",
+      "version": "1.4.0"
+    },
+    {
+      "id": "status-publisher-ml-dsa-87",
+      "scope": "Second publisher key for this status. status.ml-dsa-87.sig is an ML-DSA-87 signature (context mfenx:qualification-status:v1) over the same bytes as status.sig. Gate 1.5.0 verifies it when this key is pinned; earlier Gate releases pin the Ed25519 key.",
+      "sha256": "sha256:a300cdc80d92b3912418a92bbbbaff833fe351b92b31ef06e4f5d9423ae44694",
+      "url": "https://mfenx.com/evidence/qualification-status-v1/sequence-11/publisher-ml-dsa-87.pem",
+      "version": "1"
     }
   ],
   "deployment_combinations": [
@@ -246,6 +260,35 @@
       "sdk": "1.4.0",
       "status": "project-qualified",
       "threat_model": "Trusted kernel, process, dynamic libraries, operator policy, state and clock."
+    },
+    {
+      "distribution": "mfenx/onnx-external-to-inline/v1",
+      "id": "current-cpu-fp32/v1-gate-1.5.0",
+      "maximum_materialized_bytes": 67108864,
+      "onnxruntime": "1.32.0",
+      "owner_enrollment": "mfenx/customer-authority-enrollment/v2",
+      "platform": "Linux x86_64",
+      "policy": "mfenx/admission-policy/v3",
+      "proof_profile": "onnx-fp32-evaluation/v1",
+      "python": "3.13",
+      "runtime": "onnx-cpu-owned-bytes/v1",
+      "scope": "Signed source inventory, sealed ranges, exact Receipt v1 derivative and required model proof. Materialization, not lazy arbitrary checkpoint serving.",
+      "sdk": "1.5.0",
+      "status": "project-qualified",
+      "threat_model": "Trusted kernel, process, dynamic libraries, operator policy, state and clock."
+    },
+    {
+      "id": "current-cpu-int8/v3-gate-1.5.0",
+      "onnxruntime": "1.32.0",
+      "owner_enrollment": "mfenx/customer-authority-enrollment/v2",
+      "platform": "Linux x86_64",
+      "policy": "mfenx/admission-policy/v3",
+      "proof_profile": "onnx-int8-precise-evaluation/v2",
+      "python": "3.13",
+      "runtime": "onnx-cpu-quantized-owned-bytes/v3",
+      "sdk": "1.5.0",
+      "status": "project-qualified",
+      "threat_model": "Trusted kernel, process, dynamic libraries, operator policy, state and clock."
     }
   ],
   "evidence": [
@@ -355,47 +398,47 @@
       "sha256": "sha256:9c50d78ee0704f6e9b128ce8bc3c1a4b4cc1e91f582434b82706e8fe0c05cbbc"
     },
     {
-      "bytes": 43117,
+      "bytes": 46514,
       "path": "current-sdk-tests.log",
-      "sha256": "sha256:17a71c17227542cb414a1e0e70bc383ea2de1972ea6b75390a1d5f35049397a6"
+      "sha256": "sha256:5a4cc2af05dd8ff7fe9fc96793a415745bf7af3e581263eb0cb6a0288d5b6c0c"
     },
     {
-      "bytes": 8293,
+      "bytes": 11153,
       "path": "current-native-tests.log",
-      "sha256": "sha256:e968d19c33b0b4ce5f46a880edaf8188749a969ad173010f4ceb5d77b2147000"
+      "sha256": "sha256:23c929386cbc342a552cbf60b27a1525fecbb92c2abdfcb76cee8a147cbe6c9c"
     },
     {
-      "bytes": 1348,
+      "bytes": 479,
       "path": "current-fips-provider-tests.log",
-      "sha256": "sha256:b269afc3fd02d0fc4f3e773225559797f6e918fd75ea2c0f815a80f6b02fa10c"
+      "sha256": "sha256:aee2fc9206b2e7a6824012088583b73699f69f924aa62765b9502e387a393b63"
     },
     {
-      "bytes": 1111,
+      "bytes": 1109,
       "path": "project-tests.json",
-      "sha256": "sha256:ce39ba1e00af00fe8cabe81774226017eb1378fcfe0b1170f927f3c167b352da"
+      "sha256": "sha256:1bd755f293d418de5f0c057efa87cd84febd68556750d21064116dea703dd97f"
     },
     {
-      "bytes": 8262,
+      "bytes": 8611,
       "path": "qualify_bundle_composition.py",
-      "sha256": "sha256:0c00bc41c5aa99a4f549654ef73f662f93310be55eccf96c3d4406d07228b01b"
+      "sha256": "sha256:f30b50f5c00c745099973d597d6df906d2cf844221b60f303d5e8257bdb1ebf4"
     },
     {
-      "bytes": 15815,
+      "bytes": 16636,
       "path": "operator-procedure.md",
-      "sha256": "sha256:d3b050fcf6ad788deae06cdf7737ecf8be5f4a75e3400dabcbcfc523928db599"
+      "sha256": "sha256:9c76b3134d2872e371000f22a462afda2f0dcdc33320f033adfc4019f210546f"
     },
     {
       "bytes": 64,
       "path": "operator-procedure.md.sig",
-      "sha256": "sha256:f5be8651b96e7e66ae4a7f72be53533b0f862a2c402f4be0f3fd43f90adfdcbc"
+      "sha256": "sha256:1e2b5f021625130b20c4348fb8dc1cd91ffbba334ba8c31a7f127c6f8fa4a805"
     }
   ],
-  "expires_at": "2026-12-12T10:15:00Z",
+  "expires_at": "2026-12-13T00:15:56Z",
   "external_validation": {
     "evidence": [],
     "status": "not-required"
   },
-  "issued_at": "2026-12-05T10:15:00Z",
+  "issued_at": "2026-12-06T00:15:56Z",
   "limitations": [
     "Current proof-profile authorization does not activate serving. Customer release, policy and retained-model loading checks remain mandatory.",
     "The ONNX relations have published size, shape, operation and batch limits. Correct execution is distinct from dataset adequacy or general model safety.",
@@ -405,7 +448,8 @@
     "Private confidential qualification covers the exact 18,088,887-byte model, measured image and four-session workload in the retained report. The 120-second measurement does not establish unmeasured model sizes or indefinite availability. Private weights remain undisclosed; evaluation data is public.",
     "The selected private confidential-execution profile does not require an execution proof. Existing accepted CPU proof profiles retain their separately verified relation and program identities. Hardware attestation does not prove arbitrary GPU kernel correctness or model safety.",
     "Deployment/session authorization is durably recorded before activation. Buffered per-operation controller traces may lose an uncheckpointed tail after power failure; the measured run does not qualify durable per-inference completion across power loss.",
-    "Qualified deployment combinations were exercised with Release Receipt v1. Release Receipt v2 (hybrid and ML-DSA-87 signatures) and the optional OpenSSL FIPS provider backend in Gate 1.4.0 are covered by project tests only. Gate holds no CMVP certificate; selecting the FIPS provider backend does not by itself make a deployment FIPS 140-3 validated."
+    "Qualified deployment combinations were exercised with Release Receipt v1. Release Receipt v2 (hybrid and ML-DSA-87 signatures) and the optional OpenSSL FIPS provider backend in Gate 1.4.0 are covered by project tests only. Gate holds no CMVP certificate; selecting the FIPS provider backend does not by itself make a deployment FIPS 140-3 validated.",
+    "Gate 1.5.0 additions (measured-environment binding in Receipt v2, load-time admission wrappers, browser Receipt v2 verification and ML-DSA-87 status publisher keys) are covered by project tests; the qualified deployment combinations were exercised with Release Receipt v1."
   ],
   "profiles": [
     {
@@ -531,7 +575,7 @@
     }
   ],
   "schema": "mfenx/qualification-status/v1",
-  "sequence": 10,
+  "sequence": 11,
   "verifiers": [
     {
       "backend": "risc0-3.1.0-circuits-4.1.0",

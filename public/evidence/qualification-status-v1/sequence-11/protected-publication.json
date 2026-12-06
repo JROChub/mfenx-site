@@ -1,0 +1,70 @@
+{
+  "action_revision": "61b7c8e84617d1ff2c2238ec04f21c66cae2a407",
+  "anonymous_release_download": {
+    "after_owner_mutation_control": true,
+    "bytes": 11060,
+    "sha256": "sha256:06a64a1e220967630a52741882a5b01b7801213f3e4013a8c0881554e6b99230",
+    "url": "https://github.com/JROChub/model-gate-action/releases/download/publication-qualification-44237415493-1/model-publication-qualification.zip"
+  },
+  "expected_contract_sha256": "sha256:31587e9fc67667b1640703b97aa7fdaa452d35e3a8a845c3ddc7375c0f1f5ff2",
+  "github_artifact": {
+    "digest": "sha256:9334f9311f0de6270f64475a39e131fc974546e29f0f61addad0c796f63884d1",
+    "id": 14397224792,
+    "name": "verified-publication-44237415493-1",
+    "size_in_bytes": 11330
+  },
+  "github_artifact_retention": {
+    "listed_by_provider_at_issuance": false,
+    "recorded": "2026-11-18"
+  },
+  "independent_installed_verification": {
+    "artifactStatus": "MATCH",
+    "contractStatus": "MATCH",
+    "replayStatus": "NOT_PERFORMED",
+    "status": "ATTESTATION_VERIFIED"
+  },
+  "issued_at": "2026-12-06T00:16:45.914827+00:00",
+  "owner_boundary": {
+    "archive_sha256": "sha256:06a64a1e220967630a52741882a5b01b7801213f3e4013a8c0881554e6b99230",
+    "asset_id": 761893262,
+    "credential_role": "repository owner with administration permission",
+    "download_sha256_matched": true,
+    "draft_asset_edit_observed": true,
+    "published_asset_edit_rejected": true,
+    "published_identity_unchanged": true,
+    "release_id": 449524694,
+    "schema": "mfenx/immutable-publication-owner-observation/v1",
+    "temporary_control_deleted": true,
+    "temporary_draft_release_id": 449526479,
+    "workflow_run_id": 44237415493
+  },
+  "publication": {
+    "archive_sha256": "sha256:06a64a1e220967630a52741882a5b01b7801213f3e4013a8c0881554e6b99230",
+    "asset_id": 761893262,
+    "deployment_authorized": false,
+    "draft_mutation_succeeded": true,
+    "exact_download_match": true,
+    "published_mutation_rejected": true,
+    "release_id": 449524694,
+    "release_url": "https://github.com/JROChub/model-gate-action/releases/tag/publication-qualification-44237415493-1",
+    "schema": "mfenx/immutable-publication-observation/v1"
+  },
+  "publication_bytes": 11060,
+  "qualification_manifest_sha256": "sha256:a070199e48c36c5d7fc1fbbe3d1ac95b3b7946f6cc4d5168d269e15de2e5536b",
+  "release_asset_redownloaded_at_issuance": {
+    "asset_id": 761893262,
+    "exact_download_match": true,
+    "sha256": "sha256:06a64a1e220967630a52741882a5b01b7801213f3e4013a8c0881554e6b99230"
+  },
+  "renewal": "Publication and owner-boundary observations were recorded on 2026-11-18 and are carried unchanged. Receipt, model and contract verification and the release-asset comparison were repeated for qualification sequence 11 with the installed Gate 1.5.0 verifier.",
+  "schema": "mfenx/protected-publication-qualification/v1",
+  "scope": "Receipt, artifact and approved-contract binding; exact-ID artifact acquisition, immutable publication and observed publisher/owner mutation rejection. This observation does not replay inference or authorize serving.",
+  "sdk_sha256": "sha256:f3feb9079c42b1aa80baf037ec01965e1279231728ae8c7aa7a19f29d9545213",
+  "sdk_version": "1.5.0",
+  "serving_authorization": "NOT_PERFORMED",
+  "trusted_issuer_spki_sha256": "sha256:b9fb4ba94e9319a347ace3f4a8fca03b06edf0bb935a1a092781c6e35384d197",
+  "validation_authority": "deployment operator",
+  "workflow_conclusion": "success",
+  "workflow_run_id": 44237415493,
+  "workflow_run_url": "https://github.com/JROChub/model-gate-action/actions/runs/44237415493"
+}

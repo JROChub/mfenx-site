@@ -51,7 +51,7 @@
         </aside>
       </section>
       <div class="instrument-line">
-        <span>Release Receipt v1 · P-256 / SHA-256</span
+        <span>Release Receipt v1 (P-256) and v2 (hybrid P-256 + ML-DSA-87, or ML-DSA-87)</span
         ><button class="plain-button" type="button" id="load-example">
           Load the measured example
         </button>
@@ -89,8 +89,10 @@
                 required
               />
               <p class="note">
-                P-256 SPKI in DER format. Obtain this key through your release
-                authority, independently of the receipt.
+                The issuer's trust key: P-256 SPKI in DER format for receipt v1;
+                the hybrid or ML-DSA-87 key file produced by
+                <code>mfenx-gate keygen</code> for receipt v2. Obtain it through
+                your release authority, independently of the receipt.
               </p>
             </div>
             <div class="field">

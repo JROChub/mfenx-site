@@ -1,0 +1,5 @@
+# ML-DSA-87 verification of the second qualification-status signature.
+# The runner's OpenSSL 3.0 has no ML-DSA; cryptography 50 ships OpenSSL 3.5+.
+cryptography==50.0.0 --hash=sha256:82148ec5bddac30b51a5b3c1945075f896fa022cb93f8e4a01e9f6ee95292c5f
+cffi==2.1.1 --hash=sha256:a931079504ecc49efed7744c476a5c343a92fabf66dec2db95edb1b2fdc770e2
+pycparser==3.12 --hash=sha256:a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e
