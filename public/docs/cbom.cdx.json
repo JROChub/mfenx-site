@@ -2,9 +2,9 @@
  "bomFormat": "CycloneDX",
  "specVersion": "1.6",
  "serialNumber": "urn:uuid:e2ed0259-e514-47c7-baad-640073a92ac1",
- "version": 2,
+ "version": 3,
  "metadata": {
-  "timestamp": "2026-12-06T02:45:41Z",
+  "timestamp": "2026-12-07T02:13:00Z",
   "component": {
    "type": "application",
    "name": "MFENX",
@@ -2456,7 +2456,7 @@
     },
     {
      "name": "mfenx:migration-state",
-     "value": "hybrid-capable: Ed25519+ML-DSA-87 authority verification deployed on mfenx.org 2026-12-06 (server, clients, browser); authority signs Ed25519 until its ML-DSA-87 key is enrolled"
+     "value": "hybrid: the mfenx.org platform authority signs Ed25519+ML-DSA-87 since 2026-12-07 (ML-DSA-87 key enrolled; customer client 0.15.4 and the browser verify both halves). Records signed before enrollment keep their Ed25519 signatures and verify under the Ed25519 half. Authority string: https://mfenx.com/docs/platform-authority.txt (SHA-256 4f59b124f505e63617ab3260c790e23c31bd520de9972b84bcd43039bc6df2e2)"
     }
    ]
   },
