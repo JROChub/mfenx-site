@@ -18,7 +18,7 @@
     <title>MFENX</title>
     <link rel="canonical" href="https://mfenx.com/company/" />
     <link rel="icon" href="/favicon.ico" />
-    <link rel="stylesheet" href="/gate.css?v=20260926-instrument" />
+    <link rel="stylesheet" href="/gate.css?v=20261208-offers" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -27,7 +27,8 @@
       <nav class="site-nav" aria-label="Main navigation">
         <a href="/gate/">Gate</a>
         <a href="/lightsout/">Lights Out</a>
-        <a href="/labs/">Technology</a>
+        <a href="/tweek/">tweek-ing</a>
+        <a href="/power-house/">Power House</a>
         <a href="/docs/">Developers</a>
         <a href="/company/" aria-current="page">Company</a>
         <a href="/pricing/">Pricing</a>
@@ -41,86 +42,101 @@
           <p class="product-kicker">San Francisco, California</p>
           <h1 class="product-title">About MFENX</h1>
           <p class="product-deck">
-            Model admission and computational evidence.
+            Software, models, computation and digital work you can check.
           </p>
           <p>
-            mfenx LLC is based in San Francisco, California. We build tools for
-            evaluating model releases and inspecting the identities, records and
-            evidence behind computational artifacts.
+            mfenx LLC builds products that make software, models,
+            computational execution and digital artifacts accountable through
+            evidence a customer can inspect and verify independently. Each
+            product solves a separate operational problem and is licensed on
+            its own terms.
           </p>
           <div class="hero-actions">
-            <a class="button" href="/gate/">Explore Gate</a>
-            <a href="/support/">Contact us</a>
+            <a class="button" href="#engage">Work with us</a>
+            <a href="/pricing/#products">Plans and licensing</a>
           </div>
         </div>
       </header>
 
-      <section class="facts-row" aria-label="Areas of work">
+      <section class="facts-row" aria-label="Products">
         <div>
-          <h2>Model admission</h2>
+          <h2><a href="/gate/">Gate</a></h2>
           <p>
-            Evaluate a candidate against a defined contract and check the exact
+            Model admission and release governance: evaluate a candidate
+            against a defined contract, sign the outcome and confirm the exact
             artifact before release.
           </p>
         </div>
         <div>
-          <h2>Computational identity</h2>
-          <p>Connect artifacts to recorded lineage and portable evidence.</p>
+          <h2><a href="/lightsout/">Lights Out</a></h2>
+          <p>
+            Qualified native computation: run scientific and numerical
+            workloads on Linux with exact arithmetic and independent replay.
+          </p>
         </div>
         <div>
-          <h2>Public reference material</h2>
+          <h2><a href="/tweek/">tweek-ing</a></h2>
           <p>
-            Read the documentation, inspect sample artifacts and try the
-            verification tools.
+            Digital authorization: sign files and declare AI-training terms
+            in machine-readable form, in the browser.
+          </p>
+        </div>
+        <div>
+          <h2><a href="/power-house/">Power House</a></h2>
+          <p>
+            Computational identity and provenance: deterministic artifact
+            fingerprints, Rootprint lineage and portable evidence in Rust.
           </p>
         </div>
       </section>
 
       <section class="feature-spread" aria-labelledby="work-title">
         <div class="reading">
-          <p class="section-label">Our work</p>
-          <h2 id="work-title">Start with a specific question.</h2>
+          <p class="section-label">How we work</p>
+          <h2 id="work-title">Claims you can check, limits we state.</h2>
           <p>
-            Does this candidate meet the evaluation contract? Do these bytes
-            match the signed record? Which artifacts are connected by the
-            recorded history?
+            A signed Gate receipt records the outcome of a defined evaluation
+            under stated conditions; it does not guarantee how a model behaves
+            elsewhere. Lights Out evidence is tied to the workload,
+            implementation and hardware that produced it. tweek-ing makes
+            authorization terms explicit; it does not stop someone who ignores
+            them. Power House keeps public evidence, scoped proofs and private
+            execution proofs distinct.
           </p>
           <p>
-            Gate and Power House address different parts of these questions.
-            Their documentation explains what each check establishes and which
-            decisions remain with the person or system using it.
+            Each product page states who it is for, what you can use today,
+            the evidence behind it, what is free and what is licensed, and its
+            known limitations.
           </p>
         </div>
         <ul class="resource-index">
           <li>
-            <a href="/gate/">Gate</a>
-            <p>Local model evaluation and signed package admission.</p>
+            <a href="/evidence/">Methods and evidence</a>
+            <p>Published evaluations, artifacts and reproduction material.</p>
           </li>
           <li>
-            <a href="/power-house/">Power House</a>
-            <p>Computational identity, Rootprint and portable evidence.</p>
-          </li>
-          <li>
-            <a href="/evidence/">Gate evidence</a>
-            <p>
-              The published evaluation, artifacts and reproduction material.
-            </p>
+            <a href="/lightsout/#verify">Lights Out evidence</a>
+            <p>Release records, benchmark results and independent replay.</p>
           </li>
           <li>
             <a href="/labs/">Research lab</a>
             <p>Public computational verification examples and tools.</p>
           </li>
+          <li>
+            <a href="/docs/cbom.cdx.json">Cryptographic bill of materials</a>
+            <p>Every algorithm we use and its post-quantum migration state.</p>
+          </li>
         </ul>
       </section>
 
-      <section class="feature-spread" aria-labelledby="contact-title">
+      <section class="feature-spread" aria-labelledby="engage">
         <div class="reading">
           <p class="section-label">Contact and review</p>
-          <h2 id="contact-title">Product and technical enquiries</h2>
+          <h2 id="engage">Work with MFENX</h2>
           <p>
-            For product questions, licensing or technical review, contact us
-            through support. For a private Gate deployment, start with the
-            published architecture and procurement material.
+            Tell us the problem and the environment. Each link below opens an
+            email with the questions we need answered to scope the next step;
+            remove anything you cannot share.
           </p>
           <p>
             <a href="mailto:licensing@mfenx.com">licensing@mfenx.com</a>
@@ -128,12 +144,28 @@
         </div>
         <ul class="resource-index">
           <li>
-            <a href="/docs/">Documentation</a>
-            <p>Installation and integration guides.</p>
+            <a href="mailto:licensing@mfenx.com?subject=Gate%20commercial%20deployment%20assessment&amp;body=Organization%3A%0AModel%20formats%20%28ONNX%2C%20safetensors%2C%20other%29%3A%0ACurrent%20release%20process%20and%20CI%20system%3A%0AWho%20approves%20a%20model%20release%20today%3A%0ADeployment%20%28customer%20environment%2C%20private%2C%20OEM%29%3A%0AExpected%20receipt%20registrations%20per%20month%3A%0ATimeline%3A%0A">Gate deployment assessment</a>
+            <p>Commercial issuance, private deployment or managed governance.</p>
+          </li>
+          <li>
+            <a href="/lightsout/commercial-licensing.html#submit">Lights Out workload intake</a>
+            <p>Evaluation and licensing for a specific computational workload.</p>
+          </li>
+          <li>
+            <a href="mailto:licensing@mfenx.com?subject=tweek-ing%20for%20an%20organization&amp;body=Organization%3A%0AKind%20of%20work%20%28images%2C%20video%2C%20audio%2C%20documents%2C%20code%29%3A%0AApproximate%20files%20per%20month%3A%0ATerms%20you%20need%20to%20declare%3A%0AWhere%20signing%20would%20run%20%28browser%2C%20pipeline%2C%20your%20servers%29%3A%0A">tweek-ing for organizations</a>
+            <p>Signing and AI-training declarations across a catalogue of work.</p>
+          </li>
+          <li>
+            <a href="mailto:licensing@mfenx.com?subject=Power%20House%20integration%20or%20research%20collaboration&amp;body=Organization%20or%20group%3A%0AWhat%20you%20want%20to%20record%20or%20verify%3A%0ALanguage%20and%20runtime%20%28Rust%2C%20Python%2C%20other%29%3A%0ALicensing%20need%20%28AGPL-3.0%20or%20other%20terms%29%3A%0AResearch%20or%20production%20use%3A%0A">Power House integration or research</a>
+            <p>Integrations, licensing outside AGPL-3.0 and research collaboration.</p>
+          </li>
+          <li>
+            <a href="mailto:licensing@mfenx.com?subject=OEM%20or%20technical%20partnership&amp;body=Organization%3A%0AProduct%20you%20would%20integrate%20or%20distribute%3A%0AMFENX%20product%20%28Gate%2C%20Lights%20Out%2C%20tweek-ing%2C%20Power%20House%29%3A%0AIntegration%20or%20redistribution%20scope%3A%0ATimeline%3A%0A">OEM and technical partnerships</a>
+            <p>Embedding or distributing MFENX technology in your product.</p>
           </li>
           <li>
             <a href="/support/">Support</a>
-            <p>Product help and purchase recovery.</p>
+            <p>Product help, purchase recovery and security reports.</p>
           </li>
           <li>
             <a href="/enterprise/#procurement">Procurement</a>
@@ -141,7 +173,7 @@
           </li>
           <li>
             <a href="/privacy/">Privacy</a>
-            <p>How the Gate website and licensing service handle data.</p>
+            <p>How the website and licensing service handle data.</p>
           </li>
         </ul>
       </section>

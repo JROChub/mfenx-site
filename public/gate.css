@@ -1134,3 +1134,131 @@ details > summary {
     color: #000;
   }
 }
+/* Company front page: problem-first product entry points and engagement routes. */
+.home-opening {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 76ch);
+  gap: 8px 24px;
+  border-top: 1px solid var(--line);
+  padding-block: 28px 26px;
+}
+.home-opening > * {
+  grid-column: 2;
+}
+.home-opening > .section-label {
+  grid-column: 1;
+  grid-row: 1;
+}
+.home-opening .home-deck {
+  color: var(--muted);
+}
+.offer-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 28px;
+  margin: 0;
+  padding: 0 0 30px;
+  list-style: none;
+}
+.offer-grid > li {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--ink);
+}
+.offer-grid .offer-name {
+  font-size: 12px;
+  color: var(--muted);
+}
+.offer-grid .offer-name a {
+  color: var(--ink);
+}
+.offer-grid .offer-for,
+.offer-grid .offer-now {
+  font-size: 12px;
+  color: var(--muted);
+}
+.offer-grid .offer-actions {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  padding-top: 6px;
+}
+.terms-matrix {
+  margin: 0 0 34px;
+}
+.terms-matrix > div {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.8fr);
+  gap: 24px;
+  padding-block: 13px;
+  border-top: 1px solid var(--line);
+}
+.terms-matrix > div:first-child dt,
+.terms-matrix > div:first-child dd {
+  color: var(--muted);
+  font-size: 12px;
+}
+.terms-matrix dd {
+  margin: 0;
+}
+.fit-list {
+  margin: 0;
+}
+.fit-list > div {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 24px;
+  padding-block: 12px;
+  border-top: 1px solid var(--line);
+}
+.fit-list dt {
+  color: var(--muted);
+  font-size: 12px;
+  padding-top: 2px;
+}
+.fit-list dd {
+  margin: 0;
+  max-width: 76ch;
+}
+@media (max-width: 1100px) {
+  .offer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px 28px;
+  }
+}
+@media (max-width: 850px) {
+  .home-opening,
+  .fit-list > div {
+    grid-template-columns: 150px minmax(0, 1fr);
+  }
+  .terms-matrix > div {
+    grid-template-columns: 110px minmax(0, 1fr);
+    gap: 6px 20px;
+  }
+  .terms-matrix dd {
+    grid-column: 2;
+  }
+}
+@media (max-width: 600px) {
+  .home-opening,
+  .fit-list > div {
+    display: block;
+  }
+  .home-opening > * + *,
+  .fit-list dd {
+    margin-top: 8px;
+  }
+  .offer-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .terms-matrix > div {
+    display: block;
+  }
+  .terms-matrix dd {
+    margin-top: 6px;
+  }
+}

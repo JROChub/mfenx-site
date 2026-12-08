@@ -54,11 +54,11 @@ class LegalPages(unittest.TestCase):
                 for tag in ("html", "title", "h1", "main", "footer"):
                     self.assertEqual(sum(t == tag for t, _ in page.tags), 1)
                 self.assertIn(("html", {"lang": "en"}), page.tags)
-                self.assertIn(("link", {"rel": "stylesheet", "href": "/gate.css?v=20260926-instrument"}), page.tags)
+                self.assertIn(("link", {"rel": "stylesheet", "href": "/gate.css?v=20261208-offers"}), page.tags)
                 self.assertIn(("link", {"rel": "canonical", "href": f"https://mfenx.com/{name}/"}), page.tags)
                 self.assertIn("#content", page.links)
                 self.assertEqual(len(page.ids), len(set(page.ids)))
-                self.assertTrue({"/gate/", "/verify/", "/docs/", "/pricing/", "/labs/"} <= set(page.links))
+                self.assertTrue({"/gate/", "/lightsout/", "/tweek/", "/power-house/", "/verify/", "/docs/", "/pricing/"} <= set(page.links))
                 self.assertTrue({f"/{p}/" for p in PAGES} <= set(page.links))
                 self.assertTrue(any(t == "a" and a.get("href") == f"/{name}/"
                                     and a.get("aria-current") == "page" for t, a in page.tags))

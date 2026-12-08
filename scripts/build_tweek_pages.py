@@ -109,7 +109,7 @@ def head(title: str, description: str, canonical: str, csp: str, extra: str = ""
     <meta name="tdm-reservation" content="1" />
     <meta name="tdm-policy" content="https://mfenx.com/tweek/policy/no-ai/" />
     <meta name="robots" content="noai, noimageai" />
-    <link rel="stylesheet" href="/gate.css?v=20260926-instrument" />
+    <link rel="stylesheet" href="/gate.css?v=20261208-offers" />
     <link rel="stylesheet" href="/tweek/tweek.css?v={CSS_V}" />
     <meta http-equiv="Content-Security-Policy" content="{csp}" />
 {extra}  </head>
@@ -126,8 +126,8 @@ def policy_options() -> str:
 
 
 PROTECT = head(
-    "tweek-ing — protect your work from AI training, in your browser | MFENX",
-    "Free. Embed standards-based AI opt-out metadata, a signed provenance manifest, an invisible "
+    "tweek-ing — sign your work and declare AI-training terms, in your browser | MFENX",
+    "Free. Sign your files and declare AI-training terms: standards-based AI opt-out metadata, a signed provenance manifest, an invisible "
     "watermark and an optional OpenTimestamps receipt into images, code, text, PDF, audio and video. "
     "File contents remain local; optional timestamp requests send the manifest hash.",
     "https://mfenx.com/tweek/",
@@ -146,7 +146,7 @@ PROTECT = head(
         </div>
         <aside>
           No account.<br />No upload.<br />Free; prices subject to change.
-          <p><a href="/tweek/verify/">Verify a protected file ↗</a></p>
+          <p><a href="/tweek/verify/">Verify a signed file ↗</a></p>
         </aside>
       </section>
       <div class="instrument-line">
@@ -157,7 +157,7 @@ PROTECT = head(
       <div class="tweek-layout">
         <form class="verify-form" id="protect-form">
           <fieldset>
-            <legend>What are you protecting?</legend>
+            <legend>What are you signing?</legend>
             <label class="dropzone" id="dropzone" for="files">
               <strong>Drop files here or click to choose</strong>
               JPEG · PNG · WebP · PDF · WAV · MP4/MOV/M4A · source code · Markdown · plain text
@@ -165,7 +165,7 @@ PROTECT = head(
             </label>
             <div class="field field-gap">
               <label for="idea-text">…or paste the idea itself</label>
-              <textarea id="idea-text" name="idea-text" spellcheck="true" placeholder="Describe the idea, paste the code, the lyric, the pitch. It becomes a protected text file with a woven fingerprint and a canary phrase."></textarea>
+              <textarea id="idea-text" name="idea-text" spellcheck="true" placeholder="Describe the idea, paste the code, the lyric, the pitch. It becomes a signed text file with a woven fingerprint and a canary phrase."></textarea>
             </div>
             <div class="field">
               <label for="creator">Your name or handle</label>
@@ -208,7 +208,7 @@ PROTECT = head(
               <li>
                 <input type="checkbox" id="opt-watermark" checked />
                 <div><label for="opt-watermark">Invisible watermark</label>
-                  <p class="note">Images: a keyed DCT mark on a 256-grid, blind-detectable, survives resizing, recompression, screenshots and colour edits (not heavy crops). Text: a zero-width fingerprint woven into whitespace plus a unique canary phrase that will surface if a model memorises your work.</p>
+                  <p class="note">Images: a keyed DCT mark on a 256-grid, blind-detectable. Our tests detect it after a 55% downscale with added noise and a brightness change; heavy crops and rotation remove it. Text: a zero-width fingerprint woven into whitespace plus a unique canary phrase you can search for in model outputs.</p>
                   <div class="sub"><label for="strength" class="plain-label">Strength</label><input type="range" id="strength" min="0.6" max="2" step="0.1" value="1" /><span id="strength-out">1.0 · ≈44 dB</span></div>
                 </div>
               </li>
@@ -220,7 +220,7 @@ PROTECT = head(
               </li>
             </ul>
             <div class="actions">
-              <button class="button" id="protect-button" type="submit">Protect locally</button
+              <button class="button" id="protect-button" type="submit">Sign locally</button
               ><button class="plain-button" id="clear-button" type="button">Clear</button>
             </div>
             <p class="privacy-note" id="input-note">File contents stay in browser memory. Optional timestamp requests send only the manifest hash to public calendars. Reloading clears the inputs; your signing key stays in this browser until you remove it.</p>
@@ -228,9 +228,9 @@ PROTECT = head(
         </form>
         <section class="results" id="results" aria-live="polite">
           <div class="result-card pending" id="intro-card">
-            <div class="eyebrow">LOCAL PROTECTOR</div>
+            <div class="eyebrow">LOCAL SIGNER</div>
             <h2>Awaiting a file.</h2>
-            <p class="result-summary">Output includes a protected copy, a <code>.tweek.json</code> manifest and declarations for your website and repository. When timestamping is enabled and a calendar accepts the request, a <code>.tweek.ots</code> receipt is also available.</p>
+            <p class="result-summary">Output includes a signed copy, a <code>.tweek.json</code> manifest and declarations for your website and repository. When timestamping is enabled and a calendar accepts the request, a <code>.tweek.ots</code> receipt is also available.</p>
             <ul class="verification-checks">
               <li><span>Provenance manifest</span><strong>Ed25519-signed, RFC 8785 canonical JSON</strong></li>
               <li><span>AI opt-out metadata</span><strong>IPTC Data Mining · TDM-Rep · XMP Rights · SPDX</strong></li>
@@ -244,13 +244,46 @@ PROTECT = head(
       <section class="how" aria-label="How it works">
         <div><h3>1 · Assert</h3><p>Standards-based declarations are what compliant crawlers read and what regulators and courts look for. The EU text-and-data-mining opt-out is binding in the EU; ignoring an explicit, machine-readable reservation is the behaviour being litigated now.</p></div>
         <div><h3>2 · Prove</h3><p>A signed manifest binds the content digest to the signing key. An OpenTimestamps proof can establish a time bound after calendar confirmation and verification against a Bitcoin block header. This browser checks proof encoding and manifest binding; it does not verify Bitcoin block headers.</p></div>
-        <div><h3>3 · Detect</h3><p>Strip the metadata and the watermark still says which protected work this is. The canary phrase is unique to your file: search model outputs for it.</p></div>
+        <div><h3>3 · Detect</h3><p>If the metadata is stripped, a surviving watermark still identifies which signed work this is. The canary phrase is unique to your file: search model outputs for it. Finding it is evidence of reproduction, not proof of how a model was trained.</p></div>
+      </section>
+      <section class="document-grid document-body" aria-labelledby="tw-fit">
+        <h2 class="section-label" id="tw-fit">Is tweek-ing right for you</h2>
+        <dl class="fit-list">
+          <div>
+            <dt>Who needs it</dt>
+            <dd>Independent creators, photographers and visual artists, publishers, agencies and other rights holders.</dd>
+          </div>
+          <div>
+            <dt>The problem it solves</dt>
+            <dd>Stating who made a file and the terms for AI training and data mining, in a form both people and machines can read.</dd>
+          </div>
+          <div>
+            <dt>Use it today</dt>
+            <dd>Sign files on this page, check any signed file with the <a href="/tweek/verify/">verifier</a>, and link to the published policy pages.</dd>
+          </div>
+          <div>
+            <dt>Evidence</dt>
+            <dd>Open formats: IPTC Data Mining, W3C TDM-Rep, XMP rights and OpenTimestamps. The signing engine runs as readable JavaScript in your browser.</dd>
+          </div>
+          <div>
+            <dt>Free and licensed</dt>
+            <dd>Free for individuals today; prices may change. Organizational use is available <a href="mailto:licensing@mfenx.com?subject=tweek-ing%20for%20an%20organization&amp;body=Organization%3A%0AKind%20of%20work%20%28images%2C%20video%2C%20audio%2C%20documents%2C%20code%29%3A%0AApproximate%20files%20per%20month%3A%0ATerms%20you%20need%20to%20declare%3A%0AWhere%20signing%20would%20run%20%28browser%2C%20pipeline%2C%20your%20servers%29%3A%0A">by agreement</a>.</dd>
+          </div>
+          <div>
+            <dt>Limitations</dt>
+            <dd>Signing and declaring terms do not prevent copying or scraping, and are not copyright registration or legal advice. See the limits below.</dd>
+          </div>
+          <div>
+            <dt>Next step</dt>
+            <dd>Sign your next file before you publish it, or <a href="mailto:licensing@mfenx.com?subject=tweek-ing%20for%20an%20organization&amp;body=Organization%3A%0AKind%20of%20work%20%28images%2C%20video%2C%20audio%2C%20documents%2C%20code%29%3A%0AApproximate%20files%20per%20month%3A%0ATerms%20you%20need%20to%20declare%3A%0AWhere%20signing%20would%20run%20%28browser%2C%20pipeline%2C%20your%20servers%29%3A%0A">evaluate tweek-ing for your organization</a>.</dd>
+          </div>
+        </dl>
       </section>
       <section class="limits" id="limits">
         <h2>What this does not do</h2>
         <ul>
-          <li>It cannot physically stop a scraper that ignores declared permissions. It makes ignoring them deliberate, provable and attributable.</li>
-          <li>It cannot protect what is already public without these marks. Protect before publishing.</li>
+          <li>It cannot stop a scraper that ignores declared permissions, and it is not copyright registration or legal enforcement. It makes your terms explicit, machine-readable and attributable to your key.</li>
+          <li>It cannot add terms to copies already published without these marks. Sign before publishing.</li>
           <li>Heavy cropping, rotation and extreme warps defeat the image watermark. Deliberate Unicode normalisation removes the zero-width text fingerprint; the visible canary and the signed digest remain.</li>
           <li>Your signing key lives in this browser. Export it and keep the export somewhere safe; losing it means new work is signed by a new identity.</li>
         </ul>
@@ -260,8 +293,8 @@ PROTECT = head(
 
 
 VERIFY = head(
-    "Verify a tweek-ing protected file | MFENX",
-    "Check a tweek-ing protected file locally: signature, content digest, declared AI policy, "
+    "Verify a tweek-ing signed file | MFENX",
+    "Check a tweek-ing signed file locally: signature, content digest, declared AI policy, "
     "invisible watermark and Bitcoin timestamp. Nothing is uploaded.",
     "https://mfenx.com/tweek/verify/",
     CSP_APP,
@@ -271,9 +304,9 @@ VERIFY = head(
         <div>
           <div class="section-label">tweek-ing / Free verification</div>
           <h1>Read what the file says about itself.</h1>
-          <p>Drop a protected file. The verifier recomputes the content digest, checks the signature against the embedded key, reads the declared AI policy, scans for the invisible watermark and inspects the timestamp proof. Your files are processed in this browser.</p>
+          <p>Drop a signed file. The verifier recomputes the content digest, checks the signature against the embedded key, reads the declared AI policy, scans for the invisible watermark and inspects the timestamp proof. Your files are processed in this browser.</p>
         </div>
-        <aside>No account.<br />No upload.<br />No verification fee.<p><a href="/tweek/">Protect a file ↗</a></p></aside>
+        <aside>No account.<br />No upload.<br />No verification fee.<p><a href="/tweek/">Sign a file ↗</a></p></aside>
       </section>
       <div class="instrument-line"><span>Manifest v1 · Ed25519 / ES256 · SHA-256 · OpenTimestamps</span><a class="plain-button" href="/tweek/#limits">Known limits</a></div>
       <div class="tweek-layout">
@@ -320,7 +353,7 @@ def policy_page(pid: str) -> str:
     url = f"https://mfenx.com/tweek/policy/{pid}/"
     return head(
         f"tweek-ing policy: {label} | MFENX",
-        "Machine-readable and human-readable text-and-data-mining policy referenced by tweek-ing protected files.",
+        "Machine-readable and human-readable text-and-data-mining policy referenced by tweek-ing signed files.",
         url,
         CSP_STATIC,
         "",
@@ -329,7 +362,7 @@ def policy_page(pid: str) -> str:
         <div>
           <div class="section-label">tweek-ing / TDM policy <code>{pid}</code></div>
           <h1>{html.escape(label)}.</h1>
-          <p>This page is the <em>tdm-policy</em> target referenced by files protected with tweek-ing under the policy identifier <code>{pid}</code>. The embedded, signed manifest in each file is authoritative for the rights holder's identity; this page states the terms that identifier denotes.</p>
+          <p>This page is the <em>tdm-policy</em> target referenced by files signed with tweek-ing under the policy identifier <code>{pid}</code>. The embedded, signed manifest in each file is authoritative for the rights holder's identity; this page states the terms that identifier denotes.</p>
         </div>
         <aside>W3C TDM Reservation Protocol<br />IPTC Photo Metadata 2023.1<br /><p><a href="/tweek/verify/">Verify a file ↗</a></p></aside>
       </section>
@@ -345,7 +378,7 @@ def policy_page(pid: str) -> str:
           <dt>Legal basis</dt><dd>Directive (EU) 2019/790 Art. 4(3) machine-readable reservation; national implementations; contractual terms where applicable; copyright in all jurisdictions.</dd>
         </dl>
         <h2>How to obtain a licence</h2>
-        <p>Each protected file carries the rights holder's name and, where provided, a contact in its manifest (<code>creator.contact</code>). Requests for a licence should be addressed to the rights holder, not to mfenx. mfenx is not a party to the work and does not hold rights in it.</p>
+        <p>Each signed file carries the rights holder's name and, where provided, a contact in its manifest (<code>creator.contact</code>). Requests for a licence should be addressed to the rights holder, not to mfenx. mfenx is not a party to the work and does not hold rights in it.</p>
         <p class="note"><a href="/tweek/">Back to tweek-ing</a></p>
       </section>
     </main>

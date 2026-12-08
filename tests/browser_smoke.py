@@ -177,7 +177,7 @@ def main() -> int:
                 assert rejected.locator("#release-verdict").inner_text() == "REJECTED"
                 assert rejected.locator("#release-speedup").text_content() == "—"
                 assert rejected.locator("[data-scientific-values]:visible").count() == 0
-                assert rejected.locator(".hero a[href='commercial-licensing.html']").is_visible()
+                assert rejected.locator(".hero a[href='commercial-licensing.html#submit']").is_visible()
                 rejected.unroute(rejection_route)
                 rejected.locator("#rerun-verification").click()
                 rejected.wait_for_selector("#release-state.pass", timeout=20_000)
@@ -192,7 +192,7 @@ def main() -> int:
             assert_no_runtime_errors(no_script, failures, origin + "/lightsout/")
             try:
                 assert no_script.locator(".noscript-note").is_visible()
-                assert no_script.locator(".hero a[href='commercial-licensing.html']").is_visible()
+                assert no_script.locator(".hero a[href='commercial-licensing.html#submit']").is_visible()
                 assert no_script.locator("#resident-gpu").is_visible()
                 no_script.locator("details.instrument-section").filter(has=no_script.locator("#scientific-hpc")).locator(":scope > summary").click()
                 assert no_script.locator("[data-scientific-values]:visible").count() == 0
