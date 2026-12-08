@@ -37,7 +37,7 @@ def content():
             {
                 "id": "sha256:" + h.hexdigest(),
                 "implementation": "MFENX Labs browser verifier",
-                "protocol_compatibility": "Power House v0.4.1 / v1 identities",
+                "protocol_compatibility": "Power House v0.5.0 / v1 identities",
                 "files": entries,
             },
             indent=2,

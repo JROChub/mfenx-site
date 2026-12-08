@@ -17,7 +17,7 @@ test('published browser verification modules match the retained release', () => 
 });
 test('the active verifier closure contains only its declared release sources', () => {
   assert.equal(VERIFIER_BUILD.implementation, 'MFENX Labs browser verifier');
-  assert.equal(VERIFIER_BUILD.protocol_compatibility, 'Power House v0.4.1 / v1 identities');
+  assert.equal(VERIFIER_BUILD.protocol_compatibility, 'Power House v0.5.0 / v1 identities');
   assert.ok(VERIFIER_BUILD.files.length > 0);
   for (const entry of VERIFIER_BUILD.files) {
     assert.ok(!entry.path.startsWith('/power-house-c/'));
