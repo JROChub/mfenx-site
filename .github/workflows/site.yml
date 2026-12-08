@@ -77,7 +77,7 @@ jobs:
       - name: Check Power House canonical compatibility
         run: |
           python3 scripts/build_labs_verifier.py --check
-          node --test tests/test_power_house_canonical.mjs tests/test_labs_workspace.mjs tests/test_mfenx_map.mjs
+          node --test tests/test_power_house_canonical.mjs tests/test_power_house_050_conformance.mjs tests/test_labs_workspace.mjs tests/test_mfenx_map.mjs
           python3 scripts/build_map_cartography.py
 
       - name: Authenticate archived Azure CPU qualification evidence

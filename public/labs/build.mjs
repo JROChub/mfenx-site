@@ -1,7 +1,7 @@
 export const VERIFIER_BUILD = Object.freeze({
-  "id": "sha256:6664d30d50dea245e6a8294e32ef87e11c5a65af2861b5296c6367f00131d7e9",
+  "id": "sha256:53c2987776f19b5836bd3f4a71eab207d3b17c638e0ff2e3a2b110da8406545b",
   "implementation": "MFENX Labs browser verifier",
-  "protocol_compatibility": "Power House v0.4.1 / v1 identities",
+  "protocol_compatibility": "Power House v0.5.0 / v1 identities",
   "files": [
     {
       "path": "/power-house-canonical.mjs",
@@ -31,7 +31,7 @@ export const VERIFIER_BUILD = Object.freeze({
     {
       "path": "/labs/engine.mjs",
       "bytes": 22688,
-      "sha256": "e72da2b85736bd9aaacc0a1bfe04e2634fa4b0aa523f5f8f3507b4299e22775b"
+      "sha256": "611dc27c673507c96bce66721cec4ea7d064b01969e3b33150724a659007138b"
     },
     {
       "path": "/labs/worker.mjs",

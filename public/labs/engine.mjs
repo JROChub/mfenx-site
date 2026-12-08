@@ -15,7 +15,7 @@ import {
   modPow,
 } from "./protocols.mjs";
 import { sfcsSampleGraph } from "./examples.mjs";
-export const PROFILE_VERSION = "power-house-v1 / browser-0.4.1";
+export const PROFILE_VERSION = "power-house-v1 / browser-0.5.0";
 export const RELEASES = {
   sparse: {
     name: "power_house_sparse_record.phsp",
