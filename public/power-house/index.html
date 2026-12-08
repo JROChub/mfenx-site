@@ -18,7 +18,7 @@
     <title>MFENX</title>
     <link rel="canonical" href="https://mfenx.com/power-house/" />
     <link rel="icon" href="/favicon.ico" />
-    <link rel="stylesheet" href="/gate.css?v=20260926-instrument" />
+    <link rel="stylesheet" href="/gate.css?v=20261208-offers" />
     <script src="/power-house/legacy-links.js" defer></script>
   </head>
   <body>
@@ -28,7 +28,8 @@
       <nav class="site-nav" aria-label="Main navigation">
         <a href="/gate/">Gate</a>
         <a href="/lightsout/">Lights Out</a>
-        <a href="/labs/">Technology</a>
+        <a href="/tweek/">tweek-ing</a>
+        <a href="/power-house/" aria-current="page">Power House</a>
         <a href="/docs/">Developers</a>
         <a href="/company/">Company</a>
         <a href="/pricing/">Pricing</a>
@@ -208,6 +209,39 @@
           <p>The security revision bounds capsule and artifact acquisition and JSON nesting while preserving canonical identities. Its RISC Zero 3.1.0 backend requires regenerated receipts; use patched source rather than the registry 0.4.1 proof backend.</p>
           <p><a href="/docs/admission/">Engineering, distributions and acceptance evidence</a></p>
           </section>
+      <section class="document-grid document-body" aria-labelledby="ph-fit">
+        <h2 class="section-label" id="ph-fit">Is Power House right for you</h2>
+        <dl class="fit-list">
+          <div>
+            <dt>Who needs it</dt>
+            <dd>Rust and systems developers, cryptography engineers, verification and provenance researchers, and teams integrating verifiable records into their own software.</dd>
+          </div>
+          <div>
+            <dt>The problem it solves</dt>
+            <dd>Tying an artifact to a deterministic identity and a recorded lineage that someone else can verify offline.</dd>
+          </div>
+          <div>
+            <dt>Use it today</dt>
+            <dd><code>cargo add power_house</code> (version 0.5.0), the <a href="/labs/">browser verification lab</a> and the published Rootprint sample.</dd>
+          </div>
+          <div>
+            <dt>Evidence</dt>
+            <dd>Conformance vectors, the documented verification rules and security model, and a release-gate container published with each release.</dd>
+          </div>
+          <div>
+            <dt>Free and licensed</dt>
+            <dd>The crate is AGPL-3.0-only. Integration support and licensing outside those terms are available <a href="mailto:licensing@mfenx.com?subject=Power%20House%20integration%20or%20research%20collaboration&amp;body=Organization%20or%20group%3A%0AWhat%20you%20want%20to%20record%20or%20verify%3A%0ALanguage%20and%20runtime%20%28Rust%2C%20Python%2C%20other%29%3A%0ALicensing%20need%20%28AGPL-3.0%20or%20other%20terms%29%3A%0AResearch%20or%20production%20use%3A%0A">by agreement</a>.</dd>
+          </div>
+          <div>
+            <dt>Limitations</dt>
+            <dd>A fingerprint identifies recorded content; it does not establish real-world truth. Public SFCS evidence, scoped relation proofs and opt-in private RISC Zero execution prove different things and are not interchangeable.</dd>
+          </div>
+          <div>
+            <dt>Next step</dt>
+            <dd>Reproduce the <a href="/labs/">Rootprint example</a>, read the Rust documentation, or <a href="mailto:licensing@mfenx.com?subject=Power%20House%20integration%20or%20research%20collaboration&amp;body=Organization%20or%20group%3A%0AWhat%20you%20want%20to%20record%20or%20verify%3A%0ALanguage%20and%20runtime%20%28Rust%2C%20Python%2C%20other%29%3A%0ALicensing%20need%20%28AGPL-3.0%20or%20other%20terms%29%3A%0AResearch%20or%20production%20use%3A%0A">discuss an integration or research collaboration</a>.</dd>
+          </div>
+        </dl>
+      </section>
     </main>
     <footer class="site-footer">
       <span>mfenx LLC</span>

@@ -18,7 +18,7 @@
     <title>MFENX</title>
     <link rel="canonical" href="https://mfenx.com/gate/" />
     <link rel="icon" href="/favicon.ico" />
-    <link rel="stylesheet" href="/gate.css?v=20260926-instrument" />
+    <link rel="stylesheet" href="/gate.css?v=20261208-offers" />
     <link rel="stylesheet" href="/gate/evaluation.css?v=20260926-instrument" />
   </head>
   <body>
@@ -28,7 +28,8 @@
       <nav class="site-nav" aria-label="Main navigation">
         <a href="/gate/" aria-current="page">Gate</a>
         <a href="/lightsout/">Lights Out</a>
-        <a href="/labs/">Technology</a>
+        <a href="/tweek/">tweek-ing</a>
+        <a href="/power-house/">Power House</a>
         <a href="/docs/">Developers</a>
         <a href="/company/">Company</a>
         <a href="/pricing/">Pricing</a>
@@ -238,6 +239,39 @@
           <p><a href="/docs/admission/encrypted/">Encrypted admission and Trustee integration · rc4</a>: authenticated decryption into retained model bytes, independently pinned key delivery and 116 passing software tests. <a href="/docs/admission/measured/">Measured-boot references and an explicit TCB recovery floor</a> describe the original platform appraisal; the separately qualified Azure profiles retain their exact measured-runtime identities.</p>
           <p><a href="/docs/admission/measured/">Measured-runtime observations</a>: the self-contained image booted with matching quote references. The earlier platform appraisal denied model-key release at its firmware floor; the later Azure qualification is recorded separately. <a href="/docs/admission/encrypted/#qualification">Earlier H100 canary and CUDA observations</a> remain separate from confidential model qualification.</p>
           </section>
+      <section class="document-grid document-body" aria-labelledby="gate-fit">
+        <h2 class="section-label" id="gate-fit">Is Gate right for you</h2>
+        <dl class="fit-list">
+          <div>
+            <dt>Who needs it</dt>
+            <dd>ML platform, AI infrastructure and model-release teams, and companies that distribute proprietary ONNX models to customers.</dd>
+          </div>
+          <div>
+            <dt>The problem it solves</dt>
+            <dd>Showing which model artifact was evaluated, under which conditions, whether it passed, and that the released artifact is the one that passed.</dd>
+          </div>
+          <div>
+            <dt>Use it today</dt>
+            <dd>The <a href="/verify/">free receipt verifier</a>, the <a href="/ckodmk/#pcm-gate">browser evaluation workspace</a>, the mfenx-gate 1.5.0 CLI and a <a href="/docs/model-release.yml">CI release workflow</a>.</dd>
+          </div>
+          <div>
+            <dt>Evidence</dt>
+            <dd>A <a href="/evidence/">published measured evaluation</a>, <a href="/evidence/behavioral/">behavioral receipts</a>, <a href="/evidence/public-models/">public-model integrity receipts</a> and a <a href="/docs/qualification/">signed qualification status</a>.</dd>
+          </div>
+          <div>
+            <dt>Free and licensed</dt>
+            <dd>Verification and local development, evaluation and test issuance are free. Commercial issuance and the governance runtime are <a href="/pricing/#gate">subscriptions</a>; managed governance and OEM distribution use separate agreements.</dd>
+          </div>
+          <div>
+            <dt>Limitations</dt>
+            <dd>A receipt records the outcome of a defined, finite evaluation under stated conditions. It does not guarantee behavior beyond that evaluation, and your deployment must enforce its own gate before loading a model. The qualified runtime target is CPython 3.13 on Linux x86_64 with glibc 2.34 or newer.</dd>
+          </div>
+          <div>
+            <dt>Next step</dt>
+            <dd>Run the <a href="/ckodmk/#pcm-gate">included evaluation</a>, add the <a href="/docs/">CLI to your release pipeline</a>, or <a href="mailto:licensing@mfenx.com?subject=Gate%20commercial%20deployment%20assessment&amp;body=Organization%3A%0AModel%20formats%20%28ONNX%2C%20safetensors%2C%20other%29%3A%0ACurrent%20release%20process%20and%20CI%20system%3A%0AWho%20approves%20a%20model%20release%20today%3A%0ADeployment%20%28customer%20environment%2C%20private%2C%20OEM%29%3A%0AExpected%20receipt%20registrations%20per%20month%3A%0ATimeline%3A%0A">request a deployment assessment</a>.</dd>
+          </div>
+        </dl>
+      </section>
     </main>
     <footer class="site-footer">
       <p>MFENX · Local model admission</p>
