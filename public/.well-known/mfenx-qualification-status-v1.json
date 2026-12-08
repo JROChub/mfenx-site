@@ -88,7 +88,7 @@
       "id": "status-publisher-ml-dsa-87",
       "scope": "Second publisher key for this status. status.ml-dsa-87.sig is an ML-DSA-87 signature (context mfenx:qualification-status:v1) over the same bytes as status.sig. Gate 1.5.0 verifies it when this key is pinned; earlier Gate releases pin the Ed25519 key.",
       "sha256": "sha256:a300cdc80d92b3912418a92bbbbaff833fe351b92b31ef06e4f5d9423ae44694",
-      "url": "https://mfenx.com/evidence/qualification-status-v1/sequence-12/publisher-ml-dsa-87.pem",
+      "url": "https://mfenx.com/evidence/qualification-status-v1/sequence-13/publisher-ml-dsa-87.pem",
       "version": "1"
     }
   ],
@@ -420,25 +420,25 @@
     {
       "bytes": 8611,
       "path": "qualify_bundle_composition.py",
-      "sha256": "sha256:10294b65af71f3da8200180023faf97fad613e1aafcb59def5562b3eb79be2f4"
+      "sha256": "sha256:dbcb7c639aa39134dab585355e2e60f86702e156d5368d3f6e5dad9083bcf505"
     },
     {
-      "bytes": 17010,
+      "bytes": 17384,
       "path": "operator-procedure.md",
-      "sha256": "sha256:4e4acdeb7668347edaf7ed6f577fb890a0f4e06f172572255771da5b1ed60a63"
+      "sha256": "sha256:1b3ae238ccd9335fdf4d530bcd09264ddaee314b1d84da05dfa9677a053c378b"
     },
     {
       "bytes": 64,
       "path": "operator-procedure.md.sig",
-      "sha256": "sha256:f0cdc947679470c05e83accdd0417819b2f8f988ae107d09a6d9994bc664ecdf"
+      "sha256": "sha256:008da26a36786f3407a6eb0573881d95c52dc8796568ac474f9177d26e927b89"
     }
   ],
-  "expires_at": "2026-12-13T06:01:19Z",
+  "expires_at": "2026-12-15T22:32:38Z",
   "external_validation": {
     "evidence": [],
     "status": "not-required"
   },
-  "issued_at": "2026-12-06T06:01:19Z",
+  "issued_at": "2026-12-08T22:32:38Z",
   "limitations": [
     "Current proof-profile authorization does not activate serving. Customer release, policy and retained-model loading checks remain mandatory.",
     "The ONNX relations have published size, shape, operation and batch limits. Correct execution is distinct from dataset adequacy or general model safety.",
@@ -575,7 +575,7 @@
     }
   ],
   "schema": "mfenx/qualification-status/v1",
-  "sequence": 12,
+  "sequence": 13,
   "verifiers": [
     {
       "backend": "risc0-3.1.0-circuits-4.1.0",
