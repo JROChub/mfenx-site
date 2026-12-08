@@ -1,0 +1,8 @@
+test_digests_equal_the_library_backend (test_fips_provider.FipsProviderTests.test_digests_equal_the_library_backend) ... ok
+test_provider_identity_and_refusals (test_fips_provider.FipsProviderTests.test_provider_identity_and_refusals) ... ok
+test_receipts_interoperate_in_both_directions (test_fips_provider.FipsProviderTests.test_receipts_interoperate_in_both_directions) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 14.132s
+
+OK

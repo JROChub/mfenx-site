@@ -1,0 +1,20 @@
+........................................................................ [ 11%]
+........................................................................ [ 23%]
+........................................................................ [ 34%]
+........................................................................ [ 46%]
+........................................................................ [ 57%]
+........................................................................ [ 69%]
+........................................................................ [ 81%]
+........................................................................ [ 92%]
+.............................................                            [100%]
+=============================== warnings summary ===============================
+../software-research-2026-11-13/release-1.1-env/lib/python3.13/site-packages/fastapi/testclient.py:1
+  ${HOME}/software-research-2026-11-13/release-1.1-env/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+../software-research-2026-11-13/release-1.1-env/lib/python3.13/site-packages/starlette/testclient.py:53
+  ${HOME}/software-research-2026-11-13/release-1.1-env/lib/python3.13/site-packages/starlette/testclient.py:53: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+621 passed, 2 warnings in 50.12s
